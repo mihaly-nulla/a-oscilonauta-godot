@@ -1,7 +1,8 @@
-[gd_scene load_steps=5 format=3 uid="uid://cjadpj8ggyj2x"]
+[gd_scene load_steps=6 format=3 uid="uid://cjadpj8ggyj2x"]
 
-[ext_resource type="PackedScene" uid="uid://bri6aj24eiqm3" path="res://assets/scripts/player_systems/player.tscn" id="1_f05an"]
+[ext_resource type="PackedScene" uid="uid://bri6aj24eiqm3" path="res://assets/scripts/player_systems/Player.tscn" id="1_f05an"]
 [ext_resource type="Material" uid="uid://cxfyrxmp0jo5c" path="res://assets/vfx/materials/sky.tres" id="2_b6afy"]
+[ext_resource type="PackedScene" uid="uid://c5rl0h5hefbj3" path="res://assets/scripts/general_systems/GenerativeNPCSystem/Prefabs/GenerativeNpcSystem.tscn" id="3_mky0b"]
 
 [sub_resource type="Sky" id="Sky_y7lb5"]
 sky_material = ExtResource("2_b6afy")
@@ -25,3 +26,6 @@ environment = SubResource("Environment_qyddi")
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, -0.862496, 0.506064, 0, -0.506064, -0.862496, 0, 0, 0)
 shadow_enabled = true
+
+[node name="GenerativeNPCSystem" parent="." instance=ExtResource("3_mky0b")]
+prompt = "Quanto é 2+2?"
