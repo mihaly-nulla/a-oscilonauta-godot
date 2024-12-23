@@ -1,0 +1,52 @@
+[gd_resource type="ShaderMaterial" load_steps=8 format=3 uid="uid://c5hdvt52wsfof"]
+
+[ext_resource type="Shader" path="res://assets/vfx/shaders/water.gdshader" id="1_3e7ix"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_414mw"]
+noise_type = 3
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_actst"]
+seamless = true
+as_normal_map = true
+noise = SubResource("FastNoiseLite_414mw")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_1xmjb"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_m0toa"]
+seamless = true
+as_normal_map = true
+noise = SubResource("FastNoiseLite_1xmjb")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_wuy4g"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_7t7af"]
+seamless = true
+noise = SubResource("FastNoiseLite_wuy4g")
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_3e7ix")
+shader_parameter/wave1_direction_x = 0.0
+shader_parameter/wave1_direction_y = 0.0
+shader_parameter/wave2_direction_x = 0.0
+shader_parameter/wave2_direction_y = 0.0
+shader_parameter/wave_movement_rate = 0.0
+shader_parameter/time_scale = 0.025
+shader_parameter/noise_scale = 65.0
+shader_parameter/heigh_scale = 0.634
+shader_parameter/surface_color = Color(0, 0.321569, 0.431373, 1)
+shader_parameter/deep_color = Color(0, 0.156863, 0.219608, 1)
+shader_parameter/beer_law_factor = 0.1
+shader_parameter/opacity = 0.5
+shader_parameter/refraction_strength = 0.0
+shader_parameter/refraction_alpha = 0.0
+shader_parameter/metallic = 0.0
+shader_parameter/roughness = 0.02
+shader_parameter/water_depth = 78.0
+shader_parameter/edge_color = Color(1, 1, 1, 1)
+shader_parameter/edge_scale = 0.25
+shader_parameter/near = 10.0
+shader_parameter/far = 4000.0
+shader_parameter/noise_texture_1 = SubResource("NoiseTexture2D_actst")
+shader_parameter/noise_texture_2 = SubResource("NoiseTexture2D_m0toa")
+shader_parameter/normalmap = SubResource("NoiseTexture2D_7t7af")

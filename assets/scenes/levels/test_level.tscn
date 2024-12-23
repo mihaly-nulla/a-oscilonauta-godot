@@ -1,0 +1,27 @@
+[gd_scene load_steps=5 format=3 uid="uid://cjadpj8ggyj2x"]
+
+[ext_resource type="PackedScene" uid="uid://bri6aj24eiqm3" path="res://assets/scripts/player_systems/player.tscn" id="1_f05an"]
+[ext_resource type="Material" uid="uid://cxfyrxmp0jo5c" path="res://assets/vfx/materials/sky.tres" id="2_b6afy"]
+
+[sub_resource type="Sky" id="Sky_y7lb5"]
+sky_material = ExtResource("2_b6afy")
+
+[sub_resource type="Environment" id="Environment_qyddi"]
+background_mode = 2
+sky = SubResource("Sky_y7lb5")
+
+[node name="TestLevel" type="Node3D"]
+
+[node name="TestGround" type="CSGBox3D" parent="."]
+use_collision = true
+size = Vector3(10, 0.5, 10)
+
+[node name="Player" parent="." instance=ExtResource("1_f05an")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.278701, 0)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_qyddi")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -0.862496, 0.506064, 0, -0.506064, -0.862496, 0, 0, 0)
+shadow_enabled = true
