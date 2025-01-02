@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3 uid="uid://ciecj04aslm1n"]
 
-[ext_resource type="Script" path="res://assets/scripts/general_systems/interaction_system/Interactor.gd" id="1_ow6uy"]
+[ext_resource type="Script" path="res://assets/scripts/general_systems/InteractionSystem/Interactor.gd" id="1_ow6uy"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_gk1av"]
 

@@ -1,9 +1,12 @@
-[gd_scene load_steps=13 format=3 uid="uid://cjadpj8ggyj2x"]
+[gd_scene load_steps=11 format=3 uid="uid://cjadpj8ggyj2x"]
 
-[ext_resource type="PackedScene" uid="uid://bri6aj24eiqm3" path="res://assets/scripts/player_systems/Player.tscn" id="1_f05an"]
+[ext_resource type="PackedScene" uid="uid://bri6aj24eiqm3" path="res://assets/scripts/player_systems/player.tscn" id="1_f05an"]
 [ext_resource type="Material" uid="uid://cxfyrxmp0jo5c" path="res://assets/vfx/materials/sky.tres" id="2_b6afy"]
-[ext_resource type="PackedScene" uid="uid://c5rl0h5hefbj3" path="res://assets/scripts/general_systems/GenerativeNPCSystem/Prefabs/GenerativeNpcSystem.tscn" id="3_mky0b"]
-[ext_resource type="Shader" path="res://assets/vfx/shaders/FrequencyResonance.gdshader" id="4_mpt1v"]
+[ext_resource type="PackedScene" uid="uid://c5rl0h5hefbj3" path="res://assets/scripts/general_systems/generative_npc_system/Prefabs/generative_npc_system.tscn" id="3_mky0b"]
+[ext_resource type="PackedScene" uid="uid://dank12w17tdmi" path="res://assets/scripts/general_systems/interaction_system/frequency_interaction/component/amplitude_component/amplitude_component.tscn" id="5_8my1r"]
+[ext_resource type="PackedScene" uid="uid://cenkdih4o3meq" path="res://assets/scripts/general_systems/interaction_system/frequency_interaction/entity/interactables/generic_sphere/entity_wave_sphere.tscn" id="5_k28pt"]
+[ext_resource type="PackedScene" uid="uid://cdswcepotd2a6" path="res://assets/scripts/general_systems/interaction_system/frequency_interaction/component/frequency_component/frequency_component.tscn" id="6_uu6ak"]
+[ext_resource type="PackedScene" uid="uid://chicmknu2a0fe" path="res://assets/scripts/general_systems/interaction_system/frequency_interaction/component/wave_interactor_component/wave_interactor_component.tscn" id="6_xlp70"]
 
 [sub_resource type="Sky" id="Sky_y7lb5"]
 sky_material = ExtResource("2_b6afy")
@@ -14,33 +17,6 @@ sky = SubResource("Sky_y7lb5")
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_2efmx"]
 height = 0.5
-
-[sub_resource type="TorusMesh" id="TorusMesh_jrc2l"]
-
-[sub_resource type="Gradient" id="Gradient_smu52"]
-offsets = PackedFloat32Array(0.339056, 0.433476, 0.598712, 0.67382)
-colors = PackedColorArray(0.156863, 0.772549, 0.792157, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.156863, 0.772549, 0.792157, 1)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_hk5ad"]
-gradient = SubResource("Gradient_smu52")
-fill_to = Vector2(0, 1)
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_0u7gp"]
-render_priority = 0
-shader = ExtResource("4_mpt1v")
-shader_parameter/albedo = Color(0.156863, 0.772549, 0.792157, 1)
-shader_parameter/effect_roughness = null
-shader_parameter/uv_scale = Vector3(1, 1, 1)
-shader_parameter/uv_offset = Vector3(0, -0.75, 0)
-shader_parameter/frequency = 1.0
-shader_parameter/amplitude = 0.3
-shader_parameter/texture_albedo = SubResource("GradientTexture2D_hk5ad")
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7hx35"]
-next_pass = SubResource("ShaderMaterial_0u7gp")
-albedo_color = Color(0.155011, 0.773982, 0.791671, 1)
-metallic = 1.0
-roughness = 0.0
 
 [node name="TestLevel" type="Node3D"]
 
@@ -55,7 +31,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.278701, 0)
 environment = SubResource("Environment_qyddi")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
-transform = Transform3D(0.968296, 0.123382, -0.217209, -0.249805, 0.478252, -0.841945, 0, 0.869512, 0.493911, 0, 0, 0)
+transform = Transform3D(0.508052, 0.425419, -0.748935, 0.861327, -0.250932, 0.441756, -4.9983e-07, -0.869512, -0.493911, 0, 0, 0)
 shadow_enabled = true
 
 [node name="GenerativeNPCSystem" parent="." instance=ExtResource("3_mky0b")]
@@ -65,7 +41,21 @@ prompt = "Quanto é 2+2?"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.44996, 0)
 mesh = SubResource("CylinderMesh_2efmx")
 
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.40637, 1.97328, 0)
-mesh = SubResource("TorusMesh_jrc2l")
-surface_material_override/0 = SubResource("StandardMaterial3D_7hx35")
+[node name="EnityWaveSphere" parent="." instance=ExtResource("5_k28pt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9621, 2.96613)
+
+[node name="EnityWaveSphere2" parent="." instance=ExtResource("5_k28pt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.03014, 1.18927, 0)
+
+[node name="EnityWaveSphere3" parent="." instance=ExtResource("5_k28pt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.30402, -2.93221)
+
+[node name="TestWavePulse" type="Node3D" parent="."]
+
+[node name="AmplitudeComponent" parent="TestWavePulse" instance=ExtResource("5_8my1r")]
+amplitude = 1.0
+
+[node name="FrequencyComponent" parent="TestWavePulse" instance=ExtResource("6_uu6ak")]
+frequency = 60.0
+
+[node name="WaveInteractorComponent" parent="TestWavePulse" instance=ExtResource("6_xlp70")]

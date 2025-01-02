@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3 uid="uid://c5rl0h5hefbj3"]
 
-[ext_resource type="Script" path="res://assets/scripts/general_systems/GenerativeNPCSystem/GenerativeComunicationSystem.gd" id="1_02biy"]
+[ext_resource type="Script" path="res://assets/scripts/general_systems/generative_npc_system/generative_comunication_system.gd" id="1_02biy"]
 
 [node name="GenerativeNPCSystem" type="Node"]
 script = ExtResource("1_02biy")

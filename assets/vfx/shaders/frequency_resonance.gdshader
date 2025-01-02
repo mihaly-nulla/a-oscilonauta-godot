@@ -7,6 +7,7 @@ render_mode
 	specular_schlick_ggx;
 
 /* Appearence Parameters */
+uniform sampler2D albedo_texture : filter_linear_mipmap,repeat_enable;
 uniform vec4 albedo : source_color;
 uniform sampler2D texture_albedo :
 	source_color,
@@ -17,17 +18,20 @@ uniform vec3 uv_scale;
 uniform vec3 uv_offset;
 uniform float frequency = 0.0;
 uniform float amplitude = 0.1;
+uniform bool vibrate = false;
 /* End Appearence Parameters */
 
 void vertex() {
-	UV = UV * uv_scale.xy + uv_offset.xy * (TIME*frequency);
-	vec4 albedo_tex = textureLod(texture_albedo, UV, 0);
-	VERTEX += NORMAL * albedo_tex.r * amplitude;
+	if(vibrate){
+		UV = UV * uv_scale.xy + uv_offset.xy * (TIME*frequency);
+		vec4 albedo_tex = textureLod(texture_albedo, UV, 0);
+		VERTEX += NORMAL * albedo_tex.r * amplitude;
+	}
 }
 
 void fragment() {
 	vec2 base_uv = UV;
 	vec4 albedo_tex = texture(texture_albedo, base_uv);
-	ALBEDO = albedo.rgb * albedo_tex.rgb;
+	ALBEDO = albedo_tex.rgb * albedo.rgb;
 	ROUGHNESS = effect_roughness;
 }

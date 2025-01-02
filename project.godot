@@ -65,6 +65,10 @@ interact={
 ]
 }
 
+[layer_names]
+
+3d_physics/layer_2="interactable"
+
 [rendering]
 
 renderer/rendering_method="mobile"

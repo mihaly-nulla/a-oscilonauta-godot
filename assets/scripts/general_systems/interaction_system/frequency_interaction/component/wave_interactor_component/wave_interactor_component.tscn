@@ -1,0 +1,15 @@
+[gd_scene load_steps=4 format=3 uid="uid://chicmknu2a0fe"]
+
+[ext_resource type="PackedScene" uid="uid://48txebe6wthw" path="res://assets/scripts/general_systems/interaction_system/interaction_components/interactor/interactor_component.tscn" id="1_swymn"]
+[ext_resource type="Script" path="res://assets/scripts/general_systems/interaction_system/frequency_interaction/component/wave_interactor_component/wave_interactor_component.gd" id="2_gqcyd"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_ttmem"]
+
+[node name="WaveInteractorComponent" instance=ExtResource("1_swymn")]
+script = ExtResource("2_gqcyd")
+max_radius = 10.0
+expansion_speed = 2.0
+contraction_speed = 5.0
+
+[node name="CollisionComponent" parent="." index="0"]
+shape = SubResource("SphereShape3D_ttmem")
