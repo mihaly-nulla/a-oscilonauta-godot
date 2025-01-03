@@ -16,7 +16,8 @@ background_mode = 2
 sky = SubResource("Sky_y7lb5")
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_2efmx"]
-height = 0.5
+top_radius = 1.0
+bottom_radius = 1.0
 
 [node name="TestLevel" type="Node3D"]
 
@@ -31,7 +32,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.278701, 0)
 environment = SubResource("Environment_qyddi")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
-transform = Transform3D(0.508052, 0.425419, -0.748935, 0.861327, -0.250932, 0.441756, -4.9983e-07, -0.869512, -0.493911, 0, 0, 0)
+transform = Transform3D(0.508051, 0.425419, -0.748934, 0.609051, 0.437403, 0.661616, 0.60905, -0.792273, -0.0368795, 0, 0, 0)
 shadow_enabled = true
 
 [node name="GenerativeNPCSystem" parent="." instance=ExtResource("3_mky0b")]

@@ -10,6 +10,7 @@ colors = PackedColorArray(0, 0.760784, 0.662745, 1, 1, 1, 1, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_eok80"]
 gradient = SubResource("Gradient_syx50")
+fill_to = Vector2(0, 1)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_inrw1"]
 render_priority = 0
@@ -20,7 +21,7 @@ shader_parameter/uv_scale = Vector3(1, 1, 1)
 shader_parameter/uv_offset = Vector3(1, 1, 1)
 shader_parameter/frequency = 1.0
 shader_parameter/amplitude = 0.1
-shader_parameter/vibrate = false
+shader_parameter/vibrate = true
 shader_parameter/texture_albedo = SubResource("GradientTexture2D_eok80")
 
 [sub_resource type="SphereMesh" id="SphereMesh_0i012"]

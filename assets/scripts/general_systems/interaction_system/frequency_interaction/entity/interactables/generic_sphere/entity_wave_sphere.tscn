@@ -19,7 +19,7 @@ shader_parameter/uv_scale = Vector3(1, 1, 1)
 shader_parameter/uv_offset = Vector3(1, 1, 1)
 shader_parameter/frequency = 1.0
 shader_parameter/amplitude = 0.1
-shader_parameter/vibrate = false
+shader_parameter/vibrate = true
 shader_parameter/texture_albedo = SubResource("GradientTexture2D_eok80")
 
 [sub_resource type="SphereMesh" id="SphereMesh_koats"]

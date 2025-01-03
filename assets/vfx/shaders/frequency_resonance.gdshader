@@ -32,6 +32,6 @@ void vertex() {
 void fragment() {
 	vec2 base_uv = UV;
 	vec4 albedo_tex = texture(texture_albedo, base_uv);
-	ALBEDO = albedo_tex.rgb * albedo.rgb;
+	ALBEDO = albedo_tex.rgb;
 	ROUGHNESS = effect_roughness;
 }

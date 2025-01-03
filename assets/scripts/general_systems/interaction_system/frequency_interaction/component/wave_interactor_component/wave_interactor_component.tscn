@@ -3,7 +3,8 @@
 [ext_resource type="PackedScene" uid="uid://48txebe6wthw" path="res://assets/scripts/general_systems/interaction_system/interaction_components/interactor/interactor_component.tscn" id="1_swymn"]
 [ext_resource type="Script" path="res://assets/scripts/general_systems/interaction_system/frequency_interaction/component/wave_interactor_component/wave_interactor_component.gd" id="2_gqcyd"]
 
-[sub_resource type="SphereShape3D" id="SphereShape3D_ttmem"]
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_x6faa"]
+height = 4.0
 
 [node name="WaveInteractorComponent" instance=ExtResource("1_swymn")]
 script = ExtResource("2_gqcyd")
@@ -12,4 +13,4 @@ expansion_speed = 2.0
 contraction_speed = 5.0
 
 [node name="CollisionComponent" parent="." index="0"]
-shape = SubResource("SphereShape3D_ttmem")
+shape = SubResource("CylinderShape3D_x6faa")
