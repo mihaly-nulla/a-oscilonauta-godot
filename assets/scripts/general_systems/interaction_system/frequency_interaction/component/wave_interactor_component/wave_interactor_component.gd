@@ -1,9 +1,9 @@
 extends InteractorComponent
 
 @export var max_radius = 10.0
-@export var expansion_speed = 2.0
 @export var contraction_speed = 5.0
 
+var expansion_speed
 var current_radius = 0.0
 var AreaColisionShape : CollisionShape3D
 var expanding = false
@@ -24,16 +24,24 @@ func _ready():
 
 func _physics_process(delta):
 	if expanding:
+		var expansion_speed_by_frequency = parent_frequency_component.get_frequency() / 64
+		if expansion_speed_by_frequency > 2.0:
+			expansion_speed = expansion_speed_by_frequency
+		else:
+			expansion_speed = 2.0
+				
 		current_radius += expansion_speed * delta
 		if current_radius > max_radius:
 			current_radius = max_radius
 			expanding = false
 			contracting = true
 	elif contracting:
-		current_radius -= contraction_speed * delta
-		if current_radius < 0.0:
-			current_radius = 0.0
-			contracting = false
+		current_radius = 0.0
+		contracting = false
+		#current_radius -= contraction_speed * delta
+		#if current_radius < 0.0:
+			#current_radius = 0.0
+			#contracting = false
 	AreaColisionShape.shape.radius = current_radius
 	
 func _input(event):

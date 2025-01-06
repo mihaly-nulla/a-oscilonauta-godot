@@ -1,31 +1,13 @@
-[gd_scene load_steps=9 format=3 uid="uid://b4gpbtay41s4n"]
+[gd_scene load_steps=6 format=3 uid="uid://b4gpbtay41s4n"]
 
 [ext_resource type="PackedScene" uid="uid://cdswcepotd2a6" path="res://assets/scripts/general_systems/interaction_system/frequency_interaction/component/frequency_component/frequency_component.tscn" id="1_b61s3"]
-[ext_resource type="Shader" path="res://assets/vfx/shaders/frequency_resonance.gdshader" id="1_fk784"]
 [ext_resource type="PackedScene" uid="uid://c8ic51dur8ksm" path="res://assets/scripts/general_systems/interaction_system/frequency_interaction/component/wave_interactable_component/wave_interactable_component.tscn" id="2_20e58"]
 [ext_resource type="PackedScene" uid="uid://dank12w17tdmi" path="res://assets/scripts/general_systems/interaction_system/frequency_interaction/component/amplitude_component/amplitude_component.tscn" id="2_w707k"]
 
-[sub_resource type="Gradient" id="Gradient_syx50"]
-colors = PackedColorArray(0, 0.760784, 0.662745, 1, 1, 1, 1, 1)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_eok80"]
-gradient = SubResource("Gradient_syx50")
-fill_to = Vector2(0, 1)
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_inrw1"]
-render_priority = 0
-shader = ExtResource("1_fk784")
-shader_parameter/albedo = Color(1, 1, 1, 1)
-shader_parameter/effect_roughness = null
-shader_parameter/uv_scale = Vector3(1, 1, 1)
-shader_parameter/uv_offset = Vector3(1, 1, 1)
-shader_parameter/frequency = 1.0
-shader_parameter/amplitude = 0.1
-shader_parameter/vibrate = true
-shader_parameter/texture_albedo = SubResource("GradientTexture2D_eok80")
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iwanv"]
 
 [sub_resource type="SphereMesh" id="SphereMesh_0i012"]
-material = SubResource("ShaderMaterial_inrw1")
+material = SubResource("StandardMaterial3D_iwanv")
 
 [node name="EnityWaveObject" type="Node3D"]
 

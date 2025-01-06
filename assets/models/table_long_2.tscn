@@ -1,0 +1,27 @@
+[gd_scene load_steps=7 format=3 uid="uid://c0j5bvmbpuxmm"]
+
+[ext_resource type="PackedScene" uid="uid://ckqeji5kixeab" path="res://assets/models/table_long.gltf" id="1_o3x75"]
+[ext_resource type="Shader" path="res://assets/vfx/shaders/frequency_resonance.gdshader" id="2_pt4ow"]
+[ext_resource type="Texture2D" uid="uid://c3ngu08yvhmay" path="res://assets/models/dungeon_texture.png" id="3_03i7k"]
+
+[sub_resource type="Gradient" id="Gradient_36pbj"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_n17kc"]
+gradient = SubResource("Gradient_36pbj")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8hcdf"]
+render_priority = 0
+shader = ExtResource("2_pt4ow")
+shader_parameter/effect_roughness = null
+shader_parameter/uv_scale = Vector3(1, 1, 1)
+shader_parameter/uv_offset = Vector3(1, 1, 1)
+shader_parameter/frequency = 1.0
+shader_parameter/amplitude = 0.1
+shader_parameter/vibrate = false
+shader_parameter/material_texture = ExtResource("3_03i7k")
+shader_parameter/shader_texture = SubResource("GradientTexture2D_n17kc")
+
+[node name="table_long2" instance=ExtResource("1_o3x75")]
+
+[node name="table_long" parent="." index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_8hcdf")

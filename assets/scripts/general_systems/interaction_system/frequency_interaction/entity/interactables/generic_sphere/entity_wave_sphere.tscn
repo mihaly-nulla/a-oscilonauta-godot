@@ -1,29 +1,16 @@
-[gd_scene load_steps=9 format=3 uid="uid://cenkdih4o3meq"]
+[gd_scene load_steps=7 format=3 uid="uid://cenkdih4o3meq"]
 
 [ext_resource type="PackedScene" uid="uid://b4gpbtay41s4n" path="res://assets/scripts/general_systems/interaction_system/frequency_interaction/entity/interactables/enity_wave_object.tscn" id="1_5oqyk"]
 [ext_resource type="Script" path="res://assets/scripts/general_systems/interaction_system/frequency_interaction/entity/interactables/generic_sphere/entity_wave_sphere.gd" id="2_tdtd5"]
-[ext_resource type="Shader" path="res://assets/vfx/shaders/frequency_resonance.gdshader" id="3_nlurl"]
+[ext_resource type="Material" uid="uid://b4kp65jmckyrk" path="res://assets/vfx/materials/obj_wave_shader_material.tres" id="3_6r2yx"]
 
-[sub_resource type="Gradient" id="Gradient_syx50"]
-colors = PackedColorArray(0, 0.760784, 0.662745, 1, 1, 1, 1, 1)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_eok80"]
-gradient = SubResource("Gradient_syx50")
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_hvxl7"]
-render_priority = 0
-shader = ExtResource("3_nlurl")
-shader_parameter/albedo = Color(1, 1, 1, 1)
-shader_parameter/effect_roughness = null
-shader_parameter/uv_scale = Vector3(1, 1, 1)
-shader_parameter/uv_offset = Vector3(1, 1, 1)
-shader_parameter/frequency = 1.0
-shader_parameter/amplitude = 0.1
-shader_parameter/vibrate = true
-shader_parameter/texture_albedo = SubResource("GradientTexture2D_eok80")
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lm04t"]
+albedo_color = Color(0.261784, 0.716799, 0.881451, 1)
+metallic = 1.0
+roughness = 0.4
 
 [sub_resource type="SphereMesh" id="SphereMesh_koats"]
-material = SubResource("ShaderMaterial_hvxl7")
+material = SubResource("StandardMaterial3D_lm04t")
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_e855v"]
 
@@ -32,6 +19,7 @@ script = ExtResource("2_tdtd5")
 
 [node name="ObjectMesh" parent="." index="2"]
 mesh = SubResource("SphereMesh_koats")
+surface_material_override/0 = ExtResource("3_6r2yx")
 
 [node name="CollisionComponent" parent="WaveInteractableComponent" index="0"]
 shape = SubResource("SphereShape3D_e855v")

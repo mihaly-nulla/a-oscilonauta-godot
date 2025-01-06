@@ -9,7 +9,6 @@ height = 4.0
 [node name="WaveInteractorComponent" instance=ExtResource("1_swymn")]
 script = ExtResource("2_gqcyd")
 max_radius = 10.0
-expansion_speed = 2.0
 contraction_speed = 5.0
 
 [node name="CollisionComponent" parent="." index="0"]
