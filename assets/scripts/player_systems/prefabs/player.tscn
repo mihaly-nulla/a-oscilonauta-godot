@@ -1,4 +1,4 @@
-[gd_scene load_steps=25 format=3 uid="uid://bri6aj24eiqm3"]
+[gd_scene load_steps=23 format=3 uid="uid://bri6aj24eiqm3"]
 
 [ext_resource type="Script" path="res://assets/scripts/player_systems/input_controller.gd" id="1_kcnow"]
 [ext_resource type="Resource" uid="uid://dm8vauijwe4if" path="res://assets/scripts/player_systems/movement_system/states/stand.tres" id="2_ncao2"]
@@ -6,7 +6,6 @@
 [ext_resource type="Script" path="res://assets/scripts/player_systems/movement_system/movement_controller.gd" id="4_yre6c"]
 [ext_resource type="PackedScene" uid="uid://d2g12xcvbyiec" path="res://assets/models/characters/astra/Rogue.glb" id="5_qh3ox"]
 [ext_resource type="Texture2D" uid="uid://brvo8008s6m76" path="res://assets/models/characters/astra/Rogue_rogue_texture.png" id="6_fvclg"]
-[ext_resource type="PackedScene" uid="uid://cayeuc1u4ktoq" path="res://assets/scripts/general_systems/InteractionSystem/Prefabs/PlayerInteractor.tscn" id="7_d6cqh"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ritqc"]
 render_priority = 1
@@ -91,9 +90,6 @@ transparency = 1
 no_depth_test = true
 shading_mode = 0
 albedo_color = Color(0.462745, 0.462745, 0.462745, 1)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_agv8y"]
-size = Vector3(6.22607, 2.5929, 3)
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_wek2k"]
 radius = 1.0
@@ -204,14 +200,6 @@ surface_material_override/0 = SubResource("StandardMaterial3D_ubser")
 [node name="Rogue_Head" parent="PlayerController/MeshRoot/Rogue/Rig/Skeleton3D" index="9"]
 surface_material_override/0 = SubResource("StandardMaterial3D_fjtl5")
 
-[node name="PlayerInteractor" parent="PlayerController/MeshRoot" instance=ExtResource("7_d6cqh")]
-transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, 0, 0, 0)
-script = null
-
-[node name="CollisionShape3D" parent="PlayerController/MeshRoot/PlayerInteractor" index="0"]
-transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, -1.8477, 1.21733, 1.8477)
-shape = SubResource("BoxShape3D_agv8y")
-
 [node name="CollisionBox" type="CollisionShape3D" parent="PlayerController"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.04729, 0)
 shape = SubResource("CapsuleShape3D_wek2k")
@@ -230,4 +218,3 @@ far = 180.0
 [connection signal="set_movement_state" from="PlayerController" to="PlayerController/MovementController" method="_on_set_movement_state"]
 
 [editable path="PlayerController/MeshRoot/Rogue"]
-[editable path="PlayerController/MeshRoot/PlayerInteractor"]

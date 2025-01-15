@@ -5,4 +5,3 @@ extends MeshInstance3D
 func _ready():
 	pass
 	
-func _on_frequency_pulse_interacted

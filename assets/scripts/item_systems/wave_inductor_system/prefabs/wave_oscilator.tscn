@@ -1,0 +1,16 @@
+[gd_scene load_steps=4 format=3 uid="uid://cyfs5rgigqypo"]
+
+[ext_resource type="PackedScene" uid="uid://dank12w17tdmi" path="res://assets/scripts/general_systems/interaction_system/frequency_interaction/component/amplitude_component/amplitude_component.tscn" id="1_p8gkd"]
+[ext_resource type="PackedScene" uid="uid://cdswcepotd2a6" path="res://assets/scripts/general_systems/interaction_system/frequency_interaction/component/frequency_component/frequency_component.tscn" id="2_lsj4f"]
+[ext_resource type="PackedScene" uid="uid://chicmknu2a0fe" path="res://assets/scripts/general_systems/interaction_system/frequency_interaction/component/wave_interactor_component/wave_interactor_component.tscn" id="3_frg74"]
+
+[node name="WaveOscilator" type="Node3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+
+[node name="AmplitudeComponent" parent="." instance=ExtResource("1_p8gkd")]
+amplitude = 1.0
+
+[node name="FrequencyComponent" parent="." instance=ExtResource("2_lsj4f")]
+frequency = 60.0
+
+[node name="WaveInteractorComponent" parent="." instance=ExtResource("3_frg74")]

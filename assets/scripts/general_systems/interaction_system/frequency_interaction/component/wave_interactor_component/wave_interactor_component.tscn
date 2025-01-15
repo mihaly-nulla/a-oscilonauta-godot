@@ -1,15 +1,31 @@
-[gd_scene load_steps=4 format=3 uid="uid://chicmknu2a0fe"]
+[gd_scene load_steps=7 format=3 uid="uid://chicmknu2a0fe"]
 
 [ext_resource type="PackedScene" uid="uid://48txebe6wthw" path="res://assets/scripts/general_systems/interaction_system/interaction_components/interactor/interactor_component.tscn" id="1_swymn"]
 [ext_resource type="Script" path="res://assets/scripts/general_systems/interaction_system/frequency_interaction/component/wave_interactor_component/wave_interactor_component.gd" id="2_gqcyd"]
+[ext_resource type="Shader" path="res://assets/vfx/shaders/frequency_pulse.gdshader" id="3_ilh77"]
 
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_x6faa"]
-height = 4.0
+[sub_resource type="SphereMesh" id="SphereMesh_i6kga"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_33lxw"]
+render_priority = 0
+shader = ExtResource("3_ilh77")
+shader_parameter/base_color = Color(1, 0.399114, 0.62311, 1)
+shader_parameter/wavy_factor = 0.1
+shader_parameter/frequency_factor = 4.0
+shader_parameter/amplitude_factor = 1.0
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_idadj"]
 
 [node name="WaveInteractorComponent" instance=ExtResource("1_swymn")]
 script = ExtResource("2_gqcyd")
 max_radius = 10.0
 contraction_speed = 5.0
 
-[node name="CollisionComponent" parent="." index="0"]
-shape = SubResource("CylinderShape3D_x6faa")
+[node name="PulseMesh" type="MeshInstance3D" parent="." index="0"]
+visible = false
+mesh = SubResource("SphereMesh_i6kga")
+skeleton = NodePath("../CollisionComponent")
+surface_material_override/0 = SubResource("ShaderMaterial_33lxw")
+
+[node name="CollisionComponent" parent="." index="1"]
+shape = SubResource("SphereShape3D_idadj")

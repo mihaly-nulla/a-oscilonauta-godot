@@ -6,6 +6,9 @@ extends InteractorComponent
 var expansion_speed
 var current_radius = 0.0
 var AreaColisionShape : CollisionShape3D
+var PulseMesh : MeshInstance3D
+var PulseShaderMaterial
+var PulseSphere
 var expanding = false
 var contracting = false
 
@@ -21,9 +24,25 @@ func _ready():
 			parent_frequency_component = root_parent.get_node("FrequencyComponent")
 			parent_amplitude_component = root_parent.get_node("AmplitudeComponent")
 	AreaColisionShape = $CollisionComponent
+	PulseMesh = $PulseMesh
+	PulseSphere = PulseMesh.mesh as SphereMesh
+	PulseMesh.visible = false
+	PulseShaderMaterial = PulseMesh.get_surface_override_material(0)
+
+func set_shader_values(amplitude : float, frequency : float):
+	if amplitude < 35.0:
+		PulseShaderMaterial.set_shader_parameter("amplitude_factor", 35.0)
+	else:
+		PulseShaderMaterial.set_shader_parameter("amplitude_factor", amplitude)
+	if frequency < 10.0:
+		PulseShaderMaterial.set_shader_parameter("frequency_factor", 10.0)
+	else:
+		PulseShaderMaterial.set_shader_parameter("frequency_factor", frequency)
 
 func _physics_process(delta):
 	if expanding:
+		set_shader_values(parent_amplitude_component.get_amplitude(), parent_frequency_component.get_frequency())
+		PulseMesh.visible = true
 		var expansion_speed_by_frequency = parent_frequency_component.get_frequency() / 64
 		if expansion_speed_by_frequency > 2.0:
 			expansion_speed = expansion_speed_by_frequency
@@ -36,6 +55,7 @@ func _physics_process(delta):
 			expanding = false
 			contracting = true
 	elif contracting:
+		PulseMesh.visible = false
 		current_radius = 0.0
 		contracting = false
 		#current_radius -= contraction_speed * delta
@@ -43,6 +63,8 @@ func _physics_process(delta):
 			#current_radius = 0.0
 			#contracting = false
 	AreaColisionShape.shape.radius = current_radius
+	PulseSphere.radius = current_radius
+	PulseSphere.height = 2*current_radius
 	
 func _input(event):
 	if event.is_action_pressed("interact"):

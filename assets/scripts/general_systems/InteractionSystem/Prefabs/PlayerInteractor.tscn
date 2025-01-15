@@ -1,9 +1,0 @@
-[gd_scene load_steps=3 format=3 uid="uid://cayeuc1u4ktoq"]
-
-[ext_resource type="PackedScene" uid="uid://ciecj04aslm1n" path="res://assets/scripts/general_systems/InteractionSystem/Prefabs/Interactor.tscn" id="1_q7id5"]
-[ext_resource type="Script" path="res://assets/scripts/general_systems/InteractionSystem/PlayerInteractor.gd" id="2_toktc"]
-
-[node name="PlayerInteractor" instance=ExtResource("1_q7id5")]
-script = ExtResource("2_toktc")
-
-[connection signal="area_exited" from="." to="." method="_on_area_exited"]

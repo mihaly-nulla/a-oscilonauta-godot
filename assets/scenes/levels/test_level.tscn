@@ -1,13 +1,11 @@
-[gd_scene load_steps=12 format=3 uid="uid://cjadpj8ggyj2x"]
+[gd_scene load_steps=10 format=3 uid="uid://cjadpj8ggyj2x"]
 
-[ext_resource type="PackedScene" uid="uid://bri6aj24eiqm3" path="res://assets/scripts/player_systems/player.tscn" id="1_f05an"]
+[ext_resource type="PackedScene" uid="uid://bri6aj24eiqm3" path="res://assets/scripts/player_systems/prefabs/player.tscn" id="1_f05an"]
 [ext_resource type="Material" uid="uid://cxfyrxmp0jo5c" path="res://assets/vfx/materials/sky.tres" id="2_b6afy"]
 [ext_resource type="PackedScene" uid="uid://c5rl0h5hefbj3" path="res://assets/scripts/general_systems/generative_npc_system/Prefabs/generative_npc_system.tscn" id="3_mky0b"]
-[ext_resource type="PackedScene" uid="uid://dank12w17tdmi" path="res://assets/scripts/general_systems/interaction_system/frequency_interaction/component/amplitude_component/amplitude_component.tscn" id="5_8my1r"]
 [ext_resource type="PackedScene" uid="uid://cenkdih4o3meq" path="res://assets/scripts/general_systems/interaction_system/frequency_interaction/entity/interactables/generic_sphere/entity_wave_sphere.tscn" id="5_k28pt"]
 [ext_resource type="PackedScene" uid="uid://ckqeji5kixeab" path="res://assets/models/table_long.gltf" id="5_l0vhd"]
-[ext_resource type="PackedScene" uid="uid://cdswcepotd2a6" path="res://assets/scripts/general_systems/interaction_system/frequency_interaction/component/frequency_component/frequency_component.tscn" id="6_uu6ak"]
-[ext_resource type="PackedScene" uid="uid://chicmknu2a0fe" path="res://assets/scripts/general_systems/interaction_system/frequency_interaction/component/wave_interactor_component/wave_interactor_component.tscn" id="6_xlp70"]
+[ext_resource type="PackedScene" uid="uid://cyfs5rgigqypo" path="res://assets/scripts/item_systems/wave_inductor_system/prefabs/wave_oscilator.tscn" id="6_2ijod"]
 
 [sub_resource type="Sky" id="Sky_y7lb5"]
 sky_material = ExtResource("2_b6afy")
@@ -55,12 +53,4 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.30402, -2.93221)
 [node name="table_long2" parent="." instance=ExtResource("5_l0vhd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9949, 0.25, -1.74601)
 
-[node name="TestWavePulse" type="Node3D" parent="."]
-
-[node name="AmplitudeComponent" parent="TestWavePulse" instance=ExtResource("5_8my1r")]
-amplitude = 1.0
-
-[node name="FrequencyComponent" parent="TestWavePulse" instance=ExtResource("6_uu6ak")]
-frequency = 60.0
-
-[node name="WaveInteractorComponent" parent="TestWavePulse" instance=ExtResource("6_xlp70")]
+[node name="WaveOscilator" parent="." instance=ExtResource("6_2ijod")]
