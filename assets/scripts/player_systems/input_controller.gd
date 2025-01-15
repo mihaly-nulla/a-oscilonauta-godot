@@ -3,7 +3,13 @@ extends CharacterBody3D
 signal set_movement_state(_movement_state : MovementState)
 signal set_movement_direction(_movement_direction : Vector3)
 
+@onready var _camera_pivot: Node3D = $CameraPivot
+
 @export var movement_states : Dictionary
+@export_group("Camera")
+@export_range(0.0, 1.0) var mouse_sensitivity := 0.25
+
+var _camera_input_direction := Vector2.ZERO
 var direction_vector : Vector3
 
 func is_movement_ongoing() -> bool:
@@ -12,7 +18,20 @@ func is_movement_ongoing() -> bool:
 func _ready():
 	set_movement_state.emit(movement_states["stand"])
 	
+func _unhandled_input(event):
+	var is_camera_motion := (
+		event is InputEventMouseMotion and 
+		Input.get_mouse_mode() == Input.MOUSE_MODE_CAPTURED
+	)
+	
+	if is_camera_motion:
+		_camera_input_direction = event.screen_relative * mouse_sensitivity	
+		
 func _input(event):
+	if event.is_action_pressed("left_click"):
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	if event.is_action_pressed("ui_cancel"):
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	if event.is_action("movement"):
 		direction_vector.x = Input.get_action_strength("move_left") - Input.get_action_strength("move_right")
 		direction_vector.z = Input.get_action_strength("move_foward") - Input.get_action_strength("move_back")
@@ -21,6 +40,9 @@ func _input(event):
 			set_movement_state.emit(movement_states["stand"])
 			
 func _physics_process(delta):
+	_camera_pivot.rotation.y -= _camera_input_direction.x * delta
+	_camera_input_direction = Vector2.ZERO
 	if is_movement_ongoing():
-		set_movement_direction.emit(direction_vector)
+		var rotated_direction = -direction_vector.rotated(Vector3.UP, _camera_pivot.rotation.y)
+		set_movement_direction.emit(rotated_direction)
 		

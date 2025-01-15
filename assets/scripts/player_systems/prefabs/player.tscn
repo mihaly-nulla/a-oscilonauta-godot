@@ -94,26 +94,24 @@ albedo_color = Color(0.462745, 0.462745, 0.462745, 1)
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_wek2k"]
 radius = 1.0
 
-[node name="Player" type="Node3D"]
-
-[node name="PlayerController" type="CharacterBody3D" parent="."]
+[node name="PlayerController" type="CharacterBody3D"]
 script = ExtResource("1_kcnow")
 movement_states = {
 "stand": ExtResource("2_ncao2"),
 "walk": ExtResource("3_4bund")
 }
 
-[node name="MovementController" type="Node" parent="PlayerController" node_paths=PackedStringArray("player", "mesh_root")]
+[node name="MovementController" type="Node" parent="." node_paths=PackedStringArray("player", "mesh_root")]
 script = ExtResource("4_yre6c")
 player = NodePath("..")
 mesh_root = NodePath("../MeshRoot")
 
-[node name="MeshRoot" type="Node3D" parent="PlayerController"]
+[node name="MeshRoot" type="Node3D" parent="."]
 transform = Transform3D(0.707107, 0, -0.707107, 0, 1, 0, 0.707107, 0, 0.707107, 0, 0, 0)
 
-[node name="Rogue" parent="PlayerController/MeshRoot" instance=ExtResource("5_qh3ox")]
+[node name="Rogue" parent="MeshRoot" instance=ExtResource("5_qh3ox")]
 
-[node name="Skeleton3D" parent="PlayerController/MeshRoot/Rogue/Rig" index="0"]
+[node name="Skeleton3D" parent="MeshRoot/Rogue/Rig" index="0"]
 bones/4/rotation = Quaternion(-0.514121, -0.485468, -0.485468, 0.514122)
 bones/4/scale = Vector3(0.999999, 0.999999, 1)
 bones/5/rotation = Quaternion(1.64805e-09, -5.95036e-08, -0.0552855, 0.998471)
@@ -165,56 +163,58 @@ bones/44/rotation = Quaternion(0.5, 0.5, 0.5, -0.5)
 bones/45/rotation = Quaternion(-0.707107, -7.27951e-08, -7.27951e-08, 0.707107)
 bones/46/rotation = Quaternion(-0.5, 0.5, 0.5, 0.5)
 
-[node name="Knife_Offhand" parent="PlayerController/MeshRoot/Rogue/Rig/Skeleton3D" index="0"]
+[node name="Knife_Offhand" parent="MeshRoot/Rogue/Rig/Skeleton3D" index="0"]
 transform = Transform3D(-0.999999, -6.12935e-07, -5.99785e-07, -6.31091e-07, -1.18993e-06, 1, -6.31565e-07, 0.999999, 1.2195e-06, 0.883132, 1.04926, -1.59729e-05)
 
-[node name="1H_Crossbow" parent="PlayerController/MeshRoot/Rogue/Rig/Skeleton3D" index="1"]
+[node name="1H_Crossbow" parent="MeshRoot/Rogue/Rig/Skeleton3D" index="1"]
 transform = Transform3D(-9.93752e-07, 4.64738e-07, -0.999999, -1, -1.01015e-06, 1.02506e-06, -1.03971e-06, 0.999999, 4.83368e-07, -0.778504, 1.04926, -0.0103741)
 visible = false
 
-[node name="2H_Crossbow" parent="PlayerController/MeshRoot/Rogue/Rig/Skeleton3D" index="2"]
+[node name="2H_Crossbow" parent="MeshRoot/Rogue/Rig/Skeleton3D" index="2"]
 transform = Transform3D(-9.93752e-07, 4.64738e-07, -0.999999, -1, -1.01015e-06, 1.02506e-06, -1.03971e-06, 0.999999, 4.83368e-07, -0.778504, 1.04926, -0.0103741)
 visible = false
 
-[node name="Knife" parent="PlayerController/MeshRoot/Rogue/Rig/Skeleton3D" index="3"]
+[node name="Knife" parent="MeshRoot/Rogue/Rig/Skeleton3D" index="3"]
 transform = Transform3D(0.999999, 6.12926e-07, -9.75513e-07, -1.00682e-06, -1.309e-06, -1, -6.31556e-07, 0.999999, -1.33856e-06, -0.883132, 1.04926, -1.56391e-05)
 
-[node name="Throwable" parent="PlayerController/MeshRoot/Rogue/Rig/Skeleton3D" index="4"]
+[node name="Throwable" parent="MeshRoot/Rogue/Rig/Skeleton3D" index="4"]
 transform = Transform3D(0.999999, 6.27658e-07, -9.89199e-07, -1.02051e-06, -1.18979e-06, -1, -6.46288e-07, 0.999999, -1.21935e-06, -0.883132, 1.04926, 0.18023)
 
-[node name="Rogue_Cape" parent="PlayerController/MeshRoot/Rogue/Rig/Skeleton3D" index="5"]
+[node name="Rogue_Cape" parent="MeshRoot/Rogue/Rig/Skeleton3D" index="5"]
 transform = Transform3D(1, 1.25214e-21, -5.0822e-21, -1.25214e-21, 1, 4.30479e-42, 5.0822e-21, 1.43493e-42, 1, 0, 1.21587, 0)
 
-[node name="Rogue_Cape" parent="PlayerController/MeshRoot/Rogue/Rig/Skeleton3D/Rogue_Cape" index="0"]
+[node name="Rogue_Cape" parent="MeshRoot/Rogue/Rig/Skeleton3D/Rogue_Cape" index="0"]
 surface_material_override/0 = SubResource("StandardMaterial3D_q6prx")
 
-[node name="Rogue_ArmLeft" parent="PlayerController/MeshRoot/Rogue/Rig/Skeleton3D" index="6"]
+[node name="Rogue_ArmLeft" parent="MeshRoot/Rogue/Rig/Skeleton3D" index="6"]
 surface_material_override/0 = SubResource("StandardMaterial3D_n7dmt")
 
-[node name="Rogue_ArmRight" parent="PlayerController/MeshRoot/Rogue/Rig/Skeleton3D" index="7"]
+[node name="Rogue_ArmRight" parent="MeshRoot/Rogue/Rig/Skeleton3D" index="7"]
 surface_material_override/0 = SubResource("StandardMaterial3D_ns6ty")
 
-[node name="Rogue_Body" parent="PlayerController/MeshRoot/Rogue/Rig/Skeleton3D" index="8"]
+[node name="Rogue_Body" parent="MeshRoot/Rogue/Rig/Skeleton3D" index="8"]
 surface_material_override/0 = SubResource("StandardMaterial3D_ubser")
 
-[node name="Rogue_Head" parent="PlayerController/MeshRoot/Rogue/Rig/Skeleton3D" index="9"]
+[node name="Rogue_Head" parent="MeshRoot/Rogue/Rig/Skeleton3D" index="9"]
 surface_material_override/0 = SubResource("StandardMaterial3D_fjtl5")
 
-[node name="CollisionBox" type="CollisionShape3D" parent="PlayerController"]
+[node name="CollisionBox" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.04729, 0)
 shape = SubResource("CapsuleShape3D_wek2k")
 
-[node name="CameraPivot" type="Node3D" parent="PlayerController"]
+[node name="CameraPivot" type="Node3D" parent="."]
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0, 0)
 
-[node name="Camera3D" type="Camera3D" parent="PlayerController/CameraPivot"]
+[node name="Camera3D" type="Camera3D" parent="CameraPivot"]
 transform = Transform3D(0.707107, 0.353553, -0.612372, 0, 0.866026, 0.5, 0.707107, -0.353553, 0.612372, -50, 40, 50)
 fov = 12.0
 size = 17.0
 near = 10.0
 far = 180.0
 
-[connection signal="set_movement_direction" from="PlayerController" to="PlayerController/MovementController" method="_on_set_movement_direction"]
-[connection signal="set_movement_state" from="PlayerController" to="PlayerController/MovementController" method="_on_set_movement_state"]
+[node name="Player" type="Node3D" parent="."]
 
-[editable path="PlayerController/MeshRoot/Rogue"]
+[connection signal="set_movement_direction" from="." to="MovementController" method="_on_set_movement_direction"]
+[connection signal="set_movement_state" from="." to="MovementController" method="_on_set_movement_state"]
+
+[editable path="MeshRoot/Rogue"]
