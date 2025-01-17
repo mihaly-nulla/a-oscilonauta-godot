@@ -1,0 +1,144 @@
+[gd_scene load_steps=18 format=3 uid="uid://dkap5mnkl4dun"]
+
+[ext_resource type="Script" path="res://assets/scripts/general_systems/interaction_system/frequency_interaction/entity/interactables/generic_sphere/entity_wave_sphere.gd" id="1_nf16e"]
+[ext_resource type="PackedScene" uid="uid://cdswcepotd2a6" path="res://assets/scripts/general_systems/interaction_system/frequency_interaction/component/frequency_component/frequency_component.tscn" id="2_kh1il"]
+[ext_resource type="PackedScene" uid="uid://dank12w17tdmi" path="res://assets/scripts/general_systems/interaction_system/frequency_interaction/component/amplitude_component/amplitude_component.tscn" id="3_fw4vx"]
+[ext_resource type="Shader" path="res://assets/vfx/shaders/frequency_resonance.gdshader" id="4_618v5"]
+[ext_resource type="PackedScene" uid="uid://c8ic51dur8ksm" path="res://assets/scripts/general_systems/interaction_system/frequency_interaction/component/wave_interactable_component/wave_interactable_component.tscn" id="5_mopln"]
+[ext_resource type="Shader" path="res://assets/vfx/shaders/cel_shading.gdshader" id="6_x5knp"]
+[ext_resource type="Texture2D" uid="uid://bxqwvbsq1bboc" path="res://assets/vfx/textures/cel_shading_color_grad.tres" id="7_a0ibc"]
+[ext_resource type="Texture2D" uid="uid://dkdimcnfossv3" path="res://assets/vfx/textures/cel_shading_fresnel_grad.tres" id="8_v2tx2"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jdm74"]
+render_priority = 0
+shader = ExtResource("4_618v5")
+shader_parameter/wave_color = Color(0, 0, 0, 1)
+shader_parameter/effect_roughness = null
+shader_parameter/uv_scale = null
+shader_parameter/uv_offset = null
+shader_parameter/frequency = 0.0
+shader_parameter/amplitude = 0.1
+shader_parameter/vibrate = false
+
+[sub_resource type="SphereMesh" id="SphereMesh_koats"]
+material = SubResource("ShaderMaterial_jdm74")
+
+[sub_resource type="Shader" id="Shader_cdjws"]
+code = "shader_type spatial;
+render_mode
+	blend_mix,
+	depth_draw_opaque,
+	cull_back,
+	diffuse_burley,
+	specular_schlick_ggx;
+
+/* Appearence Parameters */
+uniform vec4 wave_color : source_color;
+uniform sampler2D shader_texture :
+	source_color,
+	filter_linear_mipmap,
+	repeat_enable;
+
+uniform float effect_roughness : hint_range(0,1);
+uniform vec3 uv_scale;
+uniform vec3 uv_offset;
+uniform float frequency = 0.0;
+uniform float amplitude = 0.1;
+uniform bool vibrate = false;
+/* End Appearence Parameters */
+
+void vertex() {
+	if(vibrate){
+		UV = UV * uv_scale.xy + uv_offset.xy * (TIME*frequency);
+		vec4 albedo_tex = textureLod(shader_texture, UV, 0);
+		VERTEX += NORMAL * albedo_tex.r * amplitude;
+	}
+}
+
+void fragment() {
+	vec2 base_uv = UV;
+	vec4 shader_tex = texture(shader_texture, base_uv);
+	ALBEDO = wave_color.rgb * shader_tex.rgb;
+	ROUGHNESS = effect_roughness;
+}
+"
+
+[sub_resource type="Gradient" id="Gradient_j7ldp"]
+offsets = PackedFloat32Array(0, 0.449367, 0.50211, 0.544304, 0.594937, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_0nwt3"]
+gradient = SubResource("Gradient_j7ldp")
+fill_to = Vector2(0, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_kwa50"]
+render_priority = 0
+shader = SubResource("Shader_cdjws")
+shader_parameter/wave_color = Color(0.856791, 0.457057, 3.85046e-07, 1)
+shader_parameter/effect_roughness = 0.0
+shader_parameter/uv_scale = Vector3(1, 1, 1)
+shader_parameter/uv_offset = Vector3(1, 1, 1)
+shader_parameter/frequency = 0.5
+shader_parameter/amplitude = 0.1
+shader_parameter/vibrate = true
+shader_parameter/shader_texture = SubResource("GradientTexture2D_0nwt3")
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_e855v"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_uagrd"]
+render_priority = 0
+shader = ExtResource("6_x5knp")
+shader_parameter/albedo = Color(0.398354, 0.458672, 0.484007, 1)
+shader_parameter/point_size = 0.1
+shader_parameter/roughness = 0.0
+shader_parameter/metallic_texture_channel = Vector4(0, 0, 0, 0)
+shader_parameter/specular = 0.0
+shader_parameter/metallic = 0.15
+shader_parameter/uv1_scale = null
+shader_parameter/uv1_offset = null
+shader_parameter/uv2_scale = null
+shader_parameter/uv2_offset = null
+shader_parameter/has_albedo_texture = false
+shader_parameter/color_gradient = ExtResource("7_a0ibc")
+shader_parameter/fresnel_gradient = ExtResource("8_v2tx2")
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_1ra4n"]
+material = SubResource("ShaderMaterial_uagrd")
+
+[node name="WavyLamp5HZ" type="Node3D"]
+
+[node name="EnityWaveSphere" type="Node3D" parent="."]
+script = ExtResource("1_nf16e")
+
+[node name="FrequencyComponent" parent="EnityWaveSphere" instance=ExtResource("2_kh1il")]
+frequency = 5.0
+
+[node name="AmplitudeComponent" parent="EnityWaveSphere" instance=ExtResource("3_fw4vx")]
+amplitude = 1.0
+
+[node name="ObjectMesh" type="MeshInstance3D" parent="EnityWaveSphere"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.650925, 0)
+mesh = SubResource("SphereMesh_koats")
+surface_material_override/0 = SubResource("ShaderMaterial_kwa50")
+
+[node name="WaveInteractableComponent" parent="EnityWaveSphere" instance=ExtResource("5_mopln")]
+
+[node name="CollisionComponent" parent="EnityWaveSphere/WaveInteractableComponent" index="0"]
+shape = SubResource("SphereShape3D_e855v")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+mesh = SubResource("CylinderMesh_1ra4n")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+light_color = Color(0.956894, 0.278014, 3.85046e-07, 1)
+light_energy = 7.0
+shadow_enabled = true
+omni_range = 7.0
+
+[connection signal="_frequency_interacted_" from="EnityWaveSphere/WaveInteractableComponent" to="EnityWaveSphere" method="_on_wave_pulse_frequency_interacted"]
+
+[editable path="EnityWaveSphere/FrequencyComponent"]
+[editable path="EnityWaveSphere/AmplitudeComponent"]
+[editable path="EnityWaveSphere/WaveInteractableComponent"]

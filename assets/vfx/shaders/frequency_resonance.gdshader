@@ -12,7 +12,7 @@ uniform sampler2D shader_texture :
 	source_color,
 	filter_linear_mipmap,
 	repeat_enable;
-	
+
 uniform float effect_roughness : hint_range(0,1);
 uniform vec3 uv_scale;
 uniform vec3 uv_offset;

@@ -1,0 +1,7 @@
+[gd_resource type="GradientTexture2D" load_steps=2 format=3 uid="uid://dkdimcnfossv3"]
+
+[sub_resource type="Gradient" id="Gradient_3jdxi"]
+offsets = PackedFloat32Array(0.58, 0.777)
+
+[resource]
+gradient = SubResource("Gradient_3jdxi")

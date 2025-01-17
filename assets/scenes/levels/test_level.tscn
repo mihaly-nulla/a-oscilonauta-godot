@@ -1,24 +1,37 @@
-[gd_scene load_steps=10 format=3 uid="uid://cjadpj8ggyj2x"]
+[gd_scene load_steps=9 format=3 uid="uid://cjadpj8ggyj2x"]
 
+[ext_resource type="Material" uid="uid://dp46s1ve43yhf" path="res://assets/vfx/materials/sky_shader.tres" id="1_ab7u6"]
 [ext_resource type="PackedScene" uid="uid://bri6aj24eiqm3" path="res://assets/scripts/player_systems/prefabs/player.tscn" id="1_f05an"]
-[ext_resource type="Material" uid="uid://cxfyrxmp0jo5c" path="res://assets/vfx/materials/sky.tres" id="2_b6afy"]
 [ext_resource type="PackedScene" uid="uid://c5rl0h5hefbj3" path="res://assets/scripts/general_systems/generative_npc_system/Prefabs/generative_npc_system.tscn" id="3_mky0b"]
 [ext_resource type="PackedScene" uid="uid://cenkdih4o3meq" path="res://assets/scripts/general_systems/interaction_system/frequency_interaction/entity/interactables/generic_sphere/entity_wave_sphere.tscn" id="5_k28pt"]
-[ext_resource type="PackedScene" uid="uid://ckqeji5kixeab" path="res://assets/models/table_long.gltf" id="5_l0vhd"]
 [ext_resource type="PackedScene" uid="uid://cyfs5rgigqypo" path="res://assets/scripts/item_systems/wave_inductor_system/prefabs/wave_oscilator.tscn" id="6_2ijod"]
 
-[sub_resource type="Sky" id="Sky_y7lb5"]
-sky_material = ExtResource("2_b6afy")
+[sub_resource type="Sky" id="Sky_ii8cu"]
+sky_material = ExtResource("1_ab7u6")
 
-[sub_resource type="Environment" id="Environment_qyddi"]
+[sub_resource type="Environment" id="Environment_k1i3e"]
 background_mode = 2
-sky = SubResource("Sky_y7lb5")
+sky = SubResource("Sky_ii8cu")
+ambient_light_source = 3
+ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_sky_contribution = 0.75
+tonemap_mode = 3
+tonemap_exposure = 0.75
+glow_enabled = true
+glow_levels/3 = 2.0
+glow_intensity = 1.5
+glow_bloom = 0.05
+glow_hdr_threshold = 0.75
+fog_aerial_perspective = 0.759
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_2efmx"]
 top_radius = 1.0
 bottom_radius = 1.0
 
 [node name="TestLevel" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_k1i3e")
 
 [node name="TestGround" type="CSGBox3D" parent="."]
 use_collision = true
@@ -27,11 +40,8 @@ size = Vector3(10, 0.5, 10)
 [node name="Player" parent="." instance=ExtResource("1_f05an")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.278701, 0)
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
-environment = SubResource("Environment_qyddi")
-
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
-transform = Transform3D(0.508051, 0.425419, -0.748934, 0.609051, 0.437403, 0.661616, 0.60905, -0.792273, -0.0368795, 0, 0, 0)
+transform = Transform3D(0.382652, -0.0241199, -0.923576, -0.923895, -0.00998984, -0.382521, 2.75403e-09, 0.999659, -0.0261069, 0, 0, 0)
 shadow_enabled = true
 
 [node name="GenerativeNPCSystem" parent="." instance=ExtResource("3_mky0b")]
@@ -49,8 +59,5 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.03014, 1.18927, 0)
 
 [node name="EnityWaveSphere3" parent="." instance=ExtResource("5_k28pt")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.30402, -2.93221)
-
-[node name="table_long2" parent="." instance=ExtResource("5_l0vhd")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9949, 0.25, -1.74601)
 
 [node name="WaveOscilator" parent="." instance=ExtResource("6_2ijod")]

@@ -2,15 +2,14 @@ extends Node3D
 
 var object_mesh : MeshInstance3D
 var frequency_wave_material
+@export var is_resonance : bool = false
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	frequency_wave_material = ResourceLoader.load("res://assets/vfx/materials/obj_wave_shader_material.tres")
 	object_mesh = self.get_node_or_null("ObjectMesh")
-	if object_mesh:
+	if object_mesh and is_resonance:
 		object_mesh.set_surface_override_material(0, null)
-		print("ObjectMesh encontrado e material removido.")
-	else:
-		print("ObjectMesh não encontrado!")
+
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):

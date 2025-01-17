@@ -6,11 +6,11 @@
 [resource]
 render_priority = 0
 shader = ExtResource("1_h3gtq")
-shader_parameter/wave_color = Color(0.270714, 0.884672, 0.914865, 1)
+shader_parameter/wave_color = Color(0.557221, 0.888282, 0.453669, 1)
 shader_parameter/effect_roughness = 0.0
 shader_parameter/uv_scale = Vector3(1, 1, 1)
 shader_parameter/uv_offset = Vector3(1, 1, 1)
-shader_parameter/frequency = 1.0
+shader_parameter/frequency = 1.5
 shader_parameter/amplitude = 0.1
 shader_parameter/vibrate = true
 shader_parameter/shader_texture = ExtResource("2_7cux5")
