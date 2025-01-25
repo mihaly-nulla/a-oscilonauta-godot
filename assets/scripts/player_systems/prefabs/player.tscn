@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=4 uid="uid://bri6aj24eiqm3"]
+[gd_scene load_steps=21 format=4 uid="uid://bri6aj24eiqm3"]
 
 [ext_resource type="Script" path="res://assets/scripts/player_systems/input_controller.gd" id="1_kcnow"]
 [ext_resource type="Resource" uid="uid://dm8vauijwe4if" path="res://assets/scripts/player_systems/movement_system/states/stand.tres" id="2_ncao2"]
@@ -6,6 +6,11 @@
 [ext_resource type="Script" path="res://assets/scripts/player_systems/movement_system/movement_controller.gd" id="4_yre6c"]
 [ext_resource type="PackedScene" uid="uid://d2g12xcvbyiec" path="res://assets/models/characters/astra/Rogue.glb" id="5_qh3ox"]
 [ext_resource type="Texture2D" uid="uid://brvo8008s6m76" path="res://assets/models/characters/astra/Rogue_rogue_texture.png" id="6_fvclg"]
+[ext_resource type="PackedScene" uid="uid://dab8lx5ewho12" path="res://assets/scripts/general_systems/interaction_system/interaction_components/interactor/player_interactor/player_interactor_component.tscn" id="7_l2wqr"]
+[ext_resource type="Material" uid="uid://b4kp65jmckyrk" path="res://assets/vfx/materials/obj_wave_shader_material.tres" id="8_0b3nd"]
+[ext_resource type="PackedScene" uid="uid://dank12w17tdmi" path="res://assets/scripts/general_systems/interaction_system/frequency_interaction/component/amplitude_component/amplitude_component.tscn" id="9_wdh40"]
+[ext_resource type="PackedScene" uid="uid://cdswcepotd2a6" path="res://assets/scripts/general_systems/interaction_system/frequency_interaction/component/frequency_component/frequency_component.tscn" id="10_qpyeo"]
+[ext_resource type="PackedScene" uid="uid://chicmknu2a0fe" path="res://assets/scripts/general_systems/interaction_system/frequency_interaction/component/wave_interactor_component/wave_interactor_component.tscn" id="11_no1a2"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_f2of4"]
 resource_name = "rogue_texture"
@@ -44,6 +49,22 @@ transparency = 1
 no_depth_test = true
 shading_mode = 0
 albedo_color = Color(0.462745, 0.462745, 0.462745, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_id68h"]
+size = Vector3(5, 2, 2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_q4wlh"]
+albedo_color = Color(0.347817, 0.347817, 0.347817, 1)
+metallic = 1.0
+roughness = 0.2
+
+[sub_resource type="SphereMesh" id="SphereMesh_t1ecn"]
+material = SubResource("StandardMaterial3D_q4wlh")
+
+[sub_resource type="TorusMesh" id="TorusMesh_r8rwx"]
+material = ExtResource("8_0b3nd")
+inner_radius = 0.659
+outer_radius = 0.759
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_wek2k"]
 radius = 1.0
@@ -141,6 +162,32 @@ transform = Transform3D(1, 1.25214e-21, -5.0822e-21, -1.25214e-21, 1, 4.30479e-4
 mesh = SubResource("ArrayMesh_vwwhg")
 surface_material_override/0 = SubResource("StandardMaterial3D_ubser")
 
+[node name="PlayerInteractorComponent" parent="MeshRoot" instance=ExtResource("7_l2wqr")]
+transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, 0, 1, 0)
+
+[node name="CollisionComponent" parent="MeshRoot/PlayerInteractorComponent" index="0"]
+transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, -1.5, 0.127306, 1.5)
+shape = SubResource("BoxShape3D_id68h")
+
+[node name="Atlas" type="Node3D" parent="MeshRoot"]
+transform = Transform3D(0.424264, 0, 0.424264, 0, 0.6, 0, -0.424264, 0, 0.424264, 1.41421, 1, -1.41421)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="MeshRoot/Atlas"]
+mesh = SubResource("SphereMesh_t1ecn")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="MeshRoot/Atlas/MeshInstance3D"]
+mesh = SubResource("TorusMesh_r8rwx")
+
+[node name="WaveOscilator" type="Node3D" parent="MeshRoot/Atlas"]
+
+[node name="AmplitudeComponent" parent="MeshRoot/Atlas/WaveOscilator" instance=ExtResource("9_wdh40")]
+amplitude = 1.0
+
+[node name="FrequencyComponent" parent="MeshRoot/Atlas/WaveOscilator" instance=ExtResource("10_qpyeo")]
+frequency = 5.0
+
+[node name="WaveInteractorComponent" parent="MeshRoot/Atlas/WaveOscilator" instance=ExtResource("11_no1a2")]
+
 [node name="CollisionBox" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.04729, 0)
 shape = SubResource("CapsuleShape3D_wek2k")
@@ -157,5 +204,7 @@ far = 180.0
 
 [connection signal="set_movement_direction" from="." to="MovementController" method="_on_set_movement_direction"]
 [connection signal="set_movement_state" from="." to="MovementController" method="_on_set_movement_state"]
+[connection signal="area_exited" from="MeshRoot/PlayerInteractorComponent" to="MeshRoot/PlayerInteractorComponent" method="_on_area_exited"]
 
 [editable path="MeshRoot/Rogue"]
+[editable path="MeshRoot/PlayerInteractorComponent"]

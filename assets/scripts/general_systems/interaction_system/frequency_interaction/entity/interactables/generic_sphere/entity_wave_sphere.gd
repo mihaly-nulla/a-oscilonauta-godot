@@ -1,11 +1,13 @@
 extends Node3D
 
+var oscilating : bool = false
 var object_mesh : MeshInstance3D
 var frequency_wave_material
 @export var is_resonance : bool = false
+@export var material_key : String
 # Called when the node enters the scene tree for the first time.
 func _ready():
-	frequency_wave_material = ResourceLoader.load("res://assets/vfx/materials/obj_wave_shader_material.tres")
+	frequency_wave_material = ResourceLoader.load("res://assets/vfx/materials/wavy_material/"+material_key+".tres")
 	object_mesh = self.get_node_or_null("ObjectMesh")
 	if object_mesh and is_resonance:
 		object_mesh.set_surface_override_material(0, null)
@@ -23,13 +25,7 @@ func _on_wave_pulse_frequency_interacted(frequency, amplitude):
 		var amplitude_component = get_node("AmplitudeComponent")
 		
 		if frequency_component.has_method("get_frequency") and amplitude_component.has_method("get_amplitude"):
-			if frequency_component.get_frequency() == frequency and amplitude_component.get_amplitude() == amplitude:
+			if frequency_component.get_frequency() == frequency and amplitude_component.get_amplitude() == amplitude and not oscilating:
 				object_mesh.set_surface_override_material(0, frequency_wave_material)
-				print("Pisca pisca estrelinha")
-			else:
-				print("Valores errados")
-		else:
-			print("Nao e objeto de frequencia")
-	else:
-		print("ERRO")
+				oscilating = true
 		

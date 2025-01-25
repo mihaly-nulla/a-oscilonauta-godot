@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://c3pm1eu06w0d"]
+
+[ext_resource type="Shader" path="res://assets/vfx/shaders/frequency_resonance.gdshader" id="1_npg2n"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_npg2n")
+shader_parameter/wave_color = Color(0, 0, 0, 1)
+shader_parameter/effect_roughness = null
+shader_parameter/uv_scale = null
+shader_parameter/uv_offset = null
+shader_parameter/frequency = 0.0
+shader_parameter/amplitude = 0.1
+shader_parameter/vibrate = false

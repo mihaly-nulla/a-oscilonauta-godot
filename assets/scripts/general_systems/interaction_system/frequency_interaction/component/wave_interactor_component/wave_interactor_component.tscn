@@ -9,7 +9,7 @@
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_33lxw"]
 render_priority = 0
 shader = ExtResource("3_ilh77")
-shader_parameter/base_color = Color(1, 0.399114, 0.62311, 1)
+shader_parameter/base_color = Color(0.726781, 0.647536, 7.70092e-07, 1)
 shader_parameter/wavy_factor = 0.1
 shader_parameter/frequency_factor = 4.0
 shader_parameter/amplitude_factor = 1.0

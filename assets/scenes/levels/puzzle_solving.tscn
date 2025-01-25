@@ -1,12 +1,12 @@
 [gd_scene load_steps=10 format=3 uid="uid://167j0jdnvjlw"]
 
 [ext_resource type="Material" uid="uid://dp46s1ve43yhf" path="res://assets/vfx/materials/sky_shader.tres" id="1_k4flx"]
+[ext_resource type="PackedScene" uid="uid://co0g0k6xw3kwe" path="res://assets/scripts/general_systems/doorway_system/frequency_passage/entity/moving_bridge.tscn" id="2_ddioe"]
 [ext_resource type="PackedScene" uid="uid://bri6aj24eiqm3" path="res://assets/scripts/player_systems/prefabs/player.tscn" id="2_y8rim"]
 [ext_resource type="PackedScene" uid="uid://c5rl0h5hefbj3" path="res://assets/scripts/general_systems/generative_npc_system/Prefabs/generative_npc_system.tscn" id="3_ahwfh"]
-[ext_resource type="PackedScene" uid="uid://dkap5mnkl4dun" path="res://assets/models/props/wavy_lamp_5_hz.tscn" id="5_4eroq"]
-[ext_resource type="PackedScene" uid="uid://cyfs5rgigqypo" path="res://assets/scripts/item_systems/wave_inductor_system/prefabs/wave_oscilator.tscn" id="5_idn61"]
-[ext_resource type="PackedScene" uid="uid://dx5rqk4l6dyn3" path="res://assets/models/props/wavy_lamp_10hz.tscn" id="6_hb5mh"]
-[ext_resource type="PackedScene" uid="uid://b8jorhvp0ess6" path="res://assets/models/props/wavy_lamp_15hz.tscn" id="7_k304a"]
+[ext_resource type="PackedScene" uid="uid://b8jorhvp0ess6" path="res://assets/models/props/wavy_lamp_15hz.tscn" id="4_2qhxi"]
+[ext_resource type="PackedScene" uid="uid://dkap5mnkl4dun" path="res://assets/models/props/wavy_lamp_5hz.tscn" id="4_pi43h"]
+[ext_resource type="PackedScene" uid="uid://dx5rqk4l6dyn3" path="res://assets/models/props/wavy_lamp_10hz.tscn" id="6_ayb75"]
 
 [sub_resource type="Sky" id="Sky_ii8cu"]
 sky_material = ExtResource("1_k4flx")
@@ -24,7 +24,6 @@ glow_levels/3 = 2.0
 glow_intensity = 1.5
 glow_bloom = 0.05
 glow_hdr_threshold = 0.75
-fog_enabled = true
 fog_light_color = Color(0.86182, 0.64132, 0.42587, 1)
 fog_aerial_perspective = 0.759
 
@@ -33,49 +32,60 @@ fog_aerial_perspective = 0.759
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_k1i3e")
 
-[node name="TestGround" type="CSGBox3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.2915, 0, 0)
-use_collision = true
-size = Vector3(50, 0.5, 20)
+[node name="MovingBridge" parent="." instance=ExtResource("2_ddioe")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.979404, 10.5207)
 
 [node name="Player" parent="." instance=ExtResource("2_y8rim")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.278701, 0)
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
-transform = Transform3D(0.98234, 0.00488517, 0.18706, 0.187125, -0.0256456, -0.981997, 1.33535e-09, 0.999659, -0.0261068, 0, 0, 0)
+transform = Transform3D(0.982336, 0.00488233, 0.187064, 0.180759, 0.233961, -0.95529, -0.0484301, 0.972239, 0.228945, 0, 0, 0)
 shadow_enabled = true
 
 [node name="GenerativeNPCSystem" parent="." instance=ExtResource("3_ahwfh")]
-prompt = "Quanto é 2+2?"
+prompt = "O que é frequência?"
 
-[node name="WaveOscilator" parent="." instance=ExtResource("5_idn61")]
+[node name="RiverFloor2" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -10.6603, -91.1222)
+size = Vector3(200, 18.5221, 202)
 
-[node name="LaboratoryHallway" type="CSGCombiner3D" parent="."]
+[node name="RiverFloor" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -18, 76.5)
+size = Vector3(200, 1, 547)
 
-[node name="CSGBox3D" type="CSGBox3D" parent="LaboratoryHallway"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.2365, 1.76824, 0)
-size = Vector3(50, 4, 20)
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="."]
+use_collision = true
 
-[node name="CSGBox3D2" type="CSGBox3D" parent="LaboratoryHallway"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.67162, 4.92134, 0)
+[node name="PlatformBasis1" type="CSGBox3D" parent="CSGCombiner3D"]
+use_collision = true
+size = Vector3(16.8867, 2.56502, 20)
+
+[node name="PlatformBasis2" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.783438, 0)
 operation = 2
-size = Vector3(15, 10.3657, 17)
+use_collision = true
+size = Vector3(14.887, 2.565, 18)
 
-[node name="CSGBox3D3" type="CSGBox3D" parent="LaboratoryHallway"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.672, 5.21163, 0)
+[node name="Doorway" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.940674, 9.51572)
 operation = 2
-size = Vector3(15, 10.9473, 17)
+size = Vector3(4, 2.88135, 1.55707)
 
-[node name="CSGBox3D4" type="CSGBox3D" parent="LaboratoryHallway"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.672, 5.212, 0)
-operation = 2
-size = Vector3(15, 10.9473, 17)
+[node name="Lamps" type="Node3D" parent="."]
 
-[node name="WavyLamp5HZ" parent="." instance=ExtResource("5_4eroq")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 2, -4)
+[node name="WavyLamp15HZ" parent="Lamps" instance=ExtResource("4_2qhxi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 1, 4)
 
-[node name="WavyLamp10HZ" parent="." instance=ExtResource("6_hb5mh")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 2, 4)
+[node name="WavyLamp15HZ_2" parent="Lamps" instance=ExtResource("4_2qhxi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 1, 7)
 
-[node name="WavyLamp15HZ" parent="." instance=ExtResource("7_k304a")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 2, 0)
+[node name="WavyLamp5HZ" parent="Lamps" instance=ExtResource("4_pi43h")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 1, 7)
+
+[node name="WavyLamp5HZ_2" parent="Lamps" instance=ExtResource("4_pi43h")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 1, 4)
+
+[node name="WavyLamp10HZ" parent="Lamps" instance=ExtResource("6_ayb75")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 1, 1)
+
+[node name="WavyLamp10HZ_2" parent="Lamps" instance=ExtResource("6_ayb75")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 1, 1)

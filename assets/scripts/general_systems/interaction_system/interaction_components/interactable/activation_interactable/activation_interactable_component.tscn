@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://wnequppto836"]
+
+[ext_resource type="Script" path="res://assets/scripts/general_systems/interaction_system/interaction_components/interactable/activation_interactable/activation_interactable.gd" id="1_hhnh1"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rrx27"]
+
+[node name="ActivationInteractableComponent" type="Area3D"]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_hhnh1")
+
+[node name="CollisionComponent" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_rrx27")

@@ -11,13 +11,17 @@ config_version=5
 [application]
 
 config/name="A Oscilonauta"
-run/main_scene="res://assets/scenes/levels/test_level.tscn"
+run/main_scene="res://assets/scenes/levels/puzzle_solving.tscn"
 config/features=PackedStringArray("4.3", "C#", "Mobile")
 config/icon="res://icon.svg"
 
 [dotnet]
 
 project/assembly_name="A Oscilonauta"
+
+[editor_plugins]
+
+enabled=PackedStringArray()
 
 [input]
 
@@ -69,11 +73,27 @@ left_click={
 "events": [Object(InputEventMouseButton,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"button_mask":1,"position":Vector2(146, 8),"global_position":Vector2(155, 54),"factor":1.0,"button_index":1,"canceled":false,"pressed":true,"double_click":false,"script":null)
 ]
 }
+wave_pulse={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":4194325,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
+]
+}
 
 [layer_names]
 
 3d_physics/layer_2="interactable"
 
-[rendering]
+[shader_globals]
 
-renderer/rendering_method="mobile"
+wind_direction={
+"type": "vec3",
+"value": Vector3(0, 0, 0)
+}
+player_position={
+"type": "vec3",
+"value": Vector3(0, 0, 0)
+}
+wind_intensity={
+"type": "float",
+"value": 0.0
+}

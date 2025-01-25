@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://cvta47chtfv6b"]
+
+[ext_resource type="Script" path="res://assets/scripts/general_systems/interaction_system/interaction_components/interactable/lamp_interactable/interactable_light.gd" id="1_ojjgj"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rrx27"]
+
+[node name="InteractableLightComponent" type="Area3D"]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_ojjgj")
+
+[node name="CollisionComponent" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_rrx27")
