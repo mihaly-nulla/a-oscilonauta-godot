@@ -184,7 +184,7 @@ mesh = SubResource("TorusMesh_r8rwx")
 amplitude = 1.0
 
 [node name="FrequencyComponent" parent="MeshRoot/Atlas/WaveOscilator" instance=ExtResource("10_qpyeo")]
-frequency = 5.0
+frequency = 10.0
 
 [node name="WaveInteractorComponent" parent="MeshRoot/Atlas/WaveOscilator" instance=ExtResource("11_no1a2")]
 

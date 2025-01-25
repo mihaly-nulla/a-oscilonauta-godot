@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3 uid="uid://dx5rqk4l6dyn3"]
+[gd_scene load_steps=14 format=3 uid="uid://dx5rqk4l6dyn3"]
 
 [ext_resource type="Script" path="res://assets/scripts/general_systems/interaction_system/frequency_interaction/entity/interactables/generic_sphere/entity_wave_sphere.gd" id="1_kyf51"]
 [ext_resource type="PackedScene" uid="uid://cdswcepotd2a6" path="res://assets/scripts/general_systems/interaction_system/frequency_interaction/component/frequency_component/frequency_component.tscn" id="2_ooip5"]
@@ -13,66 +13,6 @@
 
 [sub_resource type="SphereMesh" id="SphereMesh_koats"]
 material = ExtResource("4_5h56l")
-
-[sub_resource type="Shader" id="Shader_c0an5"]
-code = "shader_type spatial;
-render_mode
-	blend_mix,
-	depth_draw_opaque,
-	cull_back,
-	diffuse_burley,
-	specular_schlick_ggx;
-
-/* Appearence Parameters */
-uniform vec4 wave_color : source_color;
-uniform sampler2D shader_texture :
-	source_color,
-	filter_linear_mipmap,
-	repeat_enable;
-
-uniform float effect_roughness : hint_range(0,1);
-uniform vec3 uv_scale;
-uniform vec3 uv_offset;
-uniform float frequency = 0.0;
-uniform float amplitude = 0.1;
-uniform bool vibrate = false;
-/* End Appearence Parameters */
-
-void vertex() {
-	if(vibrate){
-		UV = UV * uv_scale.xy + uv_offset.xy * (TIME*frequency);
-		vec4 albedo_tex = textureLod(shader_texture, UV, 0);
-		VERTEX += NORMAL * albedo_tex.r * amplitude;
-	}
-}
-
-void fragment() {
-	vec2 base_uv = UV;
-	vec4 shader_tex = texture(shader_texture, base_uv);
-	ALBEDO = wave_color.rgb * shader_tex.rgb;
-	ROUGHNESS = effect_roughness;
-}
-"
-
-[sub_resource type="Gradient" id="Gradient_quh68"]
-offsets = PackedFloat32Array(0, 0.449367, 0.50211, 0.544304, 0.594937, 1)
-colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 1, 0, 0, 0, 1)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_1owpy"]
-gradient = SubResource("Gradient_quh68")
-fill_to = Vector2(0, 1)
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_77y3k"]
-render_priority = 0
-shader = SubResource("Shader_c0an5")
-shader_parameter/wave_color = Color(0.557221, 0.888282, 0.453669, 1)
-shader_parameter/effect_roughness = 0.0
-shader_parameter/uv_scale = Vector3(1, 1, 1)
-shader_parameter/uv_offset = Vector3(1, 1, 1)
-shader_parameter/frequency = 1.0
-shader_parameter/amplitude = 0.1
-shader_parameter/vibrate = true
-shader_parameter/shader_texture = SubResource("GradientTexture2D_1owpy")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_uagrd"]
 render_priority = 0
@@ -110,7 +50,7 @@ amplitude = 1.0
 [node name="ObjectMesh" type="MeshInstance3D" parent="EnityWaveSphere"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.650925, 0)
 mesh = SubResource("SphereMesh_koats")
-surface_material_override/0 = SubResource("ShaderMaterial_77y3k")
+surface_material_override/0 = ExtResource("4_5h56l")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)

@@ -14,17 +14,14 @@ func _physics_process(delta):
 	var list_of_objects : Array[Area3D] = get_interactable_object_list_on_area()
 	if not already_tried_to_activate:
 		for area in list_of_objects:
-			if area is ActivationInteractorComponent:
-				print("Achei o ativador")
+			if area is ActivationInteractableComponent:
 				cached_closest = area
-			else:
-				print("Nao achei o ativador")
+
 		
 func _process(delta):
 	if not already_tried_to_activate:
 		if oscilating_object.oscilating and light.visible:
 			if cached_closest:
 				already_tried_to_activate = true
-				print("Ativando")
 				interact(cached_closest)
 		

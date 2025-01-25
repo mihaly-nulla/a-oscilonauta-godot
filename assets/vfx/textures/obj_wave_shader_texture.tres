@@ -2,7 +2,7 @@
 
 [sub_resource type="Gradient" id="Gradient_2rjl6"]
 offsets = PackedFloat32Array(0, 0.449367, 0.50211, 0.544304, 0.594937, 1)
-colors = PackedColorArray(0.0275146, 0.0751135, 0.0162932, 1, 0.027451, 0.0745098, 0.0156863, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.027451, 0.0745098, 0.0156863, 1, 0.027451, 0.0745098, 0.0156863, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 1, 0, 0, 0, 1)
 
 [resource]
 gradient = SubResource("Gradient_2rjl6")

@@ -13,7 +13,5 @@ func toggle_light() -> void:
 			lamp_light.show()
 	
 func _on_interacted(interactor):
-	print("tentando ligar lampada")
 	if wave_sphere.oscilating:
-		print("ligando lampada")
 		toggle_light()
