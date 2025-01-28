@@ -89,8 +89,7 @@ skeleton = NodePath("../../..")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="BridgePlatforms/Platform6"]
 shape = SubResource("BoxShape3D_lsuut")
 
-[node name="ActivationInteractableComponent" parent="." node_paths=PackedStringArray("animation_player") instance=ExtResource("1_ux14y")]
-animation_player = NodePath("")
+[node name="ActivationInteractableComponent" parent="." instance=ExtResource("1_ux14y")]
 needed_interactors = 6
 
 [connection signal="_interacted_" from="ActivationInteractableComponent" to="ActivationInteractableComponent" method="_on_interacted"]

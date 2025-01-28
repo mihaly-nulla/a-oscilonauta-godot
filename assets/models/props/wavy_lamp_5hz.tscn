@@ -1,9 +1,9 @@
-[gd_scene load_steps=17 format=3 uid="uid://dkap5mnkl4dun"]
+[gd_scene load_steps=16 format=3 uid="uid://dkap5mnkl4dun"]
 
 [ext_resource type="Script" path="res://assets/scripts/general_systems/interaction_system/frequency_interaction/entity/interactables/generic_sphere/entity_wave_sphere.gd" id="1_3krbk"]
 [ext_resource type="PackedScene" uid="uid://cdswcepotd2a6" path="res://assets/scripts/general_systems/interaction_system/frequency_interaction/component/frequency_component/frequency_component.tscn" id="2_u4o1k"]
 [ext_resource type="PackedScene" uid="uid://dank12w17tdmi" path="res://assets/scripts/general_systems/interaction_system/frequency_interaction/component/amplitude_component/amplitude_component.tscn" id="3_k120a"]
-[ext_resource type="Shader" path="res://assets/vfx/shaders/frequency_resonance.gdshader" id="4_b6qgi"]
+[ext_resource type="Material" uid="uid://c0e2p1yk0qelp" path="res://assets/vfx/materials/wavy_material/empty_wave_material.tres" id="4_uot3k"]
 [ext_resource type="Material" uid="uid://cufxc4h0rwvp3" path="res://assets/vfx/materials/wavy_material/wavy_lamp_5hz.tres" id="5_5a3hg"]
 [ext_resource type="Shader" path="res://assets/vfx/shaders/cel_shading.gdshader" id="6_4mb7u"]
 [ext_resource type="Texture2D" uid="uid://bxqwvbsq1bboc" path="res://assets/vfx/textures/cel_shading_color_grad.tres" id="7_pl6kq"]
@@ -12,19 +12,8 @@
 [ext_resource type="PackedScene" uid="uid://c8ic51dur8ksm" path="res://assets/scripts/general_systems/interaction_system/frequency_interaction/component/wave_interactable_component/wave_interactable_component.tscn" id="10_ooydc"]
 [ext_resource type="PackedScene" uid="uid://dkvfn00ywiwtg" path="res://assets/scripts/general_systems/interaction_system/interaction_components/interactor/activation_interactor/activation_interactor_component.tscn" id="11_g63t0"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_jdm74"]
-render_priority = 0
-shader = ExtResource("4_b6qgi")
-shader_parameter/wave_color = Color(0, 0, 0, 1)
-shader_parameter/effect_roughness = null
-shader_parameter/uv_scale = null
-shader_parameter/uv_offset = null
-shader_parameter/frequency = 0.0
-shader_parameter/amplitude = 0.1
-shader_parameter/vibrate = false
-
 [sub_resource type="SphereMesh" id="SphereMesh_koats"]
-material = SubResource("ShaderMaterial_jdm74")
+material = ExtResource("4_uot3k")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_uagrd"]
 render_priority = 0

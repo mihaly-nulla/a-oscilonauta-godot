@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://167j0jdnvjlw"]
+[gd_scene load_steps=11 format=3 uid="uid://167j0jdnvjlw"]
 
 [ext_resource type="Material" uid="uid://dp46s1ve43yhf" path="res://assets/vfx/materials/sky_shader.tres" id="1_k4flx"]
 [ext_resource type="PackedScene" uid="uid://bri6aj24eiqm3" path="res://assets/scripts/player_systems/prefabs/player.tscn" id="2_y8rim"]
@@ -27,6 +27,9 @@ glow_hdr_threshold = 0.75
 fog_light_color = Color(0.86182, 0.64132, 0.42587, 1)
 fog_aerial_perspective = 0.759
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ukgy1"]
+albedo_color = Color(9.62615e-07, 0.445233, 0.58323, 1)
+
 [node name="PuzzleSolving" type="Node3D"]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
@@ -48,6 +51,7 @@ size = Vector3(200, 18.5221, 202)
 [node name="RiverFloor" type="CSGBox3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -18, 76.5)
 size = Vector3(200, 1, 547)
+material = SubResource("StandardMaterial3D_ukgy1")
 
 [node name="MovingBridge" parent="." instance=ExtResource("4_pfbwr")]
 

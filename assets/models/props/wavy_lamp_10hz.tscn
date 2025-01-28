@@ -1,9 +1,10 @@
-[gd_scene load_steps=14 format=3 uid="uid://dx5rqk4l6dyn3"]
+[gd_scene load_steps=15 format=3 uid="uid://dx5rqk4l6dyn3"]
 
 [ext_resource type="Script" path="res://assets/scripts/general_systems/interaction_system/frequency_interaction/entity/interactables/generic_sphere/entity_wave_sphere.gd" id="1_kyf51"]
 [ext_resource type="PackedScene" uid="uid://cdswcepotd2a6" path="res://assets/scripts/general_systems/interaction_system/frequency_interaction/component/frequency_component/frequency_component.tscn" id="2_ooip5"]
 [ext_resource type="PackedScene" uid="uid://dank12w17tdmi" path="res://assets/scripts/general_systems/interaction_system/frequency_interaction/component/amplitude_component/amplitude_component.tscn" id="3_60vsf"]
 [ext_resource type="Material" uid="uid://c3pm1eu06w0d" path="res://assets/vfx/materials/wavy_material/wavy_lamp_10hz.tres" id="4_5h56l"]
+[ext_resource type="Material" uid="uid://c0e2p1yk0qelp" path="res://assets/vfx/materials/wavy_material/empty_wave_material.tres" id="4_w2qa6"]
 [ext_resource type="Shader" path="res://assets/vfx/shaders/cel_shading.gdshader" id="6_gseln"]
 [ext_resource type="Texture2D" uid="uid://bxqwvbsq1bboc" path="res://assets/vfx/textures/cel_shading_color_grad.tres" id="7_0fs3t"]
 [ext_resource type="Texture2D" uid="uid://dkdimcnfossv3" path="res://assets/vfx/textures/cel_shading_fresnel_grad.tres" id="8_8m85o"]
@@ -12,7 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://dkvfn00ywiwtg" path="res://assets/scripts/general_systems/interaction_system/interaction_components/interactor/activation_interactor/activation_interactor_component.tscn" id="10_ui5u7"]
 
 [sub_resource type="SphereMesh" id="SphereMesh_koats"]
-material = ExtResource("4_5h56l")
+material = ExtResource("4_w2qa6")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_uagrd"]
 render_priority = 0
