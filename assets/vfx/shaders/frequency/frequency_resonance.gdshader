@@ -2,9 +2,9 @@ shader_type spatial;
 render_mode
 	blend_mix,
 	depth_draw_opaque,
-	cull_back,
-	diffuse_burley,
-	specular_schlick_ggx;
+	cull_disabled,
+	diffuse_toon,
+	specular_toon;
 
 /* Appearence Parameters */
 uniform vec4 wave_color : source_color;

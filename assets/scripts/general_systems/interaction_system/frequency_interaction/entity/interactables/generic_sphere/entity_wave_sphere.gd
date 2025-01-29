@@ -7,7 +7,7 @@ var frequency_wave_material
 @export var material_key : String
 # Called when the node enters the scene tree for the first time.
 func _ready():
-	frequency_wave_material = ResourceLoader.load("res://assets/vfx/materials/wavy_material/"+material_key+".tres")
+	frequency_wave_material = ResourceLoader.load("res://assets/vfx/shaders/frequency/wavy_materials/"+material_key+".tres")
 	object_mesh = self.get_node_or_null("ObjectMesh")
 	if object_mesh and is_resonance:
 		object_mesh.set_surface_override_material(0, null)

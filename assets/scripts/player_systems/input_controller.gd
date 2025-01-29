@@ -4,7 +4,7 @@ signal set_movement_state(_movement_state : MovementState)
 signal set_movement_direction(_movement_direction : Vector3)
 
 @onready var _camera_pivot: Node3D = $CameraPivot
-
+@export var jump_value : float = 6.0 
 @export var movement_states : Dictionary
 @export_group("Camera")
 @export_range(0.0, 1.0) var mouse_sensitivity := 0.25
@@ -38,6 +38,9 @@ func _input(event):
 		set_movement_state.emit(movement_states["walk"])
 		if !is_movement_ongoing():
 			set_movement_state.emit(movement_states["stand"])
+	if event.is_action("jump"):
+		if is_on_floor():
+			velocity.y += jump_value
 			
 func _physics_process(delta):
 	_camera_pivot.rotation.y -= _camera_input_direction.x * delta

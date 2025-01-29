@@ -1,12 +1,13 @@
-[gd_scene load_steps=11 format=3 uid="uid://167j0jdnvjlw"]
+[gd_scene load_steps=13 format=3 uid="uid://167j0jdnvjlw"]
 
-[ext_resource type="Material" uid="uid://dp46s1ve43yhf" path="res://assets/vfx/materials/sky_shader.tres" id="1_k4flx"]
+[ext_resource type="Material" uid="uid://dp46s1ve43yhf" path="res://assets/vfx/shaders/sky/sky_materials/sky_shader.tres" id="1_k4flx"]
 [ext_resource type="PackedScene" uid="uid://bri6aj24eiqm3" path="res://assets/scripts/player_systems/prefabs/player.tscn" id="2_y8rim"]
 [ext_resource type="PackedScene" uid="uid://c5rl0h5hefbj3" path="res://assets/scripts/general_systems/generative_npc_system/Prefabs/generative_npc_system.tscn" id="3_ahwfh"]
 [ext_resource type="PackedScene" uid="uid://b8jorhvp0ess6" path="res://assets/models/props/wavy_lamp_15hz.tscn" id="4_2qhxi"]
 [ext_resource type="PackedScene" uid="uid://wdbh783dnm10" path="res://assets/models/props/moving_bridge_for_level.tscn" id="4_pfbwr"]
 [ext_resource type="PackedScene" uid="uid://dkap5mnkl4dun" path="res://assets/models/props/wavy_lamp_5hz.tscn" id="4_pi43h"]
 [ext_resource type="PackedScene" uid="uid://dx5rqk4l6dyn3" path="res://assets/models/props/wavy_lamp_10hz.tscn" id="6_ayb75"]
+[ext_resource type="Material" uid="uid://cr8yf6r3utjih" path="res://assets/vfx/shaders/water/water_materials/water_mat.tres" id="8_x5g3e"]
 
 [sub_resource type="Sky" id="Sky_ii8cu"]
 sky_material = ExtResource("1_k4flx")
@@ -17,8 +18,7 @@ sky = SubResource("Sky_ii8cu")
 ambient_light_source = 3
 ambient_light_color = Color(1, 1, 1, 1)
 ambient_light_sky_contribution = 0.75
-tonemap_mode = 3
-tonemap_exposure = 0.75
+tonemap_mode = 2
 glow_enabled = true
 glow_levels/3 = 2.0
 glow_intensity = 1.5
@@ -26,9 +26,17 @@ glow_bloom = 0.05
 glow_hdr_threshold = 0.75
 fog_light_color = Color(0.86182, 0.64132, 0.42587, 1)
 fog_aerial_perspective = 0.759
+volumetric_fog_enabled = true
+volumetric_fog_anisotropy = 0.9
+volumetric_fog_length = 4.0
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ukgy1"]
 albedo_color = Color(9.62615e-07, 0.445233, 0.58323, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_jbgp1"]
+material = ExtResource("8_x5g3e")
+radius = 2.0
+height = 4.0
 
 [node name="PuzzleSolving" type="Node3D"]
 
@@ -92,3 +100,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 1, 4)
 
 [node name="WavyLamp15HZ_2" parent="Lamps" instance=ExtResource("4_2qhxi")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 1, 1)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.10526, 15.8849)
+mesh = SubResource("SphereMesh_jbgp1")

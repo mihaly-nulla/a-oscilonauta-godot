@@ -1,0 +1,54 @@
+[gd_resource type="ShaderMaterial" load_steps=8 format=3 uid="uid://cr8yf6r3utjih"]
+
+[ext_resource type="Shader" path="res://assets/vfx/shaders/water/water.gdshader" id="1_skosf"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_eifnp"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_77uo5"]
+noise = SubResource("FastNoiseLite_eifnp")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_lg2ff"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_dhwp8"]
+noise = SubResource("FastNoiseLite_lg2ff")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_flpfw"]
+noise_type = 2
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_qia0g"]
+seamless = true
+as_normal_map = true
+noise = SubResource("FastNoiseLite_flpfw")
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_skosf")
+shader_parameter/noise_texture_1_size = 1.32
+shader_parameter/noise_texture_2_size = 1.0
+shader_parameter/noise_texture_1 = SubResource("NoiseTexture2D_77uo5")
+shader_parameter/noise_texture_2 = SubResource("NoiseTexture2D_dhwp8")
+shader_parameter/normalmap = SubResource("NoiseTexture2D_qia0g")
+shader_parameter/surface_color = Color(0.463988, 0.785152, 0.899424, 1)
+shader_parameter/deep_color = Color(9.62615e-08, 0.551523, 0.657377, 1)
+shader_parameter/beers_law = 4.5
+shader_parameter/water_depth = 3.0
+shader_parameter/absorbance = 0.7
+shader_parameter/roughness = 0.13
+shader_parameter/reflectivity = 0.45
+shader_parameter/brightness = 1.0
+shader_parameter/emission = Vector3(0, 0, 0)
+shader_parameter/edge_color = Color(0.590282, 0.886226, 0.911258, 1)
+shader_parameter/edge_scale = 0.25
+shader_parameter/near = 0.1
+shader_parameter/far = 100.0
+shader_parameter/wave1_direction_x = 4.0
+shader_parameter/wave1_direction_y = 3.0
+shader_parameter/wave2_direction_x = 0.0
+shader_parameter/wave2_direction_y = 1.0
+shader_parameter/time_scale = 0.2
+shader_parameter/wave_movement_rate = 2.115
+shader_parameter/noise_frequency = 1.0
+shader_parameter/noise_amplitude = 0.5
+shader_parameter/horizontal_frequency = 0.0
+shader_parameter/vertical_frequency = 20.0
+shader_parameter/spin = 2.0

@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://48txebe6wthw" path="res://assets/scripts/general_systems/interaction_system/interaction_components/interactor/interactor_component.tscn" id="1_swymn"]
 [ext_resource type="Script" path="res://assets/scripts/general_systems/interaction_system/frequency_interaction/component/wave_interactor_component/wave_interactor_component.gd" id="2_gqcyd"]
-[ext_resource type="Shader" path="res://assets/vfx/shaders/frequency_pulse.gdshader" id="3_ilh77"]
+[ext_resource type="Shader" path="res://assets/vfx/shaders/frequency/frequency_pulse.gdshader" id="3_ilh77"]
 
 [sub_resource type="SphereMesh" id="SphereMesh_i6kga"]
 

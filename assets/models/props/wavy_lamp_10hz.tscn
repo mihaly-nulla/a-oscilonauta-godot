@@ -3,9 +3,9 @@
 [ext_resource type="Script" path="res://assets/scripts/general_systems/interaction_system/frequency_interaction/entity/interactables/generic_sphere/entity_wave_sphere.gd" id="1_kyf51"]
 [ext_resource type="PackedScene" uid="uid://cdswcepotd2a6" path="res://assets/scripts/general_systems/interaction_system/frequency_interaction/component/frequency_component/frequency_component.tscn" id="2_ooip5"]
 [ext_resource type="PackedScene" uid="uid://dank12w17tdmi" path="res://assets/scripts/general_systems/interaction_system/frequency_interaction/component/amplitude_component/amplitude_component.tscn" id="3_60vsf"]
-[ext_resource type="Material" uid="uid://c3pm1eu06w0d" path="res://assets/vfx/materials/wavy_material/wavy_lamp_10hz.tres" id="4_5h56l"]
-[ext_resource type="Material" uid="uid://c0e2p1yk0qelp" path="res://assets/vfx/materials/wavy_material/empty_wave_material.tres" id="4_w2qa6"]
-[ext_resource type="Shader" path="res://assets/vfx/shaders/cel_shading.gdshader" id="6_gseln"]
+[ext_resource type="Material" uid="uid://c3pm1eu06w0d" path="res://assets/vfx/shaders/frequency/wavy_materials/wavy_lamp_10hz.tres" id="4_5h56l"]
+[ext_resource type="Material" uid="uid://c0e2p1yk0qelp" path="res://assets/vfx/shaders/frequency/wavy_materials/empty_wave_material.tres" id="4_w2qa6"]
+[ext_resource type="Shader" path="res://assets/vfx/shaders/cel_shading/cel_shading.gdshader" id="6_gseln"]
 [ext_resource type="Texture2D" uid="uid://bxqwvbsq1bboc" path="res://assets/vfx/textures/cel_shading_color_grad.tres" id="7_0fs3t"]
 [ext_resource type="Texture2D" uid="uid://dkdimcnfossv3" path="res://assets/vfx/textures/cel_shading_fresnel_grad.tres" id="8_8m85o"]
 [ext_resource type="PackedScene" uid="uid://cvta47chtfv6b" path="res://assets/scripts/general_systems/interaction_system/interaction_components/interactable/lamp_interactable/interactable_light_component.tscn" id="8_igjjl"]
@@ -14,6 +14,8 @@
 
 [sub_resource type="SphereMesh" id="SphereMesh_koats"]
 material = ExtResource("4_w2qa6")
+radius = 0.25
+height = 0.5
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_uagrd"]
 render_priority = 0
@@ -34,6 +36,9 @@ shader_parameter/fresnel_gradient = ExtResource("8_8m85o")
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_1ra4n"]
 material = SubResource("ShaderMaterial_uagrd")
+top_radius = 0.15
+bottom_radius = 0.25
+height = 1.0
 
 [node name="WavyLamp10HZ" type="Node3D"]
 
@@ -49,7 +54,7 @@ frequency = 10.0
 amplitude = 1.0
 
 [node name="ObjectMesh" type="MeshInstance3D" parent="EnityWaveSphere"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.650925, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.089, 0)
 mesh = SubResource("SphereMesh_koats")
 surface_material_override/0 = ExtResource("4_5h56l")
 

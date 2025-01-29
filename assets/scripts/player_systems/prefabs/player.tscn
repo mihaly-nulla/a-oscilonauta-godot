@@ -6,7 +6,7 @@
 [ext_resource type="Script" path="res://assets/scripts/player_systems/movement_system/movement_controller.gd" id="4_yre6c"]
 [ext_resource type="PackedScene" uid="uid://c5v3d8730ek3j" path="res://assets/models/characters/astra/Astra_01.glb" id="5_p13ex"]
 [ext_resource type="PackedScene" uid="uid://dab8lx5ewho12" path="res://assets/scripts/general_systems/interaction_system/interaction_components/interactor/player_interactor/player_interactor_component.tscn" id="7_l2wqr"]
-[ext_resource type="Material" uid="uid://b4kp65jmckyrk" path="res://assets/vfx/materials/obj_wave_shader_material.tres" id="8_0b3nd"]
+[ext_resource type="Material" uid="uid://c3pm1eu06w0d" path="res://assets/vfx/shaders/frequency/wavy_materials/wavy_lamp_10hz.tres" id="7_p1623"]
 [ext_resource type="PackedScene" uid="uid://dank12w17tdmi" path="res://assets/scripts/general_systems/interaction_system/frequency_interaction/component/amplitude_component/amplitude_component.tscn" id="9_wdh40"]
 [ext_resource type="PackedScene" uid="uid://cdswcepotd2a6" path="res://assets/scripts/general_systems/interaction_system/frequency_interaction/component/frequency_component/frequency_component.tscn" id="10_qpyeo"]
 [ext_resource type="PackedScene" uid="uid://chicmknu2a0fe" path="res://assets/scripts/general_systems/interaction_system/frequency_interaction/component/wave_interactor_component/wave_interactor_component.tscn" id="11_no1a2"]
@@ -23,7 +23,7 @@ roughness = 0.2
 material = SubResource("StandardMaterial3D_q4wlh")
 
 [sub_resource type="TorusMesh" id="TorusMesh_r8rwx"]
-material = ExtResource("8_0b3nd")
+material = ExtResource("7_p1623")
 inner_radius = 0.659
 outer_radius = 0.759
 
@@ -32,6 +32,7 @@ radius = 1.0
 
 [node name="PlayerController" type="CharacterBody3D"]
 script = ExtResource("1_kcnow")
+jump_value = 5.0
 movement_states = {
 "stand": ExtResource("2_ncao2"),
 "walk": ExtResource("3_4bund")
@@ -69,7 +70,7 @@ mesh = SubResource("TorusMesh_r8rwx")
 amplitude = 1.0
 
 [node name="FrequencyComponent" parent="MeshRoot/Atlas/WaveOscilator" instance=ExtResource("10_qpyeo")]
-frequency = 10.0
+frequency = 5.0
 
 [node name="WaveInteractorComponent" parent="MeshRoot/Atlas/WaveOscilator" instance=ExtResource("11_no1a2")]
 
@@ -82,7 +83,7 @@ transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0, 
 
 [node name="Camera3D" type="Camera3D" parent="CameraPivot"]
 transform = Transform3D(0.707107, 0.353553, -0.612372, 0, 0.866026, 0.5, 0.707107, -0.353553, 0.612372, -50, 40, 50)
-fov = 12.0
+fov = 8.0
 size = 17.0
 near = 10.0
 far = 180.0

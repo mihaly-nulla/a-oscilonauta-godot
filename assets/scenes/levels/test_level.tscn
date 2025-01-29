@@ -1,6 +1,6 @@
 [gd_scene load_steps=9 format=3 uid="uid://cjadpj8ggyj2x"]
 
-[ext_resource type="Material" uid="uid://dp46s1ve43yhf" path="res://assets/vfx/materials/sky_shader.tres" id="1_ab7u6"]
+[ext_resource type="Material" uid="uid://dp46s1ve43yhf" path="res://assets/vfx/shaders/sky/sky_materials/sky_shader.tres" id="1_ab7u6"]
 [ext_resource type="PackedScene" uid="uid://bri6aj24eiqm3" path="res://assets/scripts/player_systems/prefabs/player.tscn" id="1_f05an"]
 [ext_resource type="PackedScene" uid="uid://c5rl0h5hefbj3" path="res://assets/scripts/general_systems/generative_npc_system/Prefabs/generative_npc_system.tscn" id="3_mky0b"]
 [ext_resource type="PackedScene" uid="uid://cenkdih4o3meq" path="res://assets/scripts/general_systems/interaction_system/frequency_interaction/entity/interactables/generic_sphere/entity_wave_sphere.tscn" id="5_k28pt"]

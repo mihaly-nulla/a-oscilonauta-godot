@@ -1,6 +1,6 @@
 [gd_scene load_steps=8 format=3 uid="uid://cbbt24n2yasbo"]
 
-[ext_resource type="Material" uid="uid://b4kp65jmckyrk" path="res://assets/vfx/materials/obj_wave_shader_material.tres" id="1_vvjjq"]
+[ext_resource type="Material" uid="uid://c3pm1eu06w0d" path="res://assets/vfx/shaders/frequency/wavy_materials/wavy_lamp_10hz.tres" id="1_eqwk7"]
 [ext_resource type="PackedScene" uid="uid://dank12w17tdmi" path="res://assets/scripts/general_systems/interaction_system/frequency_interaction/component/amplitude_component/amplitude_component.tscn" id="2_lp143"]
 [ext_resource type="PackedScene" uid="uid://cdswcepotd2a6" path="res://assets/scripts/general_systems/interaction_system/frequency_interaction/component/frequency_component/frequency_component.tscn" id="3_0d4sr"]
 [ext_resource type="PackedScene" uid="uid://chicmknu2a0fe" path="res://assets/scripts/general_systems/interaction_system/frequency_interaction/component/wave_interactor_component/wave_interactor_component.tscn" id="4_0uxpd"]
@@ -14,7 +14,7 @@ roughness = 0.2
 material = SubResource("StandardMaterial3D_q4wlh")
 
 [sub_resource type="TorusMesh" id="TorusMesh_r8rwx"]
-material = ExtResource("1_vvjjq")
+material = ExtResource("1_eqwk7")
 inner_radius = 0.659
 outer_radius = 0.759
 

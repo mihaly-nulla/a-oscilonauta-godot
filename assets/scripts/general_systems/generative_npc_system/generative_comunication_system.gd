@@ -11,10 +11,19 @@ const USER_API = "AIzaSyCph0mH91ZGl0KhDOvpOGiwP_BAMbMlFF4"
 var API_URL : String
 var headers
 
+var context = []
+
 func _on_request_completed(results, response_code, headers, body):
 	var json = JSON.parse_string(body.get_string_from_utf8())
 	print(json)
-	
+
+func create_message(player_message):
+	context.append(
+		{
+			"role": "user",
+			"content": player_message
+		}
+	)
 func send_request(player_message):
 	var payload = {
 		"contents": [
@@ -44,8 +53,8 @@ func _ready():
 	http_request_node.request_completed.connect(_on_request_completed)
 	
 	
-
-	
-func _process(delta):
-	if Input.is_action_just_pressed("ui_accept"): # Use the correct input action
+func _input(event):
+	if event.is_action("speak_atlas_test"):
 		send_request(prompt)
+func _process(delta):
+	pass

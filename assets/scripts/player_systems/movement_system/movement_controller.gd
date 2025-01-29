@@ -14,6 +14,8 @@ var speed : float
 func _physics_process(delta):
 	if not player.is_on_floor():
 		velocity_vector.y -= gravity * delta
+	else:
+		velocity_vector.y = 0
 	var isometric_vector : Vector3 = direction_vector.rotated(Vector3(0,1,0), deg_to_rad(-45))
 	velocity_vector.x = speed * isometric_vector.normalized().x
 	velocity_vector.z = speed * isometric_vector.normalized().z
@@ -25,7 +27,6 @@ func _physics_process(delta):
 func _on_set_movement_state(_movement_state : MovementState):
 	speed = _movement_state.movement_speed
 	acceleration = _movement_state.acceleration
-	print("mudando movement state. Aceleracao: ", acceleration)
 	
 func _on_set_movement_direction(_movement_direction : Vector3):
 	direction_vector = _movement_direction

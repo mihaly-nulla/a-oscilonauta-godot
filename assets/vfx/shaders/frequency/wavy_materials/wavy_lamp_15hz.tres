@@ -1,0 +1,23 @@
+[gd_resource type="ShaderMaterial" load_steps=4 format=3 uid="uid://kupgsa3r3hal"]
+
+[ext_resource type="Shader" path="res://assets/vfx/shaders/frequency/frequency_resonance.gdshader" id="1_4lqbb"]
+
+[sub_resource type="Gradient" id="Gradient_tmfrb"]
+offsets = PackedFloat32Array(0, 0.449367, 0.50211, 0.544304, 0.594937, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_vclen"]
+gradient = SubResource("Gradient_tmfrb")
+fill_to = Vector2(0, 1)
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_4lqbb")
+shader_parameter/wave_color = Color(0, 0.895206, 0.926913, 1)
+shader_parameter/effect_roughness = 0.0
+shader_parameter/uv_scale = Vector3(1, 1, 1)
+shader_parameter/uv_offset = Vector3(1, 1, 1)
+shader_parameter/frequency = 1.5
+shader_parameter/amplitude = 0.1
+shader_parameter/vibrate = true
+shader_parameter/shader_texture = SubResource("GradientTexture2D_vclen")

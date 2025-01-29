@@ -1,6 +1,6 @@
 [gd_resource type="ShaderMaterial" load_steps=13 format=3 uid="uid://dp46s1ve43yhf"]
 
-[ext_resource type="Shader" path="res://assets/vfx/shaders/sky_shader.gdshader" id="1_xj0vw"]
+[ext_resource type="Shader" path="res://assets/vfx/shaders/sky/sky_shader.gdshader" id="1_xj0vw"]
 
 [sub_resource type="Gradient" id="Gradient_jc28h"]
 
