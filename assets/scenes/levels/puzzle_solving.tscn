@@ -7,7 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://wdbh783dnm10" path="res://assets/models/props/moving_bridge_for_level.tscn" id="4_pfbwr"]
 [ext_resource type="PackedScene" uid="uid://dkap5mnkl4dun" path="res://assets/models/props/wavy_lamp_5hz.tscn" id="4_pi43h"]
 [ext_resource type="PackedScene" uid="uid://dx5rqk4l6dyn3" path="res://assets/models/props/wavy_lamp_10hz.tscn" id="6_ayb75"]
-[ext_resource type="Material" uid="uid://bhptsyph41t5c" path="res://assets/vfx/shaders/water/water_materials/water_TEST.tres" id="9_1b0hm"]
+[ext_resource type="Material" uid="uid://cr8yf6r3utjih" path="res://assets/vfx/shaders/water/water_materials/water_mat.tres" id="8_eymsv"]
 
 [sub_resource type="Sky" id="Sky_ii8cu"]
 sky_material = ExtResource("1_k4flx")
@@ -31,10 +31,10 @@ volumetric_fog_anisotropy = 0.9
 volumetric_fog_length = 4.0
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ukgy1"]
-albedo_color = Color(9.62615e-07, 0.445233, 0.58323, 1)
+albedo_color = Color(0.531464, 0.377957, 0.269539, 1)
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_hm8b6"]
-material = ExtResource("9_1b0hm")
+material = ExtResource("8_eymsv")
 size = Vector2(200, 200)
 subdivide_width = 400
 subdivide_depth = 400
@@ -47,18 +47,18 @@ environment = SubResource("Environment_k1i3e")
 [node name="Player" parent="." instance=ExtResource("2_y8rim")]
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
-transform = Transform3D(0.982328, 0.00487259, 0.187102, 0.0890614, -0.891391, -0.444441, 0.164624, 0.453253, -0.876028, 0, 0, 0)
+transform = Transform3D(0.982334, 0.00473932, 0.187074, -0.174625, -0.33519, 0.925411, 0.0670186, -0.942563, -0.328409, 0, 0, 0)
 shadow_enabled = true
 
 [node name="GenerativeNPCSystem" parent="." instance=ExtResource("3_ahwfh")]
 prompt = "O que é frequência?"
 
 [node name="RiverFloor2" type="CSGBox3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -10.6603, -91.1222)
-size = Vector3(200, 18.5221, 202)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -59.8993, -91.1222)
+size = Vector3(200, 117, 202)
 
 [node name="RiverFloor" type="CSGBox3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -18, 76.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -108, 76.5)
 size = Vector3(200, 1, 547)
 material = SubResource("StandardMaterial3D_ukgy1")
 
@@ -102,6 +102,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 1, 1)
 [node name="WavyLamp15HZ_2" parent="Lamps" instance=ExtResource("4_2qhxi")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 1, 1)
 
-[node name="ProvisoryWater" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -12.3236, 56.726)
+[node name="WaterPlane" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -10.3236, 56.726)
 mesh = SubResource("PlaneMesh_hm8b6")

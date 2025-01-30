@@ -17,6 +17,7 @@ uniform sampler2D noise_texture_2 : hint_normal;
 uniform float noise_texture_1_size : hint_range(0.0, 5.0, 0.01) = 1.0;
 uniform float noise_texture_2_size : hint_range(0.0, 5.0, 0.01) = 1.0;
 uniform sampler2D normalmap: hint_normal;
+uniform float normal_scale_factor = 0.1;
 /********************************************************/
 /*
 	Autor: Thiago Cândido Rocha
@@ -32,6 +33,7 @@ uniform float roughness : hint_range(0.0, 1.0) = 0.0;
 uniform float reflectivity : hint_range(0.0, 1.0) = 0.0;
 uniform float brightness : hint_range(0.0, 5.0) = 1.0;
 uniform vec3 emission;
+uniform bool is_not_water_plane = false;
 /********************************************************/
 /*
 	Autor: Thiago Cândido Rocha
@@ -39,6 +41,7 @@ uniform vec3 emission;
 */
 group_uniforms edge;
 uniform vec3 edge_color : source_color;
+uniform sampler2D edge_noise_texture;
 uniform float edge_scale = 0.25;
 uniform float near : hint_range(0.0, 100.0) = 0.1;
 uniform float far : hint_range(0.0, 4000.0) = 100.0;
@@ -48,10 +51,8 @@ uniform float far : hint_range(0.0, 4000.0) = 100.0;
 	Define opções associadas ao movimento da água
 */
 group_uniforms wave_movement;
-uniform float wave1_direction_x : hint_range(-10.0, 10.0, 1.0) = 2.0;
-uniform float wave1_direction_y : hint_range(-10.0, 10.0, 1.0) = 0.0;
-uniform float wave2_direction_x : hint_range(-10.0, 10.0, 1.0) = 0.0;
-uniform float wave2_direction_y : hint_range(-10.0, 10.0, 1.0) = 1.0;
+uniform vec2 noise1_direction = vec2(1.0, 2.0);
+uniform vec2 noise2_direction = vec2(1.0, 2.0);
 uniform float time_scale : hint_range(0.0, 0.2, 0.0005) = 0.025;
 uniform float wave_movement_rate : hint_range(0.0, 5.0, 0.005) = 0.0;
 uniform float noise_frequency : hint_range(0.0, 1000.0, 5.0) = 1.0;
@@ -59,6 +60,11 @@ uniform float noise_amplitude : hint_range(0.0, 10.0) = 0.15;
 uniform float horizontal_frequency = 0.0;
 uniform float vertical_frequency = 0.0;
 uniform float spin = 0.0;
+uniform vec2 wave_frequency = vec2(.5, .25);
+uniform vec2 wave_amplitude= vec2(12.0, 12.0);
+uniform vec2 time_factor = vec2(1.0, 2.0);
+uniform vec2 waves_wind_direction = vec2(1.0, 2.0);
+uniform float waves_wind_influency = 0.1;
 /********************************************************/
 varying float height;
 varying vec3 world_position;
@@ -79,21 +85,35 @@ float rim(float depth) {
 	return near * far / (far + depth * (near - far));
 }
 
+float edge_detection(float depth) {
+	depth = 2.0 * depth - 1.0;
+	return near * far / (far + depth * (near - far));
+}
+
 void vertex() {
-	float time = -TIME * time_scale;
+	float time = TIME * time_scale;
 	world_position = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
-	height = texture(normalmap, world_position.xz / noise_frequency + TIME * time_scale).r;
-	VERTEX.y += height * noise_amplitude;
-	//VERTEX += NORMAL * noise_amplitude * texture(noise_texture_1,vec2(UV.x * horizontal_frequency + spin * (time /2.0), (UV.y * vertical_frequency) + time)).r;;
+	
+	vec2 sample_uv = (world_position.xz * normal_scale_factor) / noise_frequency; //Variável que armazena informações dos vértices
+	sample_uv += normalize(waves_wind_direction) * time;
+	
+	height = texture(normalmap, sample_uv).r;
+	if(is_not_water_plane) {
+		VERTEX += NORMAL * noise_amplitude * 
+			texture(noise_texture_1, 
+					vec2(UV.x * horizontal_frequency + spin * (time /2.0), 
+					(UV.y * vertical_frequency) + time)
+			).r;
+	} else {
+		VERTEX.y += height * noise_amplitude;
+	}
 }
 void fragment() {
 	/* Normal maps Logic */
 	float time = (TIME * wave_movement_rate) * time_scale;
-	vec2 wave1_direction = vec2(wave1_direction_x,wave1_direction_y);
-	vec2 wave2_direction = vec2(wave2_direction_x, wave2_direction_y);
-	vec3 n1 = texture(noise_texture_1, (UV * wave1_direction) + time).rgb * noise_texture_1_size;
-	vec3 n2 = texture(noise_texture_2, (UV * wave2_direction) - time * 0.2).rgb * noise_texture_2_size;
-	vec3 normal_blend = normal_blend_calculation(time, wave1_direction, wave2_direction, n1, n2);
+	vec3 n1 = texture(noise_texture_1, (UV * noise1_direction) + time).rgb * noise_texture_1_size;
+	vec3 n2 = texture(noise_texture_2, (UV * noise2_direction) - time * 0.2).rgb * noise_texture_2_size;
+	vec3 normal_blend = normal_blend_calculation(time, noise1_direction, noise2_direction, n1, n2);
 
 	// Depth texture magic
 	float depth = texture(DEPTH_TEXTURE, SCREEN_UV, 0.0).r;
@@ -110,35 +130,37 @@ void fragment() {
 	// Makes the water more transparent as it gets more shallow
 	float alpha_blend = -vertical_depth * absorbance;
 	alpha_blend = clamp(1.0 - exp(alpha_blend), 0.0, 1.0);
-
-	/* Surface foam logic */
+	
 	float sum = (n1.r + n2.r) - 1.0;
 	float z_depth = rim(texture(DEPTH_TEXTURE, SCREEN_UV).x);
 	float z_pos = rim(FRAGCOORD.z);
+	
 	float diff = z_depth - z_pos;
 	vec2 displacement = vec2(sum * 0.1);
 	diff += displacement.x * 70.0;
-
-	vec4 alpha = texture(SCREEN_TEXTURE, SCREEN_UV + displacement);
+	
+	// Getting edge depth calc
+	float foam_blend = clamp(1.0 - (vertical_depth / edge_scale), 0.0, 1.0);
+	float foam_noise = texture(edge_noise_texture, SCREEN_UV * 1.0).r;
+	foam_blend *= foam_noise;
+	vec3 foam = foam_blend * edge_color;
+	
+	vec3 color_out = mix(deep_color, surface_color, depth_fade_blend);
+	color_out = mix(edge_color, color_out, step(edge_scale, diff));
+	
 	float fin = 0.0;
 	if (sum > 0.0 && sum < 0.4) fin = 0.1;
 	if (sum > 0.4 && sum < 0.8) fin = 0.0;
 	if (sum > 0.8) fin = 1.0;
-
-	float foam_blend = clamp(1.0 - (vertical_depth / edge_scale), 0.0, 1.0);
-	vec3 foam = foam_blend * edge_color;
-
-	// Mix them all together
-	vec3 color_out = mix(deep_color, surface_color, depth_fade_blend);
-	color_out = mix(edge_color, color_out, step(edge_scale, diff));
-	//color_out = screen(color_out, foam);
-
-	// Normal maps
-	ALBEDO = brightness * (vec3(fin) + color_out);
+	
+	color_out = screen(color_out, foam);
+	ALBEDO = brightness *  vec3(fin) + color_out;
 	ALPHA = alpha_blend;
 	ROUGHNESS = roughness;
 	METALLIC = reflectivity;
 	NORMAL_MAP = texture(normalmap, vec2(0,0)).rgb;
 	EMISSION = emission;
 	//SPECULAR = 10.0;
+	
+	
 }
