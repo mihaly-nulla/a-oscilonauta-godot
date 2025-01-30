@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="MovementState" load_steps=2 format=3 uid="uid://b66u2sj3rewr1"]
+
+[ext_resource type="Script" path="res://assets/scripts/player_systems/movement_system/movement_state.gd" id="1_pwltb"]
+
+[resource]
+script = ExtResource("1_pwltb")
+id = "jump"
+movement_speed = 5.0
+acceleration = 0.0
+animation_speed = 2.0

@@ -2,11 +2,10 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bvgcjsktkpt12"
-path.s3tc="res://.godot/imported/Astra_01_Base-Astra.png-b527a7f6561a64194a479390f14b0136.s3tc.ctex"
+uid="uid://d11u3bcc73a34"
+path="res://.godot/imported/Astra_Base-Astra.png-ee3ff3572d70d646b2d89baad1e97ed8.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 generator_parameters={
 "md5": "2a117122fcd5cc4911c30aab96dcfbf6"
@@ -14,18 +13,18 @@ generator_parameters={
 
 [deps]
 
-source_file="res://assets/models/characters/astra/Astra_01_Base-Astra.png"
-dest_files=["res://.godot/imported/Astra_01_Base-Astra.png-b527a7f6561a64194a479390f14b0136.s3tc.ctex"]
+source_file="res://assets/models/characters/astra/gltf/Astra_Base-Astra.png"
+dest_files=["res://.godot/imported/Astra_Base-Astra.png-ee3ff3572d70d646b2d89baad1e97ed8.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=true
+mipmaps/generate=false
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""

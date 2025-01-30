@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://c5v3d8730ek3j"
-path="res://.godot/imported/Astra_01.glb-c3acdfaa61b72e1e3211cfb739aeb04a.scn"
+uid="uid://bjs6of6h070tf"
+path="res://.godot/imported/Astra.glb-4d3ef6f03915f33a66dccb2df940853c.scn"
 
 [deps]
 
-source_file="res://assets/models/characters/astra/Astra_01.glb"
-dest_files=["res://.godot/imported/Astra_01.glb-c3acdfaa61b72e1e3211cfb739aeb04a.scn"]
+source_file="res://assets/models/characters/astra/gltf/Astra.glb"
+dest_files=["res://.godot/imported/Astra.glb-4d3ef6f03915f33a66dccb2df940853c.scn"]
 
 [params]
 

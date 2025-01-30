@@ -2,30 +2,29 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://n3l1llgerk1q"
-path.s3tc="res://.godot/imported/Astra_01_Base_Caixa.png-827929a52489a59aae95663ce6b6b305.s3tc.ctex"
+uid="uid://dixg37a4modlr"
+path="res://.godot/imported/Astra_03_Base-Astra.png-d6b715f51c4445ac9a4b663e1c7143e4.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 generator_parameters={
-"md5": "b57ba2e453b074c720ce2d924184d176"
+"md5": "2a117122fcd5cc4911c30aab96dcfbf6"
 }
 
 [deps]
 
-source_file="res://assets/models/characters/astra/Astra_01_Base_Caixa.png"
-dest_files=["res://.godot/imported/Astra_01_Base_Caixa.png-827929a52489a59aae95663ce6b6b305.s3tc.ctex"]
+source_file="res://assets/models/characters/astra/texturas/Astra_03_Base-Astra.png"
+dest_files=["res://.godot/imported/Astra_03_Base-Astra.png-d6b715f51c4445ac9a4b663e1c7143e4.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=true
+mipmaps/generate=false
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""

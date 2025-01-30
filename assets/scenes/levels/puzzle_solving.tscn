@@ -7,7 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://wdbh783dnm10" path="res://assets/models/props/moving_bridge_for_level.tscn" id="4_pfbwr"]
 [ext_resource type="PackedScene" uid="uid://dkap5mnkl4dun" path="res://assets/models/props/wavy_lamp_5hz.tscn" id="4_pi43h"]
 [ext_resource type="PackedScene" uid="uid://dx5rqk4l6dyn3" path="res://assets/models/props/wavy_lamp_10hz.tscn" id="6_ayb75"]
-[ext_resource type="Material" uid="uid://cr8yf6r3utjih" path="res://assets/vfx/shaders/water/water_materials/water_mat.tres" id="8_x5g3e"]
+[ext_resource type="Material" uid="uid://bhptsyph41t5c" path="res://assets/vfx/shaders/water/water_materials/water_TEST.tres" id="9_1b0hm"]
 
 [sub_resource type="Sky" id="Sky_ii8cu"]
 sky_material = ExtResource("1_k4flx")
@@ -33,10 +33,11 @@ volumetric_fog_length = 4.0
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ukgy1"]
 albedo_color = Color(9.62615e-07, 0.445233, 0.58323, 1)
 
-[sub_resource type="SphereMesh" id="SphereMesh_jbgp1"]
-material = ExtResource("8_x5g3e")
-radius = 2.0
-height = 4.0
+[sub_resource type="PlaneMesh" id="PlaneMesh_hm8b6"]
+material = ExtResource("9_1b0hm")
+size = Vector2(200, 200)
+subdivide_width = 400
+subdivide_depth = 400
 
 [node name="PuzzleSolving" type="Node3D"]
 
@@ -46,7 +47,7 @@ environment = SubResource("Environment_k1i3e")
 [node name="Player" parent="." instance=ExtResource("2_y8rim")]
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
-transform = Transform3D(0.982334, 0.00488131, 0.18707, -0.0961961, -0.844348, 0.527101, 0.160529, -0.535784, -0.828947, 0, 0, 0)
+transform = Transform3D(0.982328, 0.00487259, 0.187102, 0.0890614, -0.891391, -0.444441, 0.164624, 0.453253, -0.876028, 0, 0, 0)
 shadow_enabled = true
 
 [node name="GenerativeNPCSystem" parent="." instance=ExtResource("3_ahwfh")]
@@ -87,20 +88,20 @@ size = Vector3(4, 2.88135, 1.55707)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 1, 7)
 
 [node name="WavyLamp5HZ_2" parent="Lamps" instance=ExtResource("4_pi43h")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 1, 4)
-
-[node name="WavyLamp10HZ" parent="Lamps" instance=ExtResource("6_ayb75")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 1, 7)
 
+[node name="WavyLamp10HZ" parent="Lamps" instance=ExtResource("6_ayb75")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 1, 4)
+
 [node name="WavyLamp10HZ_2" parent="Lamps" instance=ExtResource("6_ayb75")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 1, 1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 1, 4)
 
 [node name="WavyLamp15HZ" parent="Lamps" instance=ExtResource("4_2qhxi")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 1, 4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 1, 1)
 
 [node name="WavyLamp15HZ_2" parent="Lamps" instance=ExtResource("4_2qhxi")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 1, 1)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.10526, 15.8849)
-mesh = SubResource("SphereMesh_jbgp1")
+[node name="ProvisoryWater" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -12.3236, 56.726)
+mesh = SubResource("PlaneMesh_hm8b6")

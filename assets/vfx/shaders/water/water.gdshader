@@ -84,7 +84,7 @@ void vertex() {
 	world_position = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	height = texture(normalmap, world_position.xz / noise_frequency + TIME * time_scale).r;
 	VERTEX.y += height * noise_amplitude;
-	VERTEX += NORMAL * noise_amplitude * texture(noise_texture_1,vec2(UV.x * horizontal_frequency + spin * (time /2.0), (UV.y * vertical_frequency) + time)).r;;
+	//VERTEX += NORMAL * noise_amplitude * texture(noise_texture_1,vec2(UV.x * horizontal_frequency + spin * (time /2.0), (UV.y * vertical_frequency) + time)).r;;
 }
 void fragment() {
 	/* Normal maps Logic */

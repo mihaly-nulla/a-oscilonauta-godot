@@ -1,7 +1,8 @@
 extends InteractorComponent
 
 @export var player: CharacterBody3D
-
+@export var interaction_states : Dictionary
+signal set_interaction_state(_interaction_state : MovementState)
 #Armazena o objeto que pode ser interagido mais próximo a todo momento
 var cached_closest : InteractableComponent
 
@@ -21,6 +22,7 @@ func _physics_process(delta : float) -> void:
 func _input(event : InputEvent) -> void:
 	if event.is_action_pressed("interact"):
 		if cached_closest:
+			#set_interaction_state.emit(interaction_states["interact"])
 			interact(cached_closest)
 			
 func _on_area_exited(area : InteractableComponent) -> void:

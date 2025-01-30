@@ -40,7 +40,7 @@ func _input(event):
 			set_movement_state.emit(movement_states["stand"])
 	if event.is_action("jump"):
 		if is_on_floor():
-			velocity.y += jump_value
+			set_movement_state.emit(movement_states["jump"])
 			
 func _physics_process(delta):
 	_camera_pivot.rotation.y -= _camera_input_direction.x * delta
