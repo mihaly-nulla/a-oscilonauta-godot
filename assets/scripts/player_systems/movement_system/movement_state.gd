@@ -6,4 +6,4 @@ class_name MovementState
 @export var movement_speed : float
 @export var acceleration : float
 @export var animation_speed : float
-@export var is_grounded : bool
+@export var movement_speed_y : float

@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_pwltb")
 id = "jump"
-movement_speed = 5.0
-acceleration = 0.0
+movement_speed = 0.0
+acceleration = 50.0
 animation_speed = 2.0
-is_grounded = false
+movement_speed_y = 5.0

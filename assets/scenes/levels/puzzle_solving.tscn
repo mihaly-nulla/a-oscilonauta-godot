@@ -2,7 +2,7 @@
 
 [ext_resource type="Material" uid="uid://dp46s1ve43yhf" path="res://assets/vfx/shaders/sky/sky_materials/sky_shader.tres" id="1_k4flx"]
 [ext_resource type="PackedScene" uid="uid://bri6aj24eiqm3" path="res://assets/scripts/player_systems/prefabs/player.tscn" id="2_y8rim"]
-[ext_resource type="PackedScene" uid="uid://c5rl0h5hefbj3" path="res://assets/scripts/general_systems/generative_npc_system/Prefabs/generative_npc_system.tscn" id="3_ahwfh"]
+[ext_resource type="PackedScene" uid="uid://d3q8ejcuyyost" path="res://assets/scripts/general_systems/generative_npc_system/Atlas/generative_atlas_system.tscn" id="3_mb3px"]
 [ext_resource type="PackedScene" uid="uid://b8jorhvp0ess6" path="res://assets/models/props/wavy_lamp_15hz.tscn" id="4_2qhxi"]
 [ext_resource type="PackedScene" uid="uid://wdbh783dnm10" path="res://assets/models/props/moving_bridge_for_level.tscn" id="4_pfbwr"]
 [ext_resource type="PackedScene" uid="uid://dkap5mnkl4dun" path="res://assets/models/props/wavy_lamp_5hz.tscn" id="4_pi43h"]
@@ -50,12 +50,12 @@ environment = SubResource("Environment_k1i3e")
 transform = Transform3D(0.982334, 0.00473932, 0.187074, -0.174625, -0.33519, 0.925411, 0.0670186, -0.942563, -0.328409, 0, 0, 0)
 shadow_enabled = true
 
-[node name="GenerativeNPCSystem" parent="." instance=ExtResource("3_ahwfh")]
-prompt = "O que é frequência?"
-
 [node name="RiverFloor2" type="CSGBox3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -59.8993, -91.1222)
 size = Vector3(200, 117, 202)
+
+[node name="GenerativeAtlasSystem" parent="." instance=ExtResource("3_mb3px")]
+prompt = "Oi Atlas, é bom te ver"
 
 [node name="RiverFloor" type="CSGBox3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -108, 76.5)

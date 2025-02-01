@@ -3,6 +3,7 @@ extends CharacterBody3D
 signal set_movement_state(_movement_state : MovementState)
 signal set_movement_direction(_movement_direction : Vector3)
 
+var gravity = ProjectSettings.get_setting("physics/3d/default_gravity")
 @onready var _camera_pivot: Node3D = $CameraPivot
 @export var jump_value : float = 6.0 
 @export var movement_states : Dictionary
@@ -17,6 +18,7 @@ func is_movement_ongoing() -> bool:
 	
 func _ready():
 	set_movement_state.emit(movement_states["stand"])
+	
 	
 func _unhandled_input(event):
 	var is_camera_motion := (
@@ -38,7 +40,7 @@ func _input(event):
 		set_movement_state.emit(movement_states["walk"])
 		if !is_movement_ongoing():
 			set_movement_state.emit(movement_states["stand"])
-	if event.is_action("jump"):
+	if event.is_action_pressed("jump"):
 		if is_on_floor():
 			set_movement_state.emit(movement_states["jump"])
 			
@@ -48,4 +50,6 @@ func _physics_process(delta):
 	if is_movement_ongoing():
 		var rotated_direction = -direction_vector.rotated(Vector3.UP, _camera_pivot.rotation.y)
 		set_movement_direction.emit(rotated_direction)
+	if not is_on_floor():
+		velocity.y -= gravity * delta
 		

@@ -1,12 +1,15 @@
-[gd_scene load_steps=2 format=3 uid="uid://c5rl0h5hefbj3"]
+[gd_scene load_steps=3 format=3 uid="uid://c5rl0h5hefbj3"]
 
 [ext_resource type="Script" path="res://assets/scripts/general_systems/generative_npc_system/generative_comunication_system.gd" id="1_02biy"]
+[ext_resource type="PackedScene" uid="uid://dv5kbbp54l8i3" path="res://assets/scripts/general_systems/generative_npc_system/components/data_component/data_component.tscn" id="2_vk15f"]
 
 [node name="GenerativeNPCSystem" type="Node"]
 script = ExtResource("1_02biy")
 prompt = "Hello"
-EXTERNAL_MODEL_ID = "gemini-1.5-flash-latest"
+EXTERNAL_MODEL_ID = "gemini-1.5-flash-8b-latest"
 EXTERNAL_MODEL_URL = "https://generativelanguage.googleapis.com/v1beta/models/"
 
 [node name="HTTPRequest" type="HTTPRequest" parent="."]
 timeout = 30.0
+
+[node name="NPCData" parent="." instance=ExtResource("2_vk15f")]

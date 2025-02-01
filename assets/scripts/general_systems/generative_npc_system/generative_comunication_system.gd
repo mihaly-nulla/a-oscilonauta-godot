@@ -1,7 +1,8 @@
 extends Node
 
+class_name GenerativeComunicationSystem
 @export var prompt : String
-
+@onready var NPCData = $NPCData
 var http_request_node : HTTPRequest
 #https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash-latest:generateContent
 @export var EXTERNAL_MODEL_ID : String
@@ -10,27 +11,36 @@ const USER_API = "AIzaSyCph0mH91ZGl0KhDOvpOGiwP_BAMbMlFF4"
 
 var API_URL : String
 var headers
+var path = "res://assets/scripts/general_systems/generative_npc_system/atlas_info/rules.txt"
 
-var context = []
+var response
 
 func _on_request_completed(results, response_code, headers, body):
 	var json = JSON.parse_string(body.get_string_from_utf8())
-	print(json)
+	var candidate = json["candidates"][0]
+	var parts = candidate["content"]["parts"]
+	response = parts[0]["text"]
+	print(response)
 
-func create_message(player_message):
-	context.append(
-		{
-			"role": "user",
-			"content": player_message
-		}
-	)
+func create_message(player_message) -> String:
+	var pre_prompt : String = "Contextualizando o seu papel:\n"
+	for key in NPCData.data:
+		var key_value = NPCData.data.get(key).data_list
+		for content in key_value:
+			pre_prompt += content
+		pre_prompt += "\n"
+	
+	pre_prompt+= "Aqui está a fala do jogador:\n" + player_message
+	return pre_prompt
+
 func send_request(player_message):
+	var message = create_message(player_message)
 	var payload = {
 		"contents": [
 			{
 				"parts": [
 					{
-						"text": player_message
+						"text": message
 					}
 				]
 			}
@@ -54,7 +64,7 @@ func _ready():
 	
 	
 func _input(event):
-	if event.is_action("speak_atlas_test"):
+	if event.is_action_pressed("speak_atlas_test"):
 		send_request(prompt)
-func _process(delta):
-	pass
+	
+	
