@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=4 uid="uid://chogcs2kmvyx7"]
+[gd_scene load_steps=35 format=4 uid="uid://chogcs2kmvyx7"]
 
 [ext_resource type="Texture2D" uid="uid://d11u3bcc73a34" path="res://assets/models/characters/astra/gltf/Astra_Base-Astra.png" id="1_ujoin"]
 [ext_resource type="Texture2D" uid="uid://3b417bmxdjbw" path="res://assets/models/characters/astra/gltf/Astra_Base_Caixa.png" id="2_r1ouy"]
@@ -276,6 +276,7 @@ bind/72/pose = Transform3D(-1, 1.50996e-07, -1.12928e-22, 2.47243e-15, -1.58325e
 [sub_resource type="Animation" id="Animation_e1mab"]
 resource_name = "idle"
 length = 1.04167
+loop_mode = 1
 tracks/0/type = "position_3d"
 tracks/0/imported = true
 tracks/0/enabled = true
@@ -2787,6 +2788,7 @@ tracks/118/keys = PackedFloat32Array(0, 1, 1, 1, 1)
 [sub_resource type="Animation" id="Animation_ckij3"]
 resource_name = "walk"
 length = 1.04167
+loop_mode = 1
 tracks/0/type = "position_3d"
 tracks/0/imported = true
 tracks/0/enabled = true
@@ -3629,6 +3631,115 @@ _data = {
 "walk": SubResource("Animation_ckij3")
 }
 
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_yhqdf"]
+animation = &"idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_kjuo4"]
+animation = &"idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_kglbw"]
+animation = &"idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_45hbh"]
+animation = &"idle"
+
+[sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_0yy71"]
+blend_point_0/node = SubResource("AnimationNodeAnimation_yhqdf")
+blend_point_0/pos = Vector2(-1, 0)
+blend_point_1/node = SubResource("AnimationNodeAnimation_kjuo4")
+blend_point_1/pos = Vector2(1, 0)
+blend_point_2/node = SubResource("AnimationNodeAnimation_kglbw")
+blend_point_2/pos = Vector2(0, 1)
+blend_point_3/node = SubResource("AnimationNodeAnimation_45hbh")
+blend_point_3/pos = Vector2(0, -1)
+blend_mode = 1
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_js57a"]
+animation = &"jump"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_21wh4"]
+animation = &"jump"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_33vf7"]
+animation = &"jump"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_insts"]
+animation = &"jump"
+
+[sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_y1ia8"]
+blend_point_0/node = SubResource("AnimationNodeAnimation_js57a")
+blend_point_0/pos = Vector2(-1, 0)
+blend_point_1/node = SubResource("AnimationNodeAnimation_21wh4")
+blend_point_1/pos = Vector2(1, 0)
+blend_point_2/node = SubResource("AnimationNodeAnimation_33vf7")
+blend_point_2/pos = Vector2(0, 1)
+blend_point_3/node = SubResource("AnimationNodeAnimation_insts")
+blend_point_3/pos = Vector2(0, -1)
+blend_mode = 1
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ewe6k"]
+animation = &"walk"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_l465y"]
+animation = &"walk"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_pw278"]
+animation = &"walk"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_fp67d"]
+animation = &"walk"
+
+[sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_vrtcp"]
+blend_point_0/node = SubResource("AnimationNodeAnimation_ewe6k")
+blend_point_0/pos = Vector2(-1, 0)
+blend_point_1/node = SubResource("AnimationNodeAnimation_l465y")
+blend_point_1/pos = Vector2(1, 0)
+blend_point_2/node = SubResource("AnimationNodeAnimation_pw278")
+blend_point_2/pos = Vector2(0, 1)
+blend_point_3/node = SubResource("AnimationNodeAnimation_fp67d")
+blend_point_3/pos = Vector2(0, -1)
+blend_mode = 1
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_2f0hw"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_67vn4"]
+advance_mode = 2
+advance_condition = &"is_moving"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ksqay"]
+advance_mode = 2
+advance_condition = &"idle"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_j6dbq"]
+switch_mode = 2
+advance_mode = 2
+advance_condition = &"is_moving"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_8napr"]
+advance_mode = 2
+advance_condition = &"is_jumping"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_75tor"]
+advance_mode = 2
+advance_condition = &"is_jumping"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_lvqdb"]
+switch_mode = 2
+advance_mode = 2
+advance_condition = &"idle"
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_hriau"]
+states/Idle/node = SubResource("AnimationNodeBlendSpace2D_0yy71")
+states/Idle/position = Vector2(346, 145)
+states/Jump/node = SubResource("AnimationNodeBlendSpace2D_y1ia8")
+states/Jump/position = Vector2(443, 24)
+states/Start/position = Vector2(184, 145)
+states/Walk/node = SubResource("AnimationNodeBlendSpace2D_vrtcp")
+states/Walk/position = Vector2(567, 145)
+transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_2f0hw"), "Idle", "Walk", SubResource("AnimationNodeStateMachineTransition_67vn4"), "Walk", "Idle", SubResource("AnimationNodeStateMachineTransition_ksqay"), "Jump", "Walk", SubResource("AnimationNodeStateMachineTransition_j6dbq"), "Walk", "Jump", SubResource("AnimationNodeStateMachineTransition_8napr"), "Idle", "Jump", SubResource("AnimationNodeStateMachineTransition_75tor"), "Jump", "Idle", SubResource("AnimationNodeStateMachineTransition_lvqdb")]
+graph_offset = Vector2(0, -44.8525)
+
 [node name="AstraMesh" type="Node3D"]
 
 [node name="Astra" type="Node3D" parent="."]
@@ -3788,7 +3899,7 @@ bones/21/parent = -1
 bones/21/rest = Transform3D(0.440605, 0.8977, 0.000546515, -2.95937e-05, -0.000594258, 1, 0.897701, -0.440605, -0.000235319, 0.0136704, 1.19904, 0.0510961)
 bones/21/enabled = true
 bones/21/position = Vector3(-0.0126453, 1.17859, 0.0606462)
-bones/21/rotation = Quaternion(-0.499283, -0.483777, -0.479927, 0.535114)
+bones/21/rotation = Quaternion(-0.499283, -0.483777, -0.479928, 0.535114)
 bones/21/scale = Vector3(1, 0.999999, 1)
 bones/22/name = "DEF-upper_arm.L"
 bones/22/parent = -1
@@ -3816,7 +3927,7 @@ bones/25/parent = 24
 bones/25/rest = Transform3D(1, -1.31316e-07, 2.6077e-08, 1.31316e-07, 1, 3.72529e-09, -2.6077e-08, -3.72529e-09, 1, -3.21306e-08, 0.120515, -2.42144e-08)
 bones/25/enabled = true
 bones/25/position = Vector3(-3.21306e-08, 0.120515, -2.42144e-08)
-bones/25/rotation = Quaternion(5.62906e-09, -0.0809703, -6.46098e-08, 0.996717)
+bones/25/rotation = Quaternion(5.62906e-09, -0.0809703, -6.46098e-08, 0.996716)
 bones/25/scale = Vector3(1, 1, 1)
 bones/26/name = "DEF-hand.L"
 bones/26/parent = 25
@@ -3907,7 +4018,7 @@ bones/38/parent = 26
 bones/38/rest = Transform3D(-0.117418, -0.2079, 0.971077, -0.30999, 0.936655, 0.163048, -0.943461, -0.28188, -0.174427, -0.0119517, 0.070579, -0.0191233)
 bones/38/enabled = true
 bones/38/position = Vector3(-0.00946986, 0.0723301, -0.00522478)
-bones/38/rotation = Quaternion(0.0338624, 0.809344, -0.0710114, 0.582042)
+bones/38/rotation = Quaternion(0.0338625, 0.809344, -0.0710114, 0.582042)
 bones/38/scale = Vector3(1, 1, 1)
 bones/39/name = "DEF-f_ring.02.L"
 bones/39/parent = 38
@@ -3921,7 +4032,7 @@ bones/40/parent = 39
 bones/40/rest = Transform3D(0.999317, -0.0367847, 0.00361986, 0.0369092, 0.987835, -0.151063, 0.001981, 0.151094, 0.988517, 7.45058e-09, 0.0120666, 4.93601e-08)
 bones/40/enabled = true
 bones/40/position = Vector3(7.45058e-09, 0.0120666, 4.93601e-08)
-bones/40/rotation = Quaternion(0.07577, 0.000410968, 0.0184797, 0.996954)
+bones/40/rotation = Quaternion(0.07577, 0.000410969, 0.0184797, 0.996954)
 bones/40/scale = Vector3(1, 1, 1)
 bones/41/name = "DEF-palm.03.L"
 bones/41/parent = 26
@@ -4068,7 +4179,7 @@ bones/61/parent = 60
 bones/61/rest = Transform3D(1, 1.14268e-06, -1.31351e-05, 6.55298e-08, 0.995794, 0.0916174, 1.31845e-05, -0.0916174, 0.995794, -2.18279e-11, 0.0173512, -4.14646e-08)
 bones/61/enabled = true
 bones/61/position = Vector3(-2.18279e-11, 0.0173512, -4.14646e-08)
-bones/61/rotation = Quaternion(0.166985, -6.45695e-06, 2.27643e-06, 0.98596)
+bones/61/rotation = Quaternion(0.166985, -6.45695e-06, 2.27643e-06, 0.985959)
 bones/61/scale = Vector3(1, 1, 1)
 bones/62/name = "DEF-palm.02.R"
 bones/62/parent = 51
@@ -4156,3 +4267,14 @@ skin = SubResource("Skin_nn1hr")
 libraries = {
 "": SubResource("AnimationLibrary_tr6gl")
 }
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+root_node = NodePath("../Astra")
+tree_root = SubResource("AnimationNodeStateMachine_hriau")
+anim_player = NodePath("../Astra/AnimationPlayer")
+parameters/conditions/idle = false
+parameters/conditions/is_jumping = false
+parameters/conditions/is_moving = false
+parameters/Idle/blend_position = Vector2(0, 0)
+parameters/Jump/blend_position = Vector2(0, 0)
+parameters/Walk/blend_position = Vector2(0, 0)

@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="MovementState" load_steps=2 format=3 uid="uid://cbxnc24xw31vi"]
 
-[ext_resource type="Script" path="res://assets/scripts/player_systems/movement_system/movement_state.gd" id="1_p86gs"]
+[ext_resource type="Script" path="res://assets/scripts/player_systems/movement_system/grounded/movement_state.gd" id="1_p86gs"]
 
 [resource]
 script = ExtResource("1_p86gs")

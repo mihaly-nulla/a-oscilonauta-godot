@@ -1,9 +1,9 @@
 [gd_scene load_steps=17 format=3 uid="uid://bri6aj24eiqm3"]
 
 [ext_resource type="Script" path="res://assets/scripts/player_systems/input_controller.gd" id="1_kcnow"]
-[ext_resource type="Resource" uid="uid://dm8vauijwe4if" path="res://assets/scripts/player_systems/movement_system/states/stand.tres" id="2_ncao2"]
-[ext_resource type="Resource" uid="uid://cbxnc24xw31vi" path="res://assets/scripts/player_systems/movement_system/states/walk.tres" id="3_4bund"]
-[ext_resource type="Resource" uid="uid://b66u2sj3rewr1" path="res://assets/scripts/player_systems/movement_system/states/jump.tres" id="4_4hcsq"]
+[ext_resource type="Resource" uid="uid://dm8vauijwe4if" path="res://assets/scripts/player_systems/movement_system/grounded/states/stand.tres" id="2_ncao2"]
+[ext_resource type="Resource" uid="uid://cbxnc24xw31vi" path="res://assets/scripts/player_systems/movement_system/grounded/states/walk.tres" id="3_4bund"]
+[ext_resource type="Resource" uid="uid://c6q10bikk5s1m" path="res://assets/scripts/player_systems/movement_system/jump/states/simple_jump.tres" id="4_av828"]
 [ext_resource type="Script" path="res://assets/scripts/player_systems/movement_system/movement_controller.gd" id="4_yre6c"]
 [ext_resource type="PackedScene" uid="uid://chogcs2kmvyx7" path="res://assets/models/characters/astra/astra_model.tscn" id="5_pq3jn"]
 [ext_resource type="PackedScene" uid="uid://dab8lx5ewho12" path="res://assets/scripts/general_systems/interaction_system/interaction_components/interactor/player_interactor/player_interactor_component.tscn" id="7_l2wqr"]
@@ -35,16 +35,19 @@ radius = 1.0
 script = ExtResource("1_kcnow")
 jump_value = 5.0
 movement_states = {
-"jump": ExtResource("4_4hcsq"),
 "stand": ExtResource("2_ncao2"),
 "walk": ExtResource("3_4bund")
 }
+jump_states = {
+"jump": ExtResource("4_av828")
+}
 
-[node name="MovementController" type="Node" parent="." node_paths=PackedStringArray("player", "mesh_root", "animation_player")]
+[node name="MovementController" type="Node" parent="." node_paths=PackedStringArray("player", "mesh_root", "animation_player", "animation_tree")]
 script = ExtResource("4_yre6c")
 player = NodePath("..")
 mesh_root = NodePath("../MeshRoot")
 animation_player = NodePath("../MeshRoot/AstraModel/Astra/AnimationPlayer")
+animation_tree = NodePath("../MeshRoot/AstraModel/AnimationTree")
 
 [node name="MeshRoot" type="Node3D" parent="."]
 transform = Transform3D(0.707107, 0, -0.707107, 0, 1, 0, 0.707107, 0, 0.707107, 0, 0, 0)
@@ -52,11 +55,47 @@ transform = Transform3D(0.707107, 0, -0.707107, 0, 1, 0, 0.707107, 0, 0.707107, 
 [node name="AstraModel" parent="MeshRoot" instance=ExtResource("5_pq3jn")]
 
 [node name="Skeleton3D" parent="MeshRoot/AstraModel/Astra/rig_001" index="0"]
-bones/21/rotation = Quaternion(-0.499283, -0.483777, -0.479928, 0.535114)
-bones/25/rotation = Quaternion(5.62906e-09, -0.0809703, -6.46098e-08, 0.996716)
-bones/38/rotation = Quaternion(0.0338625, 0.809344, -0.0710114, 0.582042)
-bones/40/rotation = Quaternion(0.07577, 0.000410969, 0.0184797, 0.996954)
-bones/61/rotation = Quaternion(0.166985, -6.45695e-06, 2.27643e-06, 0.985959)
+bones/0/position = Vector3(-0.00236628, 0.71951, -0.0415793)
+bones/1/rotation = Quaternion(-0.0415871, -0.00149378, -0.0335722, 0.99857)
+bones/1/scale = Vector3(1.017, 0.966842, 1.017)
+bones/2/rotation = Quaternion(-0.0600184, -0.0637503, 0.0223624, 0.995908)
+bones/2/scale = Vector3(0.988153, 1.0237, 0.988654)
+bones/3/rotation = Quaternion(0.00330358, -0.152086, 0.0147283, 0.988252)
+bones/3/scale = Vector3(1.00195, 1.01629, 1.00194)
+bones/4/scale = Vector3(0.993336, 0.993336, 0.993336)
+bones/6/rotation = Quaternion(-0.134451, 0.0826626, -0.00921997, 0.987423)
+bones/7/position = Vector3(-0.00236625, 0.71951, -0.0415793)
+bones/8/position = Vector3(-0.00236631, 0.71951, -0.0415793)
+bones/9/position = Vector3(0.0707383, 0.76795, -0.0125466)
+bones/9/rotation = Quaternion(0.993564, 0.025965, -0.0765556, 0.079342)
+bones/11/rotation = Quaternion(0.167625, -0.000633447, 0.000107007, 0.985851)
+bones/12/rotation = Quaternion(3.79182e-08, 0.010435, -9.56868e-09, 0.999946)
+bones/13/rotation = Quaternion(-0.576397, 0.0553077, 0.0451247, 0.814047)
+bones/15/position = Vector3(-0.0754917, 0.763734, -0.00650054)
+bones/15/rotation = Quaternion(0.995337, -0.0196358, 0.0386772, 0.0861538)
+bones/17/rotation = Quaternion(0.198879, -0.000914932, 0.000184178, 0.980024)
+bones/18/rotation = Quaternion(3.79491e-08, 0.00839368, -7.50515e-09, 0.999965)
+bones/19/rotation = Quaternion(-0.621208, -0.034661, -0.0371902, 0.781995)
+bones/19/scale = Vector3(0.996098, 0.996098, 1.00787)
+bones/21/position = Vector3(-0.0127097, 1.17913, 0.0609621)
+bones/21/scale = Vector3(1.00671, 1.00671, 1.00671)
+bones/22/position = Vector3(0.12374, 1.15531, 0.0499004)
+bones/22/rotation = Quaternion(0.02557, -0.148324, 0.982378, -0.110809)
+bones/24/rotation = Quaternion(0.221039, 0.045489, -0.0310676, 0.973708)
+bones/26/rotation = Quaternion(0.0620421, -0.0810179, 0.0807054, 0.991501)
+bones/46/position = Vector3(-0.0381641, 1.17848, 0.0506149)
+bones/46/scale = Vector3(1.00671, 1.00671, 1.00671)
+bones/47/position = Vector3(-0.127025, 1.14889, -0.0520346)
+bones/47/rotation = Quaternion(-0.357696, -0.149864, 0.884451, 0.259499)
+bones/47/scale = Vector3(1.00847, 0.983276, 1.00847)
+bones/48/rotation = Quaternion(6.13773e-08, -0.0270531, 9.23531e-08, 0.999634)
+bones/49/rotation = Quaternion(0.623794, -0.0458894, 0.0881923, 0.77524)
+bones/49/scale = Vector3(1.02839, 0.923582, 1.05292)
+bones/50/rotation = Quaternion(-4.50873e-08, 0.0156882, 8.74546e-08, 0.999877)
+bones/51/rotation = Quaternion(-0.453772, 0.0170781, 0.216845, 0.864163)
+bones/51/scale = Vector3(0.979059, 0.993961, 1.03419)
+bones/71/scale = Vector3(1.00671, 1.00671, 1.00671)
+bones/72/scale = Vector3(1.00671, 1.00671, 1.00671)
 
 [node name="PlayerInteractorComponent" parent="MeshRoot" instance=ExtResource("7_l2wqr")]
 transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, 0, 1, 0)
@@ -98,6 +137,7 @@ size = 17.0
 near = 10.0
 far = 180.0
 
+[connection signal="set_jump_state" from="." to="MovementController" method="_on_set_jump_state"]
 [connection signal="set_movement_direction" from="." to="MovementController" method="_on_set_movement_direction"]
 [connection signal="set_movement_state" from="." to="MovementController" method="_on_set_movement_state"]
 [connection signal="area_exited" from="MeshRoot/PlayerInteractorComponent" to="MeshRoot/PlayerInteractorComponent" method="_on_area_exited"]

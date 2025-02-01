@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="JumpState" load_steps=2 format=3 uid="uid://c6q10bikk5s1m"]
+
+[ext_resource type="Script" path="res://assets/scripts/player_systems/movement_system/jump/jump_state.gd" id="1_s4g72"]
+
+[resource]
+script = ExtResource("1_s4g72")
+id = "jump"
+jump_height = 2.0
+apex_duration = 0.3

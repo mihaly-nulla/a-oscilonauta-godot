@@ -2,11 +2,14 @@ extends CharacterBody3D
 
 signal set_movement_state(_movement_state : MovementState)
 signal set_movement_direction(_movement_direction : Vector3)
+signal set_jump_state(_jump_state : JumpState)
 
 var gravity = ProjectSettings.get_setting("physics/3d/default_gravity")
+
 @onready var _camera_pivot: Node3D = $CameraPivot
 @export var jump_value : float = 6.0 
 @export var movement_states : Dictionary
+@export var jump_states : Dictionary
 @export_group("Camera")
 @export_range(0.0, 1.0) var mouse_sensitivity := 0.25
 
@@ -40,9 +43,7 @@ func _input(event):
 		set_movement_state.emit(movement_states["walk"])
 		if !is_movement_ongoing():
 			set_movement_state.emit(movement_states["stand"])
-	if event.is_action_pressed("jump"):
-		if is_on_floor():
-			set_movement_state.emit(movement_states["jump"])
+
 			
 func _physics_process(delta):
 	_camera_pivot.rotation.y -= _camera_input_direction.x * delta
@@ -50,6 +51,7 @@ func _physics_process(delta):
 	if is_movement_ongoing():
 		var rotated_direction = -direction_vector.rotated(Vector3.UP, _camera_pivot.rotation.y)
 		set_movement_direction.emit(rotated_direction)
-	if not is_on_floor():
-		velocity.y -= gravity * delta
+	if Input.is_action_just_pressed("jump"):
+		set_jump_state.emit(jump_states["jump"])
+		
 		
