@@ -115,7 +115,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -59.8993, -91.1222)
 size = Vector3(200, 117, 202)
 
 [node name="GenerativeAtlasSystem" parent="." instance=ExtResource("3_mb3px")]
-prompt = "Oi Atlas, é bom te ver"
+prompt = "Você pode me explicar sobre coisas de filosofia?"
 
 [node name="RiverFloor" type="CSGBox3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -108, 76.5)
@@ -167,6 +167,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -10.3236, 56.726)
 mesh = SubResource("PlaneMesh_hm8b6")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.60867, 4.90206)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.6742, 1.60867, 4.90206)
 mesh = SubResource("SphereMesh_sfgnm")
 surface_material_override/0 = SubResource("ShaderMaterial_yg0id")
