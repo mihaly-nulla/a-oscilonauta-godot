@@ -67,7 +67,7 @@ func _physics_process(delta):
 	PulseSphere.height = 2*current_radius
 	
 func _input(event):
-	if event.is_action_pressed("wave_pulse"):
+	if event.is_action_pressed("wave_pulse") and !Pause.paused:
 		expanding = !expanding
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):

@@ -20,7 +20,7 @@ func _on_request_completed(results, response_code, headers, body):
 	var candidate = json["candidates"][0]
 	var parts = candidate["content"]["parts"]
 	response = parts[0]["text"]
-	print(response)
+	Dialogic.VAR.GENERATIVE_ATLAS.response = response
 
 func create_message(player_message) -> String:
 	var pre_prompt : String = "Contextualizando o seu papel:\n"
@@ -61,10 +61,18 @@ func _ready():
 	
 	http_request_node = $HTTPRequest
 	http_request_node.request_completed.connect(_on_request_completed)
-	
+	Dialogic.signal_event.connect(_on_atlas_prompt)
 	
 func _input(event):
-	if event.is_action_pressed("speak_atlas_test"):
-		send_request(prompt)
+	if event.is_action_pressed("speak_atlas"):
+		if(Dialogic.current_timeline == null):
+			Dialogic.start("atlas_menu")
+			Pause.paused = true
+
+func _on_atlas_prompt(argument : String):
+	if argument != "quit":
+		send_request(Dialogic.VAR.GENERATIVE_ATLAS.prompt)
+	else:
+		Pause.paused = false
 	
 	

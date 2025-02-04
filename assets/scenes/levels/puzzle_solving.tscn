@@ -105,9 +105,10 @@ shader_parameter/waves_wind_influency = 0.1
 environment = SubResource("Environment_k1i3e")
 
 [node name="Player" parent="." instance=ExtResource("2_y8rim")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
-transform = Transform3D(0.982334, 0.00473932, 0.187074, -0.174625, -0.33519, 0.925411, 0.0670186, -0.942563, -0.328409, 0, 0, 0)
+transform = Transform3D(0.982351, 0.00471886, 0.186988, 0.0560944, -0.961832, -0.270751, 0.178334, 0.276552, -0.943476, 0, 0, 0)
 shadow_enabled = true
 
 [node name="RiverFloor2" type="CSGBox3D" parent="."]
@@ -118,7 +119,7 @@ size = Vector3(200, 117, 202)
 prompt = "Você pode me explicar sobre coisas de filosofia?"
 
 [node name="RiverFloor" type="CSGBox3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -108, 76.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -20.8779, 76.5)
 size = Vector3(200, 1, 547)
 material = SubResource("StandardMaterial3D_ukgy1")
 
@@ -170,3 +171,7 @@ mesh = SubResource("PlaneMesh_hm8b6")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.6742, 1.60867, 4.90206)
 mesh = SubResource("SphereMesh_sfgnm")
 surface_material_override/0 = SubResource("ShaderMaterial_yg0id")
+
+[node name="RiverFloor3" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -59.8993, 179.464)
+size = Vector3(200, 117, 202)

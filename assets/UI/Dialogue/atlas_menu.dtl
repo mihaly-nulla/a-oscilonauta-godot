@@ -1,0 +1,22 @@
+Atlas: Oi Astra, cê tá boa? Como posso te ajudar hoje?
+- Tirar dúvidas
+	Atlas: Bão, vou tentar te ajudar, mas minha memória num tá lá essas coisas esses dias. Qual que é sua dúvida?
+	[text_input var="GENERATIVE_ATLAS.prompt"]
+	Atlas: Deixa eu só pensar um poquim...
+	[signal arg="prompt_requested"]
+	[wait time="7.0"]
+	Atlas: {GENERATIVE_ATLAS.response}
+	jump 
+- Perguntar sobre Quantum
+	Atlas: Sem pobrema. Vou te falar o que eu me alembro!
+	- O que foi a Grande Queda?
+		Atlas: Nó, meu mestre me falava direto dessa queda grandona aí. Que eu me alembre, foi quando caiu um negócio bem grandão no centro do nosso arquipélago, e foi isso que formou essas ilha. Se minha memória num falha, esse trem veio do céu bem alumiado, só que desapareceu. Dizem que os negocio estranho que acontece no mundo é por causa disso.
+	- O que é o Olho do Mundo?
+		Atlas: Ozoio do mundo? Acho que meu mestre trabaiava lá. Num sei direito o que aconteceu, mas todo mundo foi embora quando um experimento deu errado. Foi assim que o pessoal voltou a ficar véio, e por isso que ninguém gosta de mexer mais com esses negócio de onda.
+	- O que você pode me dizer sobre Águas de Fermis?
+		Atlas: Bão, essa é a ilha onde nós tá. Se me alembro direito, a cultura aqui é toda das água. O pessoal vive de pesca no litoral, tem bastante cachoeira, bastante rio bonito e deve até ter uns templo perdido pra água. Antigamente o pessoal usava a ideia das ondas do mar pra tudo e até foi aqui que as tecnologia cresceram, mas hoje em dia acho que ninguém sabe mais usar esses negócio.
+	jump 
+- Sair
+	Atlas: Qualquer coisa eu tô aqui, tá bão?
+	[signal arg="quit"]
+	[end_timeline]

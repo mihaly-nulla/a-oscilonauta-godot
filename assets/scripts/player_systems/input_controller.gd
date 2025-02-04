@@ -33,16 +33,17 @@ func _unhandled_input(event):
 		_camera_input_direction = event.screen_relative * mouse_sensitivity	
 		
 func _input(event):
-	if event.is_action_pressed("left_click"):
+	if event.is_action_pressed("left_click") and !Pause.paused:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	if event.is_action_pressed("ui_cancel"):
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	if event.is_action("movement"):
-		direction_vector.x = Input.get_action_strength("move_left") - Input.get_action_strength("move_right")
-		direction_vector.z = Input.get_action_strength("move_foward") - Input.get_action_strength("move_back")
-		set_movement_state.emit(movement_states["walk"])
-		if !is_movement_ongoing():
-			set_movement_state.emit(movement_states["stand"])
+	if !Pause.paused:
+		if event.is_action("movement"):
+			direction_vector.x = Input.get_action_strength("move_left") - Input.get_action_strength("move_right")
+			direction_vector.z = Input.get_action_strength("move_foward") - Input.get_action_strength("move_back")
+			set_movement_state.emit(movement_states["walk"])
+			if !is_movement_ongoing():
+				set_movement_state.emit(movement_states["stand"])
 
 			
 func _physics_process(delta):
@@ -51,7 +52,8 @@ func _physics_process(delta):
 	if is_movement_ongoing():
 		var rotated_direction = -direction_vector.rotated(Vector3.UP, _camera_pivot.rotation.y)
 		set_movement_direction.emit(rotated_direction)
-	if Input.is_action_just_pressed("jump"):
+		
+	if Input.is_action_just_pressed("jump") and !Pause.paused:
 		set_jump_state.emit(jump_states["jump"])
 		
 		
