@@ -3,6 +3,7 @@ extends InteractorComponent
 @export var max_radius = 10.0
 @export var contraction_speed = 5.0
 
+@export var animation_player : AnimationPlayer
 var expansion_speed
 var current_radius = 0.0
 var AreaColisionShape : CollisionShape3D
@@ -28,6 +29,7 @@ func _ready():
 	PulseSphere = PulseMesh.mesh as SphereMesh
 	PulseMesh.visible = false
 	PulseShaderMaterial = PulseMesh.get_surface_override_material(0)
+	animation_player.play("Float")
 
 func set_shader_values(amplitude : float, frequency : float):
 	if amplitude < 35.0:
@@ -68,6 +70,7 @@ func _physics_process(delta):
 	
 func _input(event):
 	if event.is_action_pressed("wave_pulse") and !Pause.paused:
+		#animation_player.play("Pulse")
 		expanding = !expanding
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):

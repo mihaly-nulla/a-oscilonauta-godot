@@ -63,7 +63,7 @@ func update_animation_parameters():
 	else:
 		animation_tree["parameters/conditions/idle"] = false
 		animation_tree["parameters/conditions/is_moving"] = true
-		
+
 	animation_tree["parameters/conditions/is_jumping"] = not player.is_on_floor()
 		
 	#animation_tree["parameters/conditions/is_jumping"] = not player.is_on_floor()

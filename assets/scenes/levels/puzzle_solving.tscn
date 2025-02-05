@@ -1,4 +1,4 @@
-[gd_scene load_steps=22 format=3 uid="uid://167j0jdnvjlw"]
+[gd_scene load_steps=24 format=3 uid="uid://167j0jdnvjlw"]
 
 [ext_resource type="Material" uid="uid://dp46s1ve43yhf" path="res://assets/vfx/shaders/sky/sky_materials/sky_shader.tres" id="1_k4flx"]
 [ext_resource type="PackedScene" uid="uid://bri6aj24eiqm3" path="res://assets/scripts/player_systems/prefabs/player.tscn" id="2_y8rim"]
@@ -99,20 +99,32 @@ shader_parameter/time_factor = Vector2(1, 2)
 shader_parameter/waves_wind_direction = Vector2(1, 2)
 shader_parameter/waves_wind_influency = 0.1
 
+[sub_resource type="TorusMesh" id="TorusMesh_3apjk"]
+inner_radius = 1.0
+outer_radius = 2.0
+ring_segments = 3
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rato8"]
+shading_mode = 0
+diffuse_mode = 3
+specular_mode = 1
+albedo_color = Color(0.617631, 0.24694, 0.123623, 1)
+
 [node name="PuzzleSolving" type="Node3D"]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_k1i3e")
 
 [node name="Player" parent="." instance=ExtResource("2_y8rim")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.460428, 0)
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
-transform = Transform3D(0.982351, 0.00471886, 0.186988, 0.0560944, -0.961832, -0.270751, 0.178334, 0.276552, -0.943476, 0, 0, 0)
+transform = Transform3D(0.982369, 0.00471423, 0.186892, -0.137516, 0.694087, 0.705745, -0.126565, -0.720665, 0.682556, 0, 0, 0)
 shadow_enabled = true
 
 [node name="RiverFloor2" type="CSGBox3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -59.8993, -91.1222)
+use_collision = true
 size = Vector3(200, 117, 202)
 
 [node name="GenerativeAtlasSystem" parent="." instance=ExtResource("3_mb3px")]
@@ -168,10 +180,15 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -10.3236, 56.726)
 mesh = SubResource("PlaneMesh_hm8b6")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.6742, 1.60867, 4.90206)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 1.609, 0)
 mesh = SubResource("SphereMesh_sfgnm")
 surface_material_override/0 = SubResource("ShaderMaterial_yg0id")
 
 [node name="RiverFloor3" type="CSGBox3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -59.8993, 179.464)
 size = Vector3(200, 117, 202)
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, -1.00441, 0)
+mesh = SubResource("TorusMesh_3apjk")
+surface_material_override/0 = SubResource("StandardMaterial3D_rato8")
