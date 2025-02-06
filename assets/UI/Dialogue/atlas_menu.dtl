@@ -4,7 +4,7 @@ Atlas: Oi Astra, cê tá boa? Como posso te ajudar hoje?
 	[text_input var="GENERATIVE_ATLAS.prompt"]
 	Atlas: Deixa eu só pensar um poquim...
 	[signal arg="prompt_requested"]
-	[wait time="7.0"]
+	[wait time="7.0" hide_text="false"]
 	Atlas: {GENERATIVE_ATLAS.response}
 	jump 
 - Perguntar sobre Quantum

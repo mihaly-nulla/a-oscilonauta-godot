@@ -16,6 +16,7 @@
 material = ExtResource("4_uot3k")
 radius = 0.25
 height = 0.5
+radial_segments = 20
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_uagrd"]
 render_priority = 0

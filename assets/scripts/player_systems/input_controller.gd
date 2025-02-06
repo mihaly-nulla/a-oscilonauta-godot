@@ -50,10 +50,11 @@ func _physics_process(delta):
 	_camera_pivot.rotation.y -= _camera_input_direction.x * delta
 	_camera_input_direction = Vector2.ZERO
 	if is_movement_ongoing():
-		var rotated_direction = -direction_vector.rotated(Vector3.UP, _camera_pivot.rotation.y)
+		var rotated_direction = direction_vector.rotated(Vector3.UP, _camera_pivot.rotation.y)
 		set_movement_direction.emit(rotated_direction)
 		
 	if Input.is_action_just_pressed("jump") and !Pause.paused:
-		set_jump_state.emit(jump_states["jump"])
+		if is_on_floor():
+			set_jump_state.emit(jump_states["jump"])
 		
 		

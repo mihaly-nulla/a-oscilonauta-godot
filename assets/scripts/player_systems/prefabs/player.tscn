@@ -30,59 +30,62 @@ jump_states = {
 script = ExtResource("4_yre6c")
 player = NodePath("..")
 mesh_root = NodePath("../MeshRoot")
-animation_player = NodePath("../MeshRoot/AstraModel/Astra/AnimationPlayer")
-animation_tree = NodePath("../MeshRoot/AstraModel/AnimationTree")
+animation_player = NodePath("../MeshRoot/AstraMesh/Astra/AnimationPlayer")
+animation_tree = NodePath("../MeshRoot/AstraMesh/AnimationTree")
 
 [node name="MeshRoot" type="Node3D" parent="."]
 transform = Transform3D(0.707107, 0, -0.707107, 0, 1, 0, 0.707107, 0, 0.707107, 0, 0, 0)
 
-[node name="AstraModel" parent="MeshRoot" instance=ExtResource("5_pq3jn")]
+[node name="AstraMesh" parent="MeshRoot" instance=ExtResource("5_pq3jn")]
 
-[node name="Skeleton3D" parent="MeshRoot/AstraModel/Astra/rig_001" index="0"]
-bones/0/position = Vector3(-0.00760089, 0.719472, -0.0415794)
+[node name="Skeleton3D" parent="MeshRoot/AstraMesh/Astra/rig_001" index="0"]
+bones/0/position = Vector3(-0.00745065, 0.719473, -0.0415794)
 bones/1/rotation = Quaternion(-0.040693, -0.0023735, -0.0533435, 0.997744)
-bones/1/scale = Vector3(1.01597, 0.968818, 1.01597)
-bones/2/rotation = Quaternion(-0.0596207, -0.0652913, 0.0370454, 0.995394)
-bones/2/scale = Vector3(0.989255, 1.0216, 0.989571)
-bones/3/rotation = Quaternion(0.00449651, -0.152024, 0.0197017, 0.98817)
-bones/3/scale = Vector3(0.995322, 1.00944, 0.995306)
-bones/4/scale = Vector3(1, 1, 1)
-bones/6/rotation = Quaternion(-0.126346, 0.0825611, -0.0103166, 0.988491)
-bones/7/position = Vector3(-0.00760087, 0.719472, -0.0415794)
-bones/8/position = Vector3(-0.00760092, 0.719472, -0.0415794)
-bones/9/position = Vector3(0.0655037, 0.767913, -0.0125466)
-bones/9/rotation = Quaternion(0.993479, 0.0292552, -0.0766922, 0.0791315)
-bones/11/rotation = Quaternion(0.167111, -0.000529961, 8.92049e-05, 0.985938)
-bones/12/rotation = Quaternion(4.52286e-08, 0.00987365, -6.88985e-09, 0.999951)
-bones/13/rotation = Quaternion(-0.575628, 0.0544194, 0.0490462, 0.814424)
-bones/15/position = Vector3(-0.0807263, 0.763697, -0.00650056)
-bones/15/rotation = Quaternion(0.995401, -0.0155862, 0.0385155, 0.0863126)
-bones/17/rotation = Quaternion(0.189716, -0.000615837, 0.00011803, 0.981839)
-bones/18/rotation = Quaternion(3.52452e-08, 0.00780268, 7.73906e-10, 0.99997)
+bones/1/scale = Vector3(1.01604, 0.968674, 1.01604)
+bones/2/rotation = Quaternion(-0.059626, -0.0652717, 0.0368567, 0.995402)
+bones/2/scale = Vector3(0.989175, 1.02175, 0.989504)
+bones/3/rotation = Quaternion(0.00446228, -0.152026, 0.019559, 0.988173)
+bones/3/scale = Vector3(0.995407, 1.00953, 0.995391)
+bones/4/scale = Vector3(0.999914, 0.999913, 0.999914)
+bones/6/rotation = Quaternion(-0.126451, 0.0825625, -0.0103024, 0.988477)
+bones/7/position = Vector3(-0.00745063, 0.719473, -0.0415794)
+bones/8/position = Vector3(-0.00745068, 0.719473, -0.0415794)
+bones/9/position = Vector3(0.0656539, 0.767914, -0.0125466)
+bones/9/rotation = Quaternion(0.993483, 0.029094, -0.0766855, 0.0791431)
+bones/11/rotation = Quaternion(0.167186, -0.000545027, 9.1797e-05, 0.985925)
+bones/12/rotation = Quaternion(4.38258e-08, 0.0099372, -7.02918e-09, 0.999951)
+bones/13/rotation = Quaternion(-0.575664, 0.0544591, 0.0488709, 0.814406)
+bones/15/position = Vector3(-0.0805761, 0.763698, -0.00650056)
+bones/15/rotation = Quaternion(0.995396, -0.015768, 0.0385226, 0.0863349)
+bones/17/rotation = Quaternion(0.189862, -0.000619653, 0.000118861, 0.981811)
+bones/18/rotation = Quaternion(3.84751e-08, 0.00789117, 6.47425e-10, 0.999969)
 bones/19/rotation = Quaternion(-0.573132, -0.0368751, -0.0310392, 0.818044)
-bones/19/scale = Vector3(0.996334, 0.996536, 1.0072)
-bones/21/position = Vector3(-0.0126453, 1.17859, 0.0606462)
-bones/21/scale = Vector3(1, 0.999999, 1)
-bones/22/position = Vector3(0.123108, 1.1549, 0.0496493)
-bones/22/rotation = Quaternion(0.0262741, -0.149298, 0.982106, -0.111748)
-bones/24/rotation = Quaternion(0.224246, 0.04584, -0.0311012, 0.972957)
-bones/26/rotation = Quaternion(0.0608644, -0.0810435, 0.0803804, 0.991598)
-bones/46/position = Vector3(-0.0379664, 1.17795, 0.0503533)
-bones/46/scale = Vector3(1, 0.999999, 1)
-bones/47/position = Vector3(-0.12638, 1.14852, -0.0517662)
-bones/47/rotation = Quaternion(-0.353862, -0.143681, 0.884691, 0.26732)
-bones/47/scale = Vector3(1.00789, 0.984414, 1.00789)
-bones/48/rotation = Quaternion(6.50019e-09, -0.0257319, 2.11227e-07, 0.999669)
-bones/49/rotation = Quaternion(0.614971, -0.0439772, 0.0861403, 0.782596)
-bones/49/scale = Vector3(1.02872, 0.92439, 1.05166)
-bones/50/rotation = Quaternion(2.0411e-07, 0.0161793, 1.41424e-09, 0.999869)
-bones/51/rotation = Quaternion(-0.450191, 0.0180592, 0.223274, 0.864379)
-bones/51/scale = Vector3(0.979565, 0.994054, 1.03357)
-bones/71/scale = Vector3(1, 1, 1)
-bones/72/scale = Vector3(1, 1, 1)
+bones/19/scale = Vector3(0.996308, 0.996488, 1.00727)
+bones/21/position = Vector3(-0.012651, 1.17864, 0.0606742)
+bones/21/scale = Vector3(1.00009, 1.00009, 1.00009)
+bones/22/position = Vector3(0.123166, 1.15494, 0.0496721)
+bones/22/rotation = Quaternion(0.0262184, -0.149221, 0.982128, -0.111674)
+bones/24/rotation = Quaternion(0.22409, 0.0458229, -0.0310995, 0.972994)
+bones/26/rotation = Quaternion(0.0610147, -0.0810403, 0.0804217, 0.991586)
+bones/46/position = Vector3(-0.0379839, 1.178, 0.0503765)
+bones/46/scale = Vector3(1.00009, 1.00009, 1.00009)
+bones/47/position = Vector3(-0.126439, 1.14855, -0.0517906)
+bones/47/rotation = Quaternion(-0.353912, -0.143761, 0.884688, 0.267219)
+bones/47/scale = Vector3(1.00793, 0.98434, 1.00793)
+bones/48/rotation = Quaternion(3.5524e-09, -0.0258254, 2.11853e-07, 0.999666)
+bones/49/rotation = Quaternion(0.615087, -0.0440017, 0.0861663, 0.7825)
+bones/49/scale = Vector3(1.02869, 0.924326, 1.05176)
+bones/50/rotation = Quaternion(1.7652e-07, 0.0161077, 1.25944e-08, 0.99987)
+bones/51/rotation = Quaternion(-0.450239, 0.0180472, 0.223191, 0.864376)
+bones/51/scale = Vector3(0.979509, 0.994044, 1.03364)
+bones/71/scale = Vector3(1.00009, 1.00009, 1.00009)
+bones/72/scale = Vector3(1.00009, 1.00009, 1.00009)
 
 [node name="Atlas" parent="MeshRoot" instance=ExtResource("7_edgma")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.816519, 1.06757, -0.816519)
+
+[node name="Atlas" parent="MeshRoot/Atlas/Atlas_01/Armature/Skeleton3D" index="0"]
+surface_material_override/0 = null
 
 [node name="FrequencyComponent" parent="MeshRoot/Atlas/WaveOscilator" index="1"]
 frequency = 15.0
@@ -99,10 +102,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.98853, 0)
 shape = SubResource("CapsuleShape3D_wek2k")
 
 [node name="CameraPivot" type="Node3D" parent="."]
-transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0, 0)
+transform = Transform3D(-1, 0, -1.50996e-07, 0, 1, 0, 1.50996e-07, 0, -1, 0, 1.45123, 0)
 
 [node name="Camera3D" type="Camera3D" parent="CameraPivot"]
-transform = Transform3D(0.707107, 0.353553, -0.612372, 0, 0.866026, 0.5, 0.707107, -0.353553, 0.612372, -50, 40, 50)
+transform = Transform3D(-0.707107, -0.353553, 0.612373, 0, 0.866026, 0.499999, -0.707107, 0.353553, -0.612373, 50, 40, -50)
 fov = 7.0
 size = 17.0
 near = 10.0
@@ -114,6 +117,6 @@ far = 180.0
 [connection signal="area_exited" from="MeshRoot/PlayerInteractorComponent" to="MeshRoot/PlayerInteractorComponent" method="_on_area_exited"]
 [connection signal="set_interaction_state" from="MeshRoot/PlayerInteractorComponent" to="MovementController" method="_on_set_movement_state"]
 
-[editable path="MeshRoot/AstraModel"]
+[editable path="MeshRoot/AstraMesh"]
 [editable path="MeshRoot/Atlas"]
 [editable path="MeshRoot/PlayerInteractorComponent"]
