@@ -1,0 +1,61 @@
+[gd_scene load_steps=5 format=3 uid="uid://dtluh4v38kahq"]
+
+[ext_resource type="Script" path="res://assets/scripts/general_systems/interaction_system/interaction_components/interactable/ui_interactable/interactable_ui.gd" id="1_dc36h"]
+[ext_resource type="PackedScene" uid="uid://bkduvajdpaur5" path="res://assets/UI/Screens/amplitude/amplitude_control.tscn" id="2_bvgwo"]
+[ext_resource type="PackedScene" uid="uid://cn5kcpvebcjjv" path="res://assets/UI/Screens/frequency/frequency_slider/frequency_control.tscn" id="3_5j4mw"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6g88n"]
+
+[node name="InteractableFrequencyAdjustComponent" type="Area3D"]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_dc36h")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_6g88n")
+
+[node name="Sliders" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="AmplitudeControl" parent="Sliders" instance=ExtResource("2_bvgwo")]
+layout_mode = 1
+
+[node name="HSlider" parent="Sliders/AmplitudeControl" index="0"]
+offset_top = 12.0
+offset_bottom = 28.0
+rounded = true
+
+[node name="Label" parent="Sliders/AmplitudeControl" index="1"]
+offset_top = -14.0
+offset_bottom = 9.0
+
+[node name="FrequencyControl" parent="Sliders" instance=ExtResource("3_5j4mw")]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+metadata/_edit_use_anchors_ = true
+
+[node name="HSlider" parent="Sliders/FrequencyControl" index="0"]
+offset_left = -92.0
+offset_top = -32.0
+offset_right = 90.0
+offset_bottom = -16.0
+rounded = true
+
+[node name="Label" parent="Sliders/FrequencyControl" index="1"]
+offset_left = -44.0
+offset_top = -59.0
+offset_right = 42.0
+offset_bottom = -36.0
+
+[editable path="Sliders/AmplitudeControl"]
+[editable path="Sliders/FrequencyControl"]

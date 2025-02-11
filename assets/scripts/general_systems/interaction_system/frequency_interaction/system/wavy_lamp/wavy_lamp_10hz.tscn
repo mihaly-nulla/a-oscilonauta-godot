@@ -1,0 +1,90 @@
+[gd_scene load_steps=15 format=3 uid="uid://dx5rqk4l6dyn3"]
+
+[ext_resource type="Script" path="res://assets/scripts/general_systems/interaction_system/frequency_interaction/entity/interactables/generic_sphere/entity_wave_sphere.gd" id="1_kyf51"]
+[ext_resource type="PackedScene" uid="uid://cdswcepotd2a6" path="res://assets/scripts/general_systems/interaction_system/frequency_interaction/component/frequency_component/frequency_component.tscn" id="2_ooip5"]
+[ext_resource type="PackedScene" uid="uid://dank12w17tdmi" path="res://assets/scripts/general_systems/interaction_system/frequency_interaction/component/amplitude_component/amplitude_component.tscn" id="3_60vsf"]
+[ext_resource type="Material" uid="uid://c3pm1eu06w0d" path="res://assets/vfx/shaders/frequency/wavy_materials/wavy_lamp_10hz.tres" id="4_5h56l"]
+[ext_resource type="Material" uid="uid://c0e2p1yk0qelp" path="res://assets/vfx/shaders/frequency/wavy_materials/empty_wave_material.tres" id="4_w2qa6"]
+[ext_resource type="Shader" path="res://assets/vfx/shaders/cel_shading/cel_shading.gdshader" id="6_gseln"]
+[ext_resource type="Texture2D" uid="uid://bxqwvbsq1bboc" path="res://assets/vfx/textures/cel_shading_color_grad.tres" id="7_0fs3t"]
+[ext_resource type="Texture2D" uid="uid://dkdimcnfossv3" path="res://assets/vfx/textures/cel_shading_fresnel_grad.tres" id="8_8m85o"]
+[ext_resource type="PackedScene" uid="uid://cvta47chtfv6b" path="res://assets/scripts/general_systems/interaction_system/interaction_components/interactable/lamp_interactable/interactable_light_component.tscn" id="8_igjjl"]
+[ext_resource type="PackedScene" uid="uid://c8ic51dur8ksm" path="res://assets/scripts/general_systems/interaction_system/frequency_interaction/component/wave_interactable_component/ressonance/wave_ressonance_component.tscn" id="9_r8dwj"]
+[ext_resource type="PackedScene" uid="uid://dkvfn00ywiwtg" path="res://assets/scripts/general_systems/interaction_system/interaction_components/interactor/activation_interactor/activation_interactor_component.tscn" id="10_ui5u7"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_koats"]
+material = ExtResource("4_w2qa6")
+radius = 0.25
+height = 0.5
+radial_segments = 20
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_uagrd"]
+render_priority = 0
+shader = ExtResource("6_gseln")
+shader_parameter/albedo = Color(0.398354, 0.458672, 0.484007, 1)
+shader_parameter/point_size = 0.1
+shader_parameter/roughness = 0.0
+shader_parameter/metallic_texture_channel = Vector4(0, 0, 0, 0)
+shader_parameter/specular = 0.0
+shader_parameter/metallic = 0.15
+shader_parameter/uv1_scale = null
+shader_parameter/uv1_offset = null
+shader_parameter/uv2_scale = null
+shader_parameter/uv2_offset = null
+shader_parameter/has_albedo_texture = false
+shader_parameter/color_gradient = ExtResource("7_0fs3t")
+shader_parameter/fresnel_gradient = ExtResource("8_8m85o")
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_1ra4n"]
+material = SubResource("ShaderMaterial_uagrd")
+top_radius = 0.15
+bottom_radius = 0.25
+height = 1.0
+
+[node name="WavyLamp10HZ" type="Node3D"]
+
+[node name="EnityWaveSphere" type="Node3D" parent="."]
+script = ExtResource("1_kyf51")
+is_resonance = true
+material_key = "wavy_lamp_10hz"
+
+[node name="FrequencyComponent" parent="EnityWaveSphere" instance=ExtResource("2_ooip5")]
+frequency = 10.0
+
+[node name="AmplitudeComponent" parent="EnityWaveSphere" instance=ExtResource("3_60vsf")]
+amplitude = 1.0
+
+[node name="ObjectMesh" type="MeshInstance3D" parent="EnityWaveSphere"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.089, 0)
+mesh = SubResource("SphereMesh_koats")
+surface_material_override/0 = ExtResource("4_5h56l")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+mesh = SubResource("CylinderMesh_1ra4n")
+
+[node name="Light" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+visible = false
+light_color = Color(0.384124, 0.634976, 3.85046e-07, 1)
+light_energy = 7.0
+shadow_enabled = true
+omni_range = 7.0
+
+[node name="InteractableLightComponent" parent="." node_paths=PackedStringArray("lamp_light", "wave_sphere") instance=ExtResource("8_igjjl")]
+lamp_light = NodePath("../Light")
+wave_sphere = NodePath("../EnityWaveSphere")
+
+[node name="WaveRessonanceComponent" parent="." instance=ExtResource("9_r8dwj")]
+
+[node name="ActivationInteractorComponent" parent="." node_paths=PackedStringArray("light", "oscilating_object") instance=ExtResource("10_ui5u7")]
+light = NodePath("../Light")
+oscilating_object = NodePath("../EnityWaveSphere")
+
+[connection signal="_interacted_" from="InteractableLightComponent" to="InteractableLightComponent" method="_on_interacted"]
+[connection signal="_frequency_interacted_" from="WaveRessonanceComponent" to="EnityWaveSphere" method="_on_wave_pulse_frequency_interacted"]
+
+[editable path="EnityWaveSphere/FrequencyComponent"]
+[editable path="EnityWaveSphere/AmplitudeComponent"]
+[editable path="InteractableLightComponent"]
+[editable path="ActivationInteractorComponent"]

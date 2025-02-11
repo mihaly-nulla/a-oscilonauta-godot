@@ -1,6 +1,6 @@
 ﻿Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio 2012
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "A Oscilonauta", "A Oscilonauta.csproj", "{BDD5B4F8-8B3B-42BD-9C57-D3EDF359FF41}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "A Oscilonauta", "A Oscilonauta.csproj", "{FF28B9ED-823F-4DF8-B05F-EE45A9958013}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -9,11 +9,11 @@ Global
 	ExportRelease|Any CPU = ExportRelease|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{BDD5B4F8-8B3B-42BD-9C57-D3EDF359FF41}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{BDD5B4F8-8B3B-42BD-9C57-D3EDF359FF41}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{BDD5B4F8-8B3B-42BD-9C57-D3EDF359FF41}.ExportDebug|Any CPU.ActiveCfg = ExportDebug|Any CPU
-		{BDD5B4F8-8B3B-42BD-9C57-D3EDF359FF41}.ExportDebug|Any CPU.Build.0 = ExportDebug|Any CPU
-		{BDD5B4F8-8B3B-42BD-9C57-D3EDF359FF41}.ExportRelease|Any CPU.ActiveCfg = ExportRelease|Any CPU
-		{BDD5B4F8-8B3B-42BD-9C57-D3EDF359FF41}.ExportRelease|Any CPU.Build.0 = ExportRelease|Any CPU
+		{FF28B9ED-823F-4DF8-B05F-EE45A9958013}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FF28B9ED-823F-4DF8-B05F-EE45A9958013}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FF28B9ED-823F-4DF8-B05F-EE45A9958013}.ExportDebug|Any CPU.ActiveCfg = ExportDebug|Any CPU
+		{FF28B9ED-823F-4DF8-B05F-EE45A9958013}.ExportDebug|Any CPU.Build.0 = ExportDebug|Any CPU
+		{FF28B9ED-823F-4DF8-B05F-EE45A9958013}.ExportRelease|Any CPU.ActiveCfg = ExportRelease|Any CPU
+		{FF28B9ED-823F-4DF8-B05F-EE45A9958013}.ExportRelease|Any CPU.Build.0 = ExportRelease|Any CPU
 	EndGlobalSection
 EndGlobal

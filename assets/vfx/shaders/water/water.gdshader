@@ -55,8 +55,8 @@ uniform vec2 noise1_direction = vec2(1.0, 2.0);
 uniform vec2 noise2_direction = vec2(1.0, 2.0);
 uniform float time_scale : hint_range(0.0, 0.2, 0.0005) = 0.025;
 uniform float wave_movement_rate : hint_range(0.0, 5.0, 0.005) = 0.0;
-uniform float noise_frequency : hint_range(0.0, 1000.0, 5.0) = 1.0;
-uniform float noise_amplitude : hint_range(0.0, 10.0) = 0.15;
+uniform float noise_frequency : hint_range(0.0, 100.00) = 1.0;
+uniform float noise_amplitude : hint_range(0.0, 30.0) = 0.15;
 uniform float horizontal_frequency = 0.0;
 uniform float vertical_frequency = 0.0;
 uniform float spin = 0.0;
@@ -93,15 +93,15 @@ float edge_detection(float depth) {
 void vertex() {
 	float time = TIME * time_scale;
 	world_position = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
-	
+
 	vec2 sample_uv = (world_position.xz * normal_scale_factor) / noise_frequency; //Variável que armazena informações dos vértices
 	sample_uv += normalize(waves_wind_direction) * time;
-	
+
 	height = texture(normalmap, sample_uv).r;
 	if(is_not_water_plane) {
-		VERTEX += NORMAL * noise_amplitude * 
-			texture(noise_texture_1, 
-					vec2(UV.x * horizontal_frequency + spin * (time /2.0), 
+		VERTEX += NORMAL * noise_amplitude *
+			texture(noise_texture_1,
+					vec2(UV.x * horizontal_frequency + spin * (time /2.0),
 					(UV.y * vertical_frequency) + time)
 			).r;
 	} else {
@@ -130,29 +130,29 @@ void fragment() {
 	// Makes the water more transparent as it gets more shallow
 	float alpha_blend = -vertical_depth * absorbance;
 	alpha_blend = clamp(1.0 - exp(alpha_blend), 0.0, 1.0);
-	
+
 	float sum = (n1.r + n2.r) - 1.0;
 	float z_depth = rim(texture(DEPTH_TEXTURE, SCREEN_UV).x);
 	float z_pos = rim(FRAGCOORD.z);
-	
+
 	float diff = z_depth - z_pos;
 	vec2 displacement = vec2(sum * 0.1);
 	diff += displacement.x * 70.0;
-	
+
 	// Getting edge depth calc
 	float foam_blend = clamp(1.0 - (vertical_depth / edge_scale), 0.0, 1.0);
 	float foam_noise = texture(edge_noise_texture, SCREEN_UV * 1.0).r;
 	foam_blend *= foam_noise;
 	vec3 foam = foam_blend * edge_color;
-	
+
 	vec3 color_out = mix(deep_color, surface_color, depth_fade_blend);
 	color_out = mix(edge_color, color_out, step(edge_scale, diff));
-	
+
 	float fin = 0.0;
 	if (sum > 0.0 && sum < 0.4) fin = 0.1;
 	if (sum > 0.4 && sum < 0.8) fin = 0.0;
 	if (sum > 0.8) fin = 1.0;
-	
+
 	color_out = screen(color_out, foam);
 	ALBEDO = brightness *  vec3(fin) + color_out;
 	ALPHA = alpha_blend;
@@ -161,6 +161,6 @@ void fragment() {
 	NORMAL_MAP = texture(normalmap, vec2(0,0)).rgb;
 	EMISSION = emission;
 	//SPECULAR = 10.0;
-	
-	
+
+
 }

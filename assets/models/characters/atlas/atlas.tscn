@@ -1,10 +1,11 @@
-[gd_scene load_steps=18 format=4 uid="uid://cbbt24n2yasbo"]
+[gd_scene load_steps=19 format=4 uid="uid://cbbt24n2yasbo"]
 
 [ext_resource type="Texture2D" uid="uid://c42fnnvpslmy0" path="res://assets/models/characters/atlas/gltf/Atlas_01_Base-Atlas.png" id="1_2a2mv"]
 [ext_resource type="PackedScene" uid="uid://dank12w17tdmi" path="res://assets/scripts/general_systems/interaction_system/frequency_interaction/component/amplitude_component/amplitude_component.tscn" id="2_3yecv"]
 [ext_resource type="Material" uid="uid://c8xo181br1s0v" path="res://assets/models/characters/atlas/textura/atlas_cel_shading.tres" id="2_qg0yn"]
 [ext_resource type="PackedScene" uid="uid://cdswcepotd2a6" path="res://assets/scripts/general_systems/interaction_system/frequency_interaction/component/frequency_component/frequency_component.tscn" id="3_o5yim"]
 [ext_resource type="PackedScene" uid="uid://chicmknu2a0fe" path="res://assets/scripts/general_systems/interaction_system/frequency_interaction/component/wave_interactor_component/wave_interactor_component.tscn" id="4_xnbns"]
+[ext_resource type="PackedScene" uid="uid://d3ivm7ksrmcfi" path="res://assets/UI/Screens/frequency/frequency_adjust_screen.tscn" id="5_velhk"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hb50c"]
 resource_name = "Material"
@@ -1193,29 +1194,29 @@ bones/0/name = "Bone"
 bones/0/parent = -1
 bones/0/rest = Transform3D(1, 0, 2.38419e-07, 0, 1, 0, -2.38419e-07, 0, 1, 0, 0.249834, 0)
 bones/0/enabled = true
-bones/0/position = Vector3(0, 0.249834, 0)
-bones/0/rotation = Quaternion(-0.735136, 8.08144e-08, -8.7635e-08, 0.67792)
+bones/0/position = Vector3(0, 0.140687, 0)
+bones/0/rotation = Quaternion(-0.706974, 0.00398265, -0.00931058, 0.707167)
 bones/0/scale = Vector3(1, 1, 1)
 bones/1/name = "Bone.001"
 bones/1/parent = 0
 bones/1/rest = Transform3D(1, 0, -2.38419e-07, 0, 1, 0, 2.38419e-07, 0, 1, 0, 0.168133, 0)
 bones/1/enabled = true
-bones/1/position = Vector3(5.95652e-08, 0.306473, -0.249834)
-bones/1/rotation = Quaternion(0.707107, -8.42937e-08, 8.42937e-08, 0.707107)
+bones/1/position = Vector3(-1.16414e-10, 0.168133, -3.80169e-09)
+bones/1/rotation = Quaternion(-3.63799e-12, -1.19209e-07, 1.16302e-10, 1)
 bones/1/scale = Vector3(1, 1, 1)
 bones/2/name = "Bone.002.L"
 bones/2/parent = 0
 bones/2/rest = Transform3D(-0.456926, 0.889505, -1.71048e-07, -0.889505, -0.456926, 9.3276e-08, 4.81339e-09, 1.94768e-07, 1, 0.161302, -0.00385155, -0.0310785)
 bones/2/enabled = true
 bones/2/position = Vector3(0.161302, -0.00385155, -0.0310785)
-bones/2/rotation = Quaternion(4.71021e-08, -8.5342e-08, -0.8535, 0.521092)
+bones/2/rotation = Quaternion(0.363061, 0.599474, -0.599793, 0.386091)
 bones/2/scale = Vector3(1, 1, 1)
 bones/3/name = "Bone.003.L"
 bones/3/parent = 2
 bones/3/rest = Transform3D(0.696911, 0.717157, 8.44335e-08, -0.717157, 0.696911, 1.8134e-07, 7.12067e-08, -1.8693e-07, 1, 3.9153e-09, 0.0573805, -2.44849e-09)
 bones/3/enabled = true
 bones/3/position = Vector3(3.9153e-09, 0.0573805, -2.44849e-09)
-bones/3/rotation = Quaternion(0.284574, -0.237949, -0.403128, 0.836591)
+bones/3/rotation = Quaternion(0.0193941, -0.172524, 0.17137, 0.96979)
 bones/3/scale = Vector3(1, 1, 1)
 bones/4/name = "Bone.004.L"
 bones/4/parent = 0
@@ -1229,7 +1230,7 @@ bones/5/parent = 4
 bones/5/rest = Transform3D(0.999723, 0.0233348, 0.00306091, -0.0234532, 0.97699, 0.211993, 0.00195632, -0.212006, 0.977266, -4.62481e-09, 0.05931, 1.97906e-09)
 bones/5/enabled = true
 bones/5/position = Vector3(-4.62481e-09, 0.05931, 1.97906e-09)
-bones/5/rotation = Quaternion(-0.234732, 0.0273572, -0.0110221, 0.971613)
+bones/5/rotation = Quaternion(-0.756799, 0.157709, 0.0243593, 0.633869)
 bones/5/scale = Vector3(1, 1, 1)
 bones/6/name = "Bone.006.L"
 bones/6/parent = 5
@@ -1243,20 +1244,20 @@ bones/7/parent = 0
 bones/7/rest = Transform3D(-0.456926, -0.889505, -2.75001e-07, 0.889505, -0.456926, 1.09092e-07, -2.22693e-07, -1.94768e-07, 1, -0.161302, -0.00385155, -0.0310786)
 bones/7/enabled = true
 bones/7/position = Vector3(-0.161302, -0.00385155, -0.0310786)
-bones/7/rotation = Quaternion(-1.4419e-07, -2.60662e-08, 0.8535, 0.521092)
+bones/7/rotation = Quaternion(0.363061, -0.599474, 0.599793, 0.386091)
 bones/7/scale = Vector3(1, 1, 1)
 bones/8/name = "Bone.003.R"
 bones/8/parent = 7
 bones/8/rest = Transform3D(0.696911, -0.717157, -8.44334e-08, 0.717157, 0.696911, 2.15953e-07, -9.60299e-08, -2.11052e-07, 1, -3.9153e-09, 0.0573805, -3.64787e-09)
 bones/8/enabled = true
 bones/8/position = Vector3(-3.9153e-09, 0.0573805, -3.64787e-09)
-bones/8/rotation = Quaternion(-0.36897, -0.0382548, 0.403129, 0.836592)
+bones/8/rotation = Quaternion(0.0193941, 0.172524, -0.17137, 0.96979)
 bones/8/scale = Vector3(1, 1, 1)
 bones/9/name = "Bone.004.R"
 bones/9/parent = 0
 bones/9/rest = Transform3D(-0.97644, -0.215058, 0.0179415, 0.215806, -0.973056, 0.0811838, -1.13249e-06, 0.0831427, 0.996538, -0.0767019, -0.12859, -0.0310786)
 bones/9/enabled = true
-bones/9/position = Vector3(-0.0767019, -0.12859, -0.0310786)
+bones/9/position = Vector3(-0.076702, -0.12859, -0.0310786)
 bones/9/rotation = Quaternion(0.00451566, 0.0413616, 0.993231, 0.10845)
 bones/9/scale = Vector3(1, 1, 1)
 bones/10/name = "Bone.005.R"
@@ -1264,7 +1265,7 @@ bones/10/parent = 9
 bones/10/rest = Transform3D(0.999723, -0.0233348, -0.00306094, 0.0234532, 0.97699, 0.211993, -0.0019563, -0.212006, 0.977266, 8.05191e-09, 0.05931, 4.77303e-09)
 bones/10/enabled = true
 bones/10/position = Vector3(8.05191e-09, 0.05931, 4.77303e-09)
-bones/10/rotation = Quaternion(0.159049, 0.054655, 0.0126274, 0.985676)
+bones/10/rotation = Quaternion(-0.756799, -0.157709, -0.0243594, 0.633869)
 bones/10/scale = Vector3(1, 1, 1)
 bones/11/name = "Bone.006.R"
 bones/11/parent = 10
@@ -1294,6 +1295,10 @@ amplitude = 1.0
 
 [node name="FrequencyComponent" parent="WaveOscilator" instance=ExtResource("3_o5yim")]
 frequency = 5.0
+
+[node name="FrequencyAdjustScreen" parent="WaveOscilator" node_paths=PackedStringArray("frequency_component") instance=ExtResource("5_velhk")]
+mouse_filter = 2
+frequency_component = NodePath("../FrequencyComponent")
 
 [node name="WaveInteractorComponent" parent="WaveOscilator" node_paths=PackedStringArray("animation_player") instance=ExtResource("4_xnbns")]
 animation_player = NodePath("../../Atlas_01/AnimationPlayer")

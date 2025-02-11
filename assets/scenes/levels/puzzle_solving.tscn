@@ -3,13 +3,13 @@
 [ext_resource type="Material" uid="uid://dp46s1ve43yhf" path="res://assets/vfx/shaders/sky/sky_materials/sky_shader.tres" id="1_k4flx"]
 [ext_resource type="PackedScene" uid="uid://bri6aj24eiqm3" path="res://assets/scripts/player_systems/prefabs/player.tscn" id="2_y8rim"]
 [ext_resource type="PackedScene" uid="uid://d3q8ejcuyyost" path="res://assets/scripts/general_systems/generative_npc_system/Atlas/generative_atlas_system.tscn" id="3_mb3px"]
-[ext_resource type="PackedScene" uid="uid://b8jorhvp0ess6" path="res://assets/models/props/wavy_lamp_15hz.tscn" id="4_2qhxi"]
-[ext_resource type="PackedScene" uid="uid://wdbh783dnm10" path="res://assets/models/props/moving_bridge_for_level.tscn" id="4_pfbwr"]
-[ext_resource type="PackedScene" uid="uid://dkap5mnkl4dun" path="res://assets/models/props/wavy_lamp_5hz.tscn" id="4_pi43h"]
-[ext_resource type="PackedScene" uid="uid://dx5rqk4l6dyn3" path="res://assets/models/props/wavy_lamp_10hz.tscn" id="6_ayb75"]
-[ext_resource type="Material" uid="uid://cr8yf6r3utjih" path="res://assets/vfx/shaders/water/water_materials/water_mat.tres" id="8_eymsv"]
+[ext_resource type="PackedScene" uid="uid://b8jorhvp0ess6" path="res://assets/scripts/general_systems/interaction_system/frequency_interaction/system/wavy_lamp/wavy_lamp_15hz.tscn" id="4_2qhxi"]
+[ext_resource type="PackedScene" uid="uid://wdbh783dnm10" path="res://assets/scripts/general_systems/interaction_system/frequency_interaction/system/moving_bridge_for_level.tscn" id="4_pfbwr"]
+[ext_resource type="PackedScene" uid="uid://dkap5mnkl4dun" path="res://assets/scripts/general_systems/interaction_system/frequency_interaction/system/wavy_lamp/wavy_lamp_5hz.tscn" id="4_pi43h"]
+[ext_resource type="PackedScene" uid="uid://dx5rqk4l6dyn3" path="res://assets/scripts/general_systems/interaction_system/frequency_interaction/system/wavy_lamp/wavy_lamp_10hz.tscn" id="6_ayb75"]
 [ext_resource type="PackedScene" uid="uid://bh78f55egqfe3" path="res://assets/models/props/grand_generator/grand_generator.tscn" id="8_whbu5"]
 [ext_resource type="Shader" path="res://assets/vfx/shaders/water/water.gdshader" id="9_vcwas"]
+[ext_resource type="PackedScene" uid="uid://vg7y84sweebr" path="res://assets/scripts/general_systems/interaction_system/frequency_interaction/system/water_controller/water_controller.tscn" id="11_j08o5"]
 
 [sub_resource type="Sky" id="Sky_ii8cu"]
 sky_material = ExtResource("1_k4flx")
@@ -34,12 +34,6 @@ volumetric_fog_length = 4.0
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ukgy1"]
 albedo_color = Color(0.531464, 0.377957, 0.269539, 1)
-
-[sub_resource type="PlaneMesh" id="PlaneMesh_hm8b6"]
-material = ExtResource("8_eymsv")
-size = Vector2(200, 200)
-subdivide_width = 400
-subdivide_depth = 400
 
 [sub_resource type="SphereMesh" id="SphereMesh_sfgnm"]
 
@@ -91,14 +85,19 @@ shader_parameter/time_scale = 0.0375
 shader_parameter/wave_movement_rate = 3.76
 shader_parameter/noise_frequency = 0.0
 shader_parameter/noise_amplitude = 0.881
-shader_parameter/horizontal_frequency = 10.0
-shader_parameter/vertical_frequency = 10.0
+shader_parameter/horizontal_frequency = 0.0
+shader_parameter/vertical_frequency = 0.0
 shader_parameter/spin = 1.0
 shader_parameter/wave_frequency = Vector2(0.5, 0.25)
 shader_parameter/wave_amplitude = Vector2(12, 12)
 shader_parameter/time_factor = Vector2(1, 2)
 shader_parameter/waves_wind_direction = Vector2(1, 2)
 shader_parameter/waves_wind_influency = 0.1
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_vq66h"]
+size = Vector2(200, 200)
+subdivide_width = 400
+subdivide_depth = 400
 
 [sub_resource type="TorusMesh" id="TorusMesh_3apjk"]
 inner_radius = 1.0
@@ -179,10 +178,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 1, 1)
 [node name="GrandGenerator" parent="." instance=ExtResource("8_whbu5")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -5.55394)
 
-[node name="WaterPlane" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -10.3236, 56.726)
-mesh = SubResource("PlaneMesh_hm8b6")
-
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 1.609, 0)
 mesh = SubResource("SphereMesh_sfgnm")
@@ -192,7 +187,16 @@ surface_material_override/0 = SubResource("ShaderMaterial_yg0id")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -59.8993, 179.464)
 size = Vector3(200, 117, 202)
 
+[node name="WaterController" parent="." instance=ExtResource("11_j08o5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 2, 9)
+
+[node name="WaterPlane" parent="WaterController" index="1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.38684, -20.6049, 28.3181)
+mesh = SubResource("PlaneMesh_vq66h")
+
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, -1.00441, 0)
 mesh = SubResource("TorusMesh_3apjk")
 surface_material_override/0 = SubResource("StandardMaterial3D_rato8")
+
+[editable path="WaterController"]

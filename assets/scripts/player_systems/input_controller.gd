@@ -33,10 +33,14 @@ func _unhandled_input(event):
 		_camera_input_direction = event.screen_relative * mouse_sensitivity	
 		
 func _input(event):
-	if event.is_action_pressed("left_click") and !Pause.paused:
-		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	if event.is_action_pressed("toggle_camera_lock") and !Pause.paused:
+		if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
+			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+		else:
+			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	if event.is_action_pressed("ui_cancel"):
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		
 	if !Pause.paused:
 		if event.is_action("movement"):
 			direction_vector.x = Input.get_action_strength("move_left") - Input.get_action_strength("move_right")
