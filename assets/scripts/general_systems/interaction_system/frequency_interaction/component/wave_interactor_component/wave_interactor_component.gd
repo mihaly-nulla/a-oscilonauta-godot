@@ -79,7 +79,7 @@ func _process(delta):
 	if interactables_on_area.size() > 0:
 		if current_radius >= max_radius:
 			for interactable in interactables_on_area:
-				if interactable is WaveRessonanceComponent:
+				if interactable is WaveRessonanceComponent and not interactable.should_not_interact_with_pulse:
 					interactable._frequency_interacted_.emit(
 																parent_frequency_component.get_frequency(), 
 																parent_amplitude_component.get_amplitude()

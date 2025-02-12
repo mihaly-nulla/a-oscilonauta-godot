@@ -25,6 +25,7 @@ surface_material_override/0 = ExtResource("3_5f42w")
 wave_ressonance_component = NodePath("../WaveRessonanceComponent")
 
 [node name="WaveRessonanceComponent" parent="Interactables" instance=ExtResource("5_mcwgp")]
+should_not_interact_with_pulse = true
 
 [node name="CollisionComponent" parent="Interactables/WaveRessonanceComponent" index="0"]
 shape = SubResource("BoxShape3D_ayl5s")

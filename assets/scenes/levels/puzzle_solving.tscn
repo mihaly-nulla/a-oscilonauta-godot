@@ -4,11 +4,11 @@
 [ext_resource type="PackedScene" uid="uid://bri6aj24eiqm3" path="res://assets/scripts/player_systems/prefabs/player.tscn" id="2_y8rim"]
 [ext_resource type="PackedScene" uid="uid://d3q8ejcuyyost" path="res://assets/scripts/general_systems/generative_npc_system/Atlas/generative_atlas_system.tscn" id="3_mb3px"]
 [ext_resource type="PackedScene" uid="uid://b8jorhvp0ess6" path="res://assets/scripts/general_systems/interaction_system/frequency_interaction/system/wavy_lamp/wavy_lamp_15hz.tscn" id="4_2qhxi"]
-[ext_resource type="PackedScene" uid="uid://wdbh783dnm10" path="res://assets/scripts/general_systems/interaction_system/frequency_interaction/system/moving_bridge_for_level.tscn" id="4_pfbwr"]
 [ext_resource type="PackedScene" uid="uid://dkap5mnkl4dun" path="res://assets/scripts/general_systems/interaction_system/frequency_interaction/system/wavy_lamp/wavy_lamp_5hz.tscn" id="4_pi43h"]
 [ext_resource type="PackedScene" uid="uid://dx5rqk4l6dyn3" path="res://assets/scripts/general_systems/interaction_system/frequency_interaction/system/wavy_lamp/wavy_lamp_10hz.tscn" id="6_ayb75"]
 [ext_resource type="PackedScene" uid="uid://bh78f55egqfe3" path="res://assets/models/props/grand_generator/grand_generator.tscn" id="8_whbu5"]
 [ext_resource type="Shader" path="res://assets/vfx/shaders/water/water.gdshader" id="9_vcwas"]
+[ext_resource type="PackedScene" uid="uid://dmosvs7m2xmw" path="res://assets/models/props/bridge/elevator_platform_bridge.tscn" id="10_eelo6"]
 [ext_resource type="PackedScene" uid="uid://vg7y84sweebr" path="res://assets/scripts/general_systems/interaction_system/frequency_interaction/system/water_controller/water_controller.tscn" id="11_j08o5"]
 
 [sub_resource type="Sky" id="Sky_ii8cu"]
@@ -135,8 +135,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -20.8779, 76.5)
 size = Vector3(200, 1, 547)
 material = SubResource("StandardMaterial3D_ukgy1")
 
-[node name="MovingBridge" parent="." instance=ExtResource("4_pfbwr")]
-
 [node name="CSGCombiner3D" type="CSGCombiner3D" parent="."]
 use_collision = true
 
@@ -184,14 +182,14 @@ mesh = SubResource("SphereMesh_sfgnm")
 surface_material_override/0 = SubResource("ShaderMaterial_yg0id")
 
 [node name="RiverFloor3" type="CSGBox3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -59.8993, 179.464)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -59.8993, 147.152)
 size = Vector3(200, 117, 202)
 
 [node name="WaterController" parent="." instance=ExtResource("11_j08o5")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 2, 9)
 
 [node name="WaterPlane" parent="WaterController" index="1"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.38684, -20.6049, 28.3181)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.38684, -13.8541, 28.3181)
 mesh = SubResource("PlaneMesh_vq66h")
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="."]
@@ -199,4 +197,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, -1.00441, 0)
 mesh = SubResource("TorusMesh_3apjk")
 surface_material_override/0 = SubResource("StandardMaterial3D_rato8")
 
+[node name="elevator_platform_bridge" parent="." instance=ExtResource("10_eelo6")]
+transform = Transform3D(-0.25, 0, -2.18557e-08, 0, 0.25, 0, 2.18557e-08, 0, -0.25, 0, -13.876, 12.121)
+
+[node name="ActivationInteractableComponent" parent="elevator_platform_bridge" index="1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.94135e-06, 63.9582, 22.2064)
+
 [editable path="WaterController"]
+[editable path="elevator_platform_bridge"]
