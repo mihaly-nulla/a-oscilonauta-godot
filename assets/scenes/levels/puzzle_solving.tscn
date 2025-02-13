@@ -1,15 +1,21 @@
-[gd_scene load_steps=25 format=3 uid="uid://167j0jdnvjlw"]
+[gd_scene load_steps=37 format=3 uid="uid://167j0jdnvjlw"]
 
 [ext_resource type="Material" uid="uid://dp46s1ve43yhf" path="res://assets/vfx/shaders/sky/sky_materials/sky_shader.tres" id="1_k4flx"]
 [ext_resource type="PackedScene" uid="uid://bri6aj24eiqm3" path="res://assets/scripts/player_systems/prefabs/player.tscn" id="2_y8rim"]
+[ext_resource type="Texture2D" uid="uid://c5ia0etemg37c" path="res://assets/vfx/textures/ground/rocky-rugged-terrain_1_albedo.png" id="3_1mrg3"]
 [ext_resource type="PackedScene" uid="uid://d3q8ejcuyyost" path="res://assets/scripts/general_systems/generative_npc_system/Atlas/generative_atlas_system.tscn" id="3_mb3px"]
 [ext_resource type="PackedScene" uid="uid://b8jorhvp0ess6" path="res://assets/scripts/general_systems/interaction_system/frequency_interaction/system/wavy_lamp/wavy_lamp_15hz.tscn" id="4_2qhxi"]
 [ext_resource type="PackedScene" uid="uid://dkap5mnkl4dun" path="res://assets/scripts/general_systems/interaction_system/frequency_interaction/system/wavy_lamp/wavy_lamp_5hz.tscn" id="4_pi43h"]
 [ext_resource type="PackedScene" uid="uid://dx5rqk4l6dyn3" path="res://assets/scripts/general_systems/interaction_system/frequency_interaction/system/wavy_lamp/wavy_lamp_10hz.tscn" id="6_ayb75"]
+[ext_resource type="Material" uid="uid://cq28gl4qbmk7h" path="res://assets/vfx/ground_test.tres" id="8_n3jb6"]
 [ext_resource type="PackedScene" uid="uid://bh78f55egqfe3" path="res://assets/models/props/grand_generator/grand_generator.tscn" id="8_whbu5"]
 [ext_resource type="Shader" path="res://assets/vfx/shaders/water/water.gdshader" id="9_vcwas"]
 [ext_resource type="PackedScene" uid="uid://dmosvs7m2xmw" path="res://assets/models/props/bridge/elevator_platform_bridge.tscn" id="10_eelo6"]
+[ext_resource type="PackedScene" uid="uid://djga40bm88anh" path="res://assets/models/props/elevator/elevator_platform.tscn" id="10_tew6f"]
 [ext_resource type="PackedScene" uid="uid://vg7y84sweebr" path="res://assets/scripts/general_systems/interaction_system/frequency_interaction/system/water_controller/water_controller.tscn" id="11_j08o5"]
+[ext_resource type="PackedScene" uid="uid://dr50j6omwjdw3" path="res://assets/scripts/general_systems/interaction_system/interaction_components/interactable/interactable_component.tscn" id="12_dbosm"]
+[ext_resource type="Material" uid="uid://c0e2p1yk0qelp" path="res://assets/vfx/shaders/frequency/wavy_materials/empty_wave_material.tres" id="13_nhk1s"]
+[ext_resource type="Texture2D" uid="uid://beag60ujpvmu0" path="res://assets/vfx/textures/ground/wispy-grass-meadow_albedo.png" id="19_bfrf8"]
 
 [sub_resource type="Sky" id="Sky_ii8cu"]
 sky_material = ExtResource("1_k4flx")
@@ -32,8 +38,15 @@ volumetric_fog_enabled = true
 volumetric_fog_anisotropy = 0.9
 volumetric_fog_length = 4.0
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1ixsc"]
+albedo_texture = ExtResource("3_1mrg3")
+uv1_scale = Vector3(20, 20, 20)
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ukgy1"]
 albedo_color = Color(0.531464, 0.377957, 0.269539, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yg3sp"]
+albedo_color = Color(0.556603, 0.448684, 0.252788, 1)
 
 [sub_resource type="SphereMesh" id="SphereMesh_sfgnm"]
 
@@ -94,6 +107,10 @@ shader_parameter/time_factor = Vector2(1, 2)
 shader_parameter/waves_wind_direction = Vector2(1, 2)
 shader_parameter/waves_wind_influency = 0.1
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_q7rga"]
+albedo_texture = ExtResource("3_1mrg3")
+uv1_scale = Vector3(30, 30, 30)
+
 [sub_resource type="PlaneMesh" id="PlaneMesh_vq66h"]
 size = Vector2(200, 200)
 subdivide_width = 400
@@ -110,6 +127,16 @@ diffuse_mode = 3
 specular_mode = 1
 albedo_color = Color(0.617631, 0.24694, 0.123623, 1)
 
+[sub_resource type="CylinderMesh" id="CylinderMesh_jwh6i"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_4pxd8"]
+material = ExtResource("13_nhk1s")
+radial_segments = 24
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n7vr8"]
+albedo_texture = ExtResource("19_bfrf8")
+uv1_triplanar = true
+
 [node name="PuzzleSolving" type="Node3D"]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
@@ -123,9 +150,10 @@ transform = Transform3D(0.98238, 0.00432471, 0.186846, 0.0036308, -1.00119, 0.00
 shadow_enabled = true
 
 [node name="RiverFloor2" type="CSGBox3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -59.8993, -91.1222)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -60.0309, -91.1222)
 use_collision = true
-size = Vector3(200, 117, 202)
+size = Vector3(200, 116.737, 202)
+material = SubResource("StandardMaterial3D_1ixsc")
 
 [node name="GenerativeAtlasSystem" parent="." instance=ExtResource("3_mb3px")]
 prompt = "Você pode me explicar sobre coisas de filosofia?"
@@ -141,12 +169,19 @@ use_collision = true
 [node name="PlatformBasis1" type="CSGBox3D" parent="CSGCombiner3D"]
 use_collision = true
 size = Vector3(16.8867, 2.56502, 20)
+material = ExtResource("8_n3jb6")
+
+[node name="Doorway2" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 7.759, 0.260046, 1.838)
+operation = 2
+size = Vector3(4, 2.88135, 1.55707)
 
 [node name="PlatformBasis2" type="CSGBox3D" parent="CSGCombiner3D"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.783438, 0)
 operation = 2
 use_collision = true
 size = Vector3(14.887, 2.565, 18)
+material = SubResource("StandardMaterial3D_yg3sp")
 
 [node name="Doorway" type="CSGBox3D" parent="CSGCombiner3D"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.940674, 9.51572)
@@ -181,15 +216,26 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 1.609, 0)
 mesh = SubResource("SphereMesh_sfgnm")
 surface_material_override/0 = SubResource("ShaderMaterial_yg0id")
 
+[node name="elevator_platform" parent="." instance=ExtResource("10_tew6f")]
+transform = Transform3D(0.2, 0, 0, 0, 0.1, 0, 0, 0, 0.2, 18.9102, -7.36014, 10.644)
+
+[node name="elevator_platform2" parent="." instance=ExtResource("10_tew6f")]
+transform = Transform3D(0.2, 0, 0, 0, 0.105, 0, 0, 0, 0.2, 18.91, -13.6455, 14.0926)
+
 [node name="RiverFloor3" type="CSGBox3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -59.8993, 147.152)
+use_collision = true
 size = Vector3(200, 117, 202)
+material = SubResource("StandardMaterial3D_q7rga")
 
 [node name="WaterController" parent="." instance=ExtResource("11_j08o5")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 2, 9)
 
+[node name="EntityWaterWaveObject" parent="WaterController" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.5356, -8.58261, 2.90262)
+
 [node name="WaterPlane" parent="WaterController" index="1"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.38684, -13.8541, 28.3181)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.38684, -17.2555, 28.3181)
 mesh = SubResource("PlaneMesh_vq66h")
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="."]
@@ -198,10 +244,55 @@ mesh = SubResource("TorusMesh_3apjk")
 surface_material_override/0 = SubResource("StandardMaterial3D_rato8")
 
 [node name="elevator_platform_bridge" parent="." instance=ExtResource("10_eelo6")]
-transform = Transform3D(-0.25, 0, -2.18557e-08, 0, 0.25, 0, 2.18557e-08, 0, -0.25, 0, -13.876, 12.121)
+transform = Transform3D(-0.25, 0, -3.7749e-08, 0, 0.3, 0, 3.7749e-08, 0, -0.25, 0, -16.4335, 12.121)
 
 [node name="ActivationInteractableComponent" parent="elevator_platform_bridge" index="1"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.94135e-06, 63.9582, 22.2064)
 
+[node name="LowerPlatform" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.6303, -14.116, 14.5282)
+use_collision = true
+size = Vector3(23.4861, 1, 10.9261)
+material = ExtResource("8_n3jb6")
+
+[node name="LowerPlatform2" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.5173, -7.80575, 10.74)
+use_collision = true
+size = Vector3(16.9654, 1, 5)
+material = ExtResource("8_n3jb6")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.3834, -14.1361, 43.6767)
+use_collision = true
+size = Vector3(17.2332, 1, 5)
+material = ExtResource("8_n3jb6")
+
+[node name="elevator_platform3" parent="." instance=ExtResource("10_tew6f")]
+transform = Transform3D(0.2, 0, 0, 0, 0.21, 0, 0, 0, 0.2, 18.91, -13.6455, 45.4372)
+
+[node name="access_point1" type="Node3D" parent="elevator_platform3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.4806, -0.895401, -21.1668)
+
+[node name="InteractableComponent" parent="elevator_platform3/access_point1" instance=ExtResource("12_dbosm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.878, 3.743, 15.953)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="elevator_platform3/access_point1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.87832, 1.91333, 15.9528)
+mesh = SubResource("CylinderMesh_jwh6i")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="elevator_platform3/access_point1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.878, 3.74303, 15.953)
+mesh = SubResource("SphereMesh_4pxd8")
+
+[node name="RiverFloor4" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5, -91.122)
+use_collision = true
+size = Vector3(200, 0.001, 202)
+material = SubResource("StandardMaterial3D_n7vr8")
+
+[connection signal="_interacted_" from="elevator_platform3/access_point1/InteractableComponent" to="elevator_platform3" method="_on_elevator_interacted"]
+
+[editable path="elevator_platform"]
 [editable path="WaterController"]
 [editable path="elevator_platform_bridge"]
+[editable path="elevator_platform3"]

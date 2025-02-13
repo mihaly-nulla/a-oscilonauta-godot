@@ -8,6 +8,7 @@ class_name InteractableUIComponent
 @onready var frequency_slider = $Sliders/FrequencyControl/HSlider
 
 @export var wave_ressonance_component : WaveRessonanceComponent
+
 var active_slider : bool
 var frequency : float 
 var amplitude : float
