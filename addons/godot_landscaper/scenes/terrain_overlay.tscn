@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://bc03njqi82w58" path="res://addons/godot_landscaper/textures/default_brush.tres" id="2_dbjae"]
 [ext_resource type="Texture2D" uid="uid://b0vixk6g6mb0o" path="res://addons/godot_landscaper/textures/icons.svg" id="4_sl4n0"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_babut"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ifegu"]
 render_priority = 0
 shader = ExtResource("1_gmebd")
 shader_parameter/brush_position = Vector2(2, 2)
@@ -17,7 +17,7 @@ shader_parameter/brush_texture = ExtResource("2_dbjae")
 size = Vector3(64, 0.1, 64)
 
 [node name="Overlay" type="MeshInstance3D"]
-material_override = SubResource("ShaderMaterial_babut")
+material_override = SubResource("ShaderMaterial_ifegu")
 script = ExtResource("1_n6nc7")
 
 [node name="Body" type="StaticBody3D" parent="."]

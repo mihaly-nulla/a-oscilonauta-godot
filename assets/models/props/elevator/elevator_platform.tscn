@@ -209,4 +209,19 @@ libraries = {
 "": SubResource("AnimationLibrary_2ib3y")
 }
 
+[node name="access_point2" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.36685, 0.000102997, -11.7801)
+
+[node name="InteractableComponent" parent="access_point2" instance=ExtResource("3_3orw4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.878, 3.743, 15.953)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="access_point2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.87832, 1.91333, 15.9528)
+mesh = SubResource("CylinderMesh_jwh6i")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="access_point2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.878, 3.74303, 15.953)
+mesh = SubResource("SphereMesh_4pxd8")
+
 [connection signal="_interacted_" from="old_elevator/Elevator/access_point1/InteractableComponent" to="." method="_on_elevator_interacted"]
+[connection signal="_interacted_" from="access_point2/InteractableComponent" to="." method="_on_elevator_interacted"]

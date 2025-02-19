@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://bri6aj24eiqm3"]
+[gd_scene load_steps=18 format=3 uid="uid://bri6aj24eiqm3"]
 
 [ext_resource type="Script" path="res://assets/scripts/player_systems/input_controller.gd" id="1_kcnow"]
 [ext_resource type="Resource" uid="uid://dm8vauijwe4if" path="res://assets/scripts/player_systems/movement_system/grounded/states/stand.tres" id="2_ncao2"]
@@ -6,8 +6,49 @@
 [ext_resource type="Resource" uid="uid://c6q10bikk5s1m" path="res://assets/scripts/player_systems/movement_system/jump/states/simple_jump.tres" id="4_av828"]
 [ext_resource type="Script" path="res://assets/scripts/player_systems/movement_system/movement_controller.gd" id="4_yre6c"]
 [ext_resource type="PackedScene" uid="uid://chogcs2kmvyx7" path="res://assets/models/characters/astra/astra_model.tscn" id="5_pq3jn"]
+[ext_resource type="Shader" path="res://assets/vfx/shaders/cel_shading/cel_shading.gdshader" id="7_5u7ja"]
 [ext_resource type="PackedScene" uid="uid://cbbt24n2yasbo" path="res://assets/models/characters/atlas/atlas.tscn" id="7_edgma"]
 [ext_resource type="PackedScene" uid="uid://dab8lx5ewho12" path="res://assets/scripts/general_systems/interaction_system/interaction_components/interactor/player_interactor/player_interactor_component.tscn" id="7_l2wqr"]
+[ext_resource type="Texture2D" uid="uid://bxqwvbsq1bboc" path="res://assets/vfx/textures/cel_shading_color_grad.tres" id="8_or8bi"]
+[ext_resource type="Texture2D" uid="uid://dkdimcnfossv3" path="res://assets/vfx/textures/cel_shading_fresnel_grad.tres" id="9_j0iqh"]
+[ext_resource type="Texture2D" uid="uid://dixg37a4modlr" path="res://assets/models/characters/astra/texturas/Astra_03_Base-Astra.png" id="10_1nknj"]
+[ext_resource type="Texture2D" uid="uid://coxl02bx5arqb" path="res://assets/models/characters/astra/texturas/Astra_03_Base_Caixa.png" id="11_nteel"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dvc46"]
+render_priority = 0
+shader = ExtResource("7_5u7ja")
+shader_parameter/albedo = Color(0, 0, 0, 1)
+shader_parameter/point_size = 0.1
+shader_parameter/roughness = 0.0
+shader_parameter/metallic_texture_channel = Vector4(0, 0, 0, 0)
+shader_parameter/specular = 0.0
+shader_parameter/metallic = null
+shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+shader_parameter/uv2_scale = Vector3(0, 0, 0)
+shader_parameter/uv2_offset = Vector3(0, 0, 0)
+shader_parameter/has_albedo_texture = true
+shader_parameter/texture_albedo = ExtResource("10_1nknj")
+shader_parameter/color_gradient = ExtResource("8_or8bi")
+shader_parameter/fresnel_gradient = ExtResource("9_j0iqh")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8on36"]
+render_priority = 0
+shader = ExtResource("7_5u7ja")
+shader_parameter/albedo = null
+shader_parameter/point_size = null
+shader_parameter/roughness = null
+shader_parameter/metallic_texture_channel = null
+shader_parameter/specular = 0.0
+shader_parameter/metallic = null
+shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_offset = Vector3(1, 1, 1)
+shader_parameter/uv2_scale = null
+shader_parameter/uv2_offset = null
+shader_parameter/has_albedo_texture = true
+shader_parameter/texture_albedo = ExtResource("11_nteel")
+shader_parameter/color_gradient = ExtResource("8_or8bi")
+shader_parameter/fresnel_gradient = ExtResource("9_j0iqh")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_id68h"]
 size = Vector3(5, 3, 2)
@@ -39,50 +80,57 @@ transform = Transform3D(0.707107, 0, -0.707107, 0, 1, 0, 0.707107, 0, 0.707107, 
 [node name="AstraMesh" parent="MeshRoot" instance=ExtResource("5_pq3jn")]
 
 [node name="Skeleton3D" parent="MeshRoot/AstraMesh/Astra/rig_001" index="0"]
-bones/0/position = Vector3(-0.00652906, 0.71948, -0.0415794)
-bones/1/rotation = Quaternion(-0.0408769, -0.00219385, -0.049306, 0.997945)
-bones/1/scale = Vector3(1.01633, 0.968114, 1.01633)
-bones/2/rotation = Quaternion(-0.0597045, -0.0649788, 0.0340504, 0.995517)
-bones/2/scale = Vector3(0.988866, 1.02235, 0.989245)
-bones/3/rotation = Quaternion(0.00425224, -0.152037, 0.0186834, 0.988189)
-bones/3/scale = Vector3(0.996676, 1.01086, 0.996661)
-bones/4/scale = Vector3(0.998628, 0.998629, 0.998628)
-bones/6/rotation = Quaternion(-0.128006, 0.0825825, -0.0100921, 0.988278)
-bones/7/position = Vector3(-0.00652903, 0.71948, -0.0415794)
-bones/8/position = Vector3(-0.00652909, 0.71948, -0.0415794)
-bones/9/position = Vector3(0.0665755, 0.76792, -0.0125466)
-bones/9/rotation = Quaternion(0.993501, 0.0284057, -0.0766567, 0.0791942)
-bones/11/rotation = Quaternion(0.167292, -0.000566105, 9.54198e-05, 0.985907)
-bones/12/rotation = Quaternion(4.98646e-08, 0.0100653, -9.83732e-09, 0.999949)
-bones/13/rotation = Quaternion(-0.575819, 0.054629, 0.0481224, 0.814329)
-bones/15/position = Vector3(-0.0796545, 0.763704, -0.00650055)
-bones/15/rotation = Quaternion(0.995371, -0.0165456, 0.0385524, 0.0864663)
-bones/17/rotation = Quaternion(0.191944, -0.000676542, 0.000131293, 0.981406)
-bones/18/rotation = Quaternion(1.17356e-08, 0.00798794, -1.14193e-08, 0.999968)
-bones/19/rotation = Quaternion(-0.583295, -0.0364478, -0.032288, 0.8108)
-bones/19/scale = Vector3(0.996135, 0.996166, 1.00777)
-bones/21/position = Vector3(-0.012667, 1.17878, 0.0607526)
-bones/21/scale = Vector3(1.00138, 1.00138, 1.00138)
-bones/22/position = Vector3(0.123409, 1.1551, 0.0497688)
-bones/22/rotation = Quaternion(0.0259974, -0.148915, 0.982214, -0.111378)
-bones/24/rotation = Quaternion(0.223422, 0.0457501, -0.0310924, 0.973151)
-bones/26/rotation = Quaternion(0.0616534, -0.0810261, 0.0805989, 0.991533)
-bones/46/position = Vector3(-0.038033, 1.17813, 0.0504414)
-bones/46/scale = Vector3(1.00138, 1.00138, 1.00138)
-bones/47/position = Vector3(-0.126687, 1.1487, -0.051894)
-bones/47/rotation = Quaternion(-0.354652, -0.144955, 0.884648, 0.26572)
-bones/47/scale = Vector3(1.00832, 0.983561, 1.00832)
-bones/48/rotation = Quaternion(7.3475e-08, -0.0267967, 5.81778e-08, 0.999641)
-bones/49/rotation = Quaternion(0.61681, -0.0443661, 0.0865539, 0.78108)
-bones/49/scale = Vector3(1.02859, 0.924071, 1.05216)
-bones/50/rotation = Quaternion(4.21474e-08, 0.0160085, 4.30732e-08, 0.999872)
-bones/51/rotation = Quaternion(-0.450942, 0.0178674, 0.221963, 0.864329)
-bones/51/scale = Vector3(0.979138, 0.993975, 1.03409)
-bones/71/scale = Vector3(1.00138, 1.00138, 1.00138)
-bones/72/scale = Vector3(1.00138, 1.00138, 1.00138)
+bones/0/position = Vector3(-0.00363233, 0.719501, -0.0415793)
+bones/1/rotation = Quaternion(-0.0413718, -0.00170703, -0.0383648, 0.998406)
+bones/1/scale = Vector3(1.01693, 0.966974, 1.01693)
+bones/2/rotation = Quaternion(-0.0599251, -0.0641262, 0.0259251, 0.995804)
+bones/2/scale = Vector3(0.988228, 1.02355, 0.988715)
+bones/3/rotation = Quaternion(0.00359212, -0.152071, 0.0159312, 0.988235)
+bones/3/scale = Vector3(1.00034, 1.01464, 1.00033)
+bones/4/scale = Vector3(0.99494, 0.994941, 0.99494)
+bones/6/rotation = Quaternion(-0.132492, 0.0826387, -0.00948527, 0.987688)
+bones/7/position = Vector3(-0.0036323, 0.719501, -0.0415793)
+bones/8/position = Vector3(-0.00363236, 0.719501, -0.0415793)
+bones/9/position = Vector3(0.0694723, 0.767942, -0.0125466)
+bones/9/rotation = Quaternion(0.99355, 0.0265109, -0.0765781, 0.0793133)
+bones/11/rotation = Quaternion(0.167526, -0.000613478, 0.000103571, 0.985867)
+bones/12/rotation = Quaternion(4.14607e-08, 0.0103254, -9.64834e-09, 0.999947)
+bones/13/rotation = Quaternion(-0.576221, 0.0550949, 0.0460651, 0.814132)
+bones/15/position = Vector3(-0.0767577, 0.763726, -0.00650054)
+bones/15/rotation = Quaternion(0.995342, -0.0186375, 0.0386362, 0.0863381)
+bones/17/rotation = Quaternion(0.19704, -0.000842182, 0.000167955, 0.980395)
+bones/18/rotation = Quaternion(3.01764e-08, 0.00827337, -8.66576e-09, 0.999966)
+bones/19/rotation = Quaternion(-0.609931, -0.0352252, -0.0356916, 0.790866)
+bones/19/scale = Vector3(0.996281, 0.996437, 1.00735)
+bones/21/position = Vector3(-0.0126971, 1.17902, 0.0608999)
+bones/21/scale = Vector3(1.00509, 1.00509, 1.00509)
+bones/22/position = Vector3(0.123607, 1.15522, 0.0498477)
+bones/22/rotation = Quaternion(0.0256648, -0.148456, 0.982342, -0.110934)
+bones/24/rotation = Quaternion(0.221574, 0.0455478, -0.0310732, 0.973584)
+bones/26/rotation = Quaternion(0.0618691, -0.0810216, 0.0806579, 0.991515)
+bones/46/position = Vector3(-0.0381252, 1.17837, 0.0505635)
+bones/46/scale = Vector3(1.00509, 1.00509, 1.00509)
+bones/47/position = Vector3(-0.126889, 1.14881, -0.0519783)
+bones/47/rotation = Quaternion(-0.356774, -0.148376, 0.884517, 0.261393)
+bones/47/scale = Vector3(1.00832, 0.98356, 1.00832)
+bones/48/rotation = Quaternion(7.53648e-08, -0.0267552, 5.91586e-08, 0.999642)
+bones/49/rotation = Quaternion(0.621695, -0.0454239, 0.0876886, 0.777009)
+bones/49/scale = Vector3(1.02843, 0.923689, 1.05275)
+bones/50/rotation = Quaternion(7.53876e-08, 0.0157832, 4.31925e-08, 0.999875)
+bones/51/rotation = Quaternion(-0.452925, 0.0173251, 0.218405, 0.86421)
+bones/51/scale = Vector3(0.979452, 0.994033, 1.03371)
+bones/71/scale = Vector3(1.00509, 1.00509, 1.00509)
+bones/72/scale = Vector3(1.00509, 1.00509, 1.00509)
+
+[node name="Body" parent="MeshRoot/AstraMesh/Astra/rig_001/Skeleton3D" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_dvc46")
+surface_material_override/1 = SubResource("ShaderMaterial_8on36")
 
 [node name="Atlas" parent="MeshRoot" instance=ExtResource("7_edgma")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.816519, 1.06757, -0.816519)
+
+[node name="Atlas_01" parent="MeshRoot/Atlas" index="0"]
+transform = Transform3D(0.965926, 0.258819, 0, -0.258819, 0.965926, 0, 0, 0, 1, 0, 0.2, 0)
 
 [node name="Atlas" parent="MeshRoot/Atlas/Atlas_01/Armature/Skeleton3D" index="0"]
 surface_material_override/0 = null
@@ -106,7 +154,7 @@ transform = Transform3D(-1, 0, -1.50996e-07, 0, 1, 0, 1.50996e-07, 0, -1, 0, 1.4
 
 [node name="Camera3D" type="Camera3D" parent="CameraPivot"]
 transform = Transform3D(-0.707107, -0.353553, 0.612373, 0, 0.866026, 0.499999, -0.707107, 0.353553, -0.612373, 50, 40, -50)
-fov = 7.0
+fov = 9.0
 size = 17.0
 near = 10.0
 far = 180.0

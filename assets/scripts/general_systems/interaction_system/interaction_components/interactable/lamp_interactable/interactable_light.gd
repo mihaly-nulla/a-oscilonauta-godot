@@ -7,9 +7,7 @@ class_name InteractableLightComponent
 	
 func toggle_light() -> void:
 	if lamp_light:
-		if lamp_light.is_visible_in_tree():
-			lamp_light.hide()
-		else:
+		if not lamp_light.is_visible_in_tree():
 			lamp_light.show()
 	
 func _on_interacted(interactor):
