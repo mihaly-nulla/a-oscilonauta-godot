@@ -1,6 +1,6 @@
 [gd_scene load_steps=8 format=3 uid="uid://bvp17t75qhbme"]
 
-[ext_resource type="Script" path="res://assets/scripts/general_systems/interaction_system/frequency_interaction/entity/interactables/water_wave_sphere/wave_object_controller.gd" id="1_xxiwf"]
+[ext_resource type="Script" uid="uid://cmbobpr1pig3a" path="res://assets/scripts/general_systems/interaction_system/frequency_interaction/entity/interactables/water_wave_sphere/wave_object_controller.gd" id="1_xxiwf"]
 [ext_resource type="Material" uid="uid://c0e2p1yk0qelp" path="res://assets/vfx/shaders/frequency/wavy_materials/empty_wave_material.tres" id="2_v5nx6"]
 [ext_resource type="Material" uid="uid://nkroe30dvmbx" path="res://assets/vfx/shaders/frequency/wavy_materials/wavy_water.tres" id="3_5f42w"]
 [ext_resource type="PackedScene" uid="uid://dtluh4v38kahq" path="res://assets/scripts/general_systems/interaction_system/interaction_components/interactable/ui_interactable/interactable_frequency_adjust_component.tscn" id="4_hm27n"]

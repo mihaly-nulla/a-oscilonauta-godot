@@ -12,7 +12,7 @@ config_version=5
 
 config/name="A Oscilonauta"
 run/main_scene="res://assets/scenes/levels/puzzle_solving.tscn"
-config/features=PackedStringArray("4.3", "C#", "Mobile")
+config/features=PackedStringArray("4.4", "C#", "Mobile")
 config/icon="res://icon.svg"
 
 [autoload]
@@ -27,8 +27,8 @@ directories/dch_directory={
 "unit_test_character": "res://Tests/Resources/unit_test_character.dch"
 }
 directories/dtl_directory={
-"Atlas/atlas_menu": "res://assets/UI/Dialogue/Atlas/atlas_menu.dtl",
-"atlas_menu": "res://assets/UI/Dialogue/atlas_menu.dtl"
+"Dialogue/atlas_menu": "res://assets/UI/Dialogue/atlas_menu.dtl",
+"atlas_menu": "res://assets/UI/Dialogue/Atlas/atlas_menu.dtl"
 }
 glossary/default_case_sensitive=true
 variables={
@@ -66,7 +66,7 @@ project/assembly_name="A Oscilonauta"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/dialogic/plugin.cfg", "res://addons/godot_landscaper/plugin.cfg", "res://addons/terrain_3d/plugin.cfg")
+enabled=PackedStringArray("res://addons/dialogic/plugin.cfg", "res://addons/floatable_body/plugin.cfg", "res://addons/godot_landscaper/plugin.cfg", "res://addons/path2dslider/plugin.cfg", "res://addons/terrain_3d/plugin.cfg")
 
 [input]
 

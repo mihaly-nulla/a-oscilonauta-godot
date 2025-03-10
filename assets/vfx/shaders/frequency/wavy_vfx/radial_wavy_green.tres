@@ -1,6 +1,6 @@
 [gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://bw82dqbxf2j3u"]
 
-[ext_resource type="Shader" path="res://assets/vfx/shaders/frequency/radial_frequency.gdshader" id="1_v68vr"]
+[ext_resource type="Shader" uid="uid://dpdtmum1vy3s" path="res://assets/vfx/shaders/frequency/radial_frequency.gdshader" id="1_v68vr"]
 
 [resource]
 render_priority = 0

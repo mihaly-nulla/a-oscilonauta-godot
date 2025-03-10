@@ -1,6 +1,6 @@
 [gd_scene load_steps=5 format=3 uid="uid://dtluh4v38kahq"]
 
-[ext_resource type="Script" path="res://assets/scripts/general_systems/interaction_system/interaction_components/interactable/ui_interactable/interactable_ui.gd" id="1_dc36h"]
+[ext_resource type="Script" uid="uid://c4024aby3fvkk" path="res://assets/scripts/general_systems/interaction_system/interaction_components/interactable/ui_interactable/interactable_ui.gd" id="1_dc36h"]
 [ext_resource type="PackedScene" uid="uid://bkduvajdpaur5" path="res://assets/UI/Screens/amplitude/amplitude_control.tscn" id="2_bvgwo"]
 [ext_resource type="PackedScene" uid="uid://cn5kcpvebcjjv" path="res://assets/UI/Screens/frequency/frequency_slider/frequency_control.tscn" id="3_5j4mw"]
 

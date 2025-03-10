@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3 uid="uid://b5kls1d5dia0v"]
 
-[ext_resource type="Script" path="res://assets/scripts/general_systems/doorway_system/frequency_passage/component/route_component/passage_route.gd" id="1_kw2j8"]
+[ext_resource type="Script" uid="uid://cpd0uyunifd76" path="res://assets/scripts/general_systems/doorway_system/frequency_passage/component/route_component/passage_route.gd" id="1_kw2j8"]
 
 [node name="PassageRouteComponent" type="Node"]
 script = ExtResource("1_kw2j8")

@@ -1,7 +1,7 @@
 [gd_scene load_steps=3 format=3 uid="uid://b6pey81cmpmu7"]
 
 [ext_resource type="PackedScene" uid="uid://dr50j6omwjdw3" path="res://assets/scripts/general_systems/interaction_system/interaction_components/interactable/interactable_component.tscn" id="1_anvf2"]
-[ext_resource type="Script" path="res://assets/scripts/general_systems/interaction_system/interaction_components/interactable/activation_interactable/interactable_elevator_component.gd" id="2_qwtrc"]
+[ext_resource type="Script" uid="uid://ygs6orsul3ca" path="res://assets/scripts/general_systems/interaction_system/interaction_components/interactable/activation_interactable/interactable_elevator_component.gd" id="2_qwtrc"]
 
 [node name="InteractableElevatorComponent" instance=ExtResource("1_anvf2")]
 script = ExtResource("2_qwtrc")

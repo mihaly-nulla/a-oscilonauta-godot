@@ -1,17 +1,17 @@
 [gd_scene load_steps=12 format=3 uid="uid://ca8xcw4hotl5o"]
 
-[ext_resource type="Script" path="res://example/path2dslider/scenes/arc.gd" id="1_k4ean"]
-[ext_resource type="Script" path="res://addons/path2dslider/path2dslider.gd" id="1_tahov"]
+[ext_resource type="Script" uid="uid://234bc4k0of7" path="res://example/path2dslider/scenes/arc.gd" id="1_k4ean"]
+[ext_resource type="Script" uid="uid://bgkh0g2fo5xvb" path="res://addons/path2dslider/path2dslider.gd" id="1_tahov"]
 [ext_resource type="Texture2D" uid="uid://be6vw2hk8pvbo" path="res://example/path2dslider/images/backdrop.png" id="2_4q0wf"]
-[ext_resource type="Shader" path="res://example/path2dslider/shader/dropshadow.gdshader" id="2_msikd"]
+[ext_resource type="Shader" uid="uid://mdmge68rve6v" path="res://example/path2dslider/shader/dropshadow.gdshader" id="2_msikd"]
 [ext_resource type="Texture2D" uid="uid://dinpwu7ywansq" path="res://example/path2dslider/images/marker.png" id="3_b1v47"]
-[ext_resource type="Script" path="res://example/path2dslider/scenes/marker.gd" id="4_01r6l"]
+[ext_resource type="Script" uid="uid://v2n3dse0ckqk" path="res://example/path2dslider/scenes/marker.gd" id="4_01r6l"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_wtlr0"]
 shader = ExtResource("2_msikd")
+shader_parameter/color = ExtResource("3_b1v47")
 shader_parameter/offset = Vector2(-0.0609142, -0.035909)
 shader_parameter/shadow_alpha = 0.4
-shader_parameter/color = ExtResource("3_b1v47")
 
 [sub_resource type="LabelSettings" id="LabelSettings_n1rj1"]
 font_size = 24
@@ -25,9 +25,9 @@ point_count = 2
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_aftsv"]
 shader = ExtResource("2_msikd")
+shader_parameter/color = ExtResource("3_b1v47")
 shader_parameter/offset = Vector2(-0.0591302, -0.0387765)
 shader_parameter/shadow_alpha = 0.4
-shader_parameter/color = ExtResource("3_b1v47")
 
 [sub_resource type="Curve2D" id="Curve2D_nd568"]
 _data = {

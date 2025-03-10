@@ -1,6 +1,6 @@
 [gd_resource type="ShaderMaterial" load_steps=13 format=3 uid="uid://dp46s1ve43yhf"]
 
-[ext_resource type="Shader" path="res://assets/vfx/shaders/sky/sky_shader.gdshader" id="1_xj0vw"]
+[ext_resource type="Shader" uid="uid://drlshlnwsm76y" path="res://assets/vfx/shaders/sky/sky_shader.gdshader" id="1_xj0vw"]
 
 [sub_resource type="Gradient" id="Gradient_jc28h"]
 
@@ -60,15 +60,15 @@ shader_parameter/sun_blur = 0.01
 shader_parameter/moon_col = Color(0, 0, 0, 1)
 shader_parameter/moon_size = 0.15
 shader_parameter/moon_crescent_offset = -0.1
+shader_parameter/clouds_texture = SubResource("NoiseTexture2D_2bsyi")
+shader_parameter/clouds_distort_texture = SubResource("NoiseTexture2D_bnojb")
+shader_parameter/clouds_noise_texture = SubResource("NoiseTexture2D_aoqph")
 shader_parameter/clouds_main_color = Color(0.920995, 0.920995, 0.920995, 1)
 shader_parameter/clouds_edge_color = Color(0, 0, 0, 1)
 shader_parameter/clouds_speed = 0.05
 shader_parameter/clouds_scale = 0.16
 shader_parameter/clouds_cutoff = 0.16
 shader_parameter/clouds_fuzziness = 0.07
-shader_parameter/clouds_texture = SubResource("NoiseTexture2D_2bsyi")
-shader_parameter/clouds_distort_texture = SubResource("NoiseTexture2D_bnojb")
-shader_parameter/clouds_noise_texture = SubResource("NoiseTexture2D_aoqph")
+shader_parameter/stars_texture = SubResource("NoiseTexture2D_x02iq")
 shader_parameter/stars_cutoff = 0.925
 shader_parameter/stars_speed = 0.014
-shader_parameter/stars_texture = SubResource("NoiseTexture2D_x02iq")

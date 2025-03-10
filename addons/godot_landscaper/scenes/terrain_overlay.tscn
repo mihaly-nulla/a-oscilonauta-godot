@@ -1,17 +1,17 @@
 [gd_scene load_steps=7 format=3 uid="uid://58nosf20enj3"]
 
-[ext_resource type="Shader" path="res://addons/godot_landscaper/shaders/terrain_overlay_shader.gdshader" id="1_gmebd"]
-[ext_resource type="Script" path="res://addons/godot_landscaper/scripts/terrain_overlay.gd" id="1_n6nc7"]
+[ext_resource type="Shader" uid="uid://bt8ika740l2c3" path="res://addons/godot_landscaper/shaders/terrain_overlay_shader.gdshader" id="1_gmebd"]
+[ext_resource type="Script" uid="uid://dmo7iytgtgdil" path="res://addons/godot_landscaper/scripts/terrain_overlay.gd" id="1_n6nc7"]
 [ext_resource type="Texture2D" uid="uid://bc03njqi82w58" path="res://addons/godot_landscaper/textures/default_brush.tres" id="2_dbjae"]
 [ext_resource type="Texture2D" uid="uid://b0vixk6g6mb0o" path="res://addons/godot_landscaper/textures/icons.svg" id="4_sl4n0"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ifegu"]
 render_priority = 0
 shader = ExtResource("1_gmebd")
+shader_parameter/brush_texture = ExtResource("2_dbjae")
 shader_parameter/brush_position = Vector2(2, 2)
 shader_parameter/brush_scale = 0.05
-shader_parameter/brush_color = null
-shader_parameter/brush_texture = ExtResource("2_dbjae")
+shader_parameter/brush_color = Color(0, 0, 0, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_td8jb"]
 size = Vector3(64, 0.1, 64)

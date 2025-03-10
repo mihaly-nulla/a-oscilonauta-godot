@@ -353,8 +353,8 @@ tracks/3/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_4dtm8"]
 _data = {
-"RESET": SubResource("Animation_a51nj"),
-"bridge_activation": SubResource("Animation_rkk5o")
+&"RESET": SubResource("Animation_a51nj"),
+&"bridge_activation": SubResource("Animation_rkk5o")
 }
 
 [node name="elevator_platform_bridge" type="Node3D"]

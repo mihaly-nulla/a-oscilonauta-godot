@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3 uid="uid://dkvfn00ywiwtg"]
 
-[ext_resource type="Script" path="res://assets/scripts/general_systems/interaction_system/interaction_components/interactor/activation_interactor/activation_interactor.gd" id="1_y7svf"]
+[ext_resource type="Script" uid="uid://bgal3quvw5v0w" path="res://assets/scripts/general_systems/interaction_system/interaction_components/interactor/activation_interactor/activation_interactor.gd" id="1_y7svf"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_7hcth"]
 size = Vector3(20, 5, 20)

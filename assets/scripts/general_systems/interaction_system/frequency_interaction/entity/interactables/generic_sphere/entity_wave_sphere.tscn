@@ -1,7 +1,7 @@
 [gd_scene load_steps=6 format=3 uid="uid://cenkdih4o3meq"]
 
 [ext_resource type="PackedScene" uid="uid://b4gpbtay41s4n" path="res://assets/scripts/general_systems/interaction_system/frequency_interaction/entity/interactables/enity_wave_object.tscn" id="1_5oqyk"]
-[ext_resource type="Script" path="res://assets/scripts/general_systems/interaction_system/frequency_interaction/entity/interactables/generic_sphere/entity_wave_sphere.gd" id="2_tdtd5"]
+[ext_resource type="Script" uid="uid://bqe77eh3dknxk" path="res://assets/scripts/general_systems/interaction_system/frequency_interaction/entity/interactables/generic_sphere/entity_wave_sphere.gd" id="2_tdtd5"]
 [ext_resource type="Material" uid="uid://c0e2p1yk0qelp" path="res://assets/vfx/shaders/frequency/wavy_materials/empty_wave_material.tres" id="3_y175a"]
 
 [sub_resource type="SphereMesh" id="SphereMesh_koats"]

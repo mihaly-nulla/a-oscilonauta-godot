@@ -1,0 +1,61 @@
+[gd_scene load_steps=11 format=3 uid="uid://cwvbu0njv5nr0"]
+
+[ext_resource type="Script" uid="uid://comwvfw81f30w" path="res://addons/floatable_body/fluid_area_3d.gd" id="1_o0y4q"]
+[ext_resource type="Material" uid="uid://cr8yf6r3utjih" path="res://assets/vfx/shaders/water/water_materials/water_mat.tres" id="2_dor2r"]
+[ext_resource type="Script" uid="uid://7ecq2svbxdc1" path="res://addons/floatable_body/floatable_body_3d.gd" id="3_vwa15"]
+[ext_resource type="Script" uid="uid://nhi7fnepglsx" path="res://addons/floatable_body/floatable_player_3d.gd" id="4_dor2r"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_q4h16"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_bm7ci"]
+material = ExtResource("2_dor2r")
+size = Vector2(10, 10)
+subdivide_width = 5
+subdivide_depth = 5
+
+[sub_resource type="SphereMesh" id="SphereMesh_utuyf"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_6w8ht"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_vwa15"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_q4h16"]
+
+[node name="WaterFloatTestScene" type="Node3D"]
+
+[node name="FluidArea3D" type="Area3D" parent="."]
+transform = Transform3D(10, 0, 0, 0, 3, 0, 0, 0, 10, 0, 2.60937, 0)
+script = ExtResource("1_o0y4q")
+metadata/_custom_type_script = "uid://comwvfw81f30w"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FluidArea3D"]
+shape = SubResource("BoxShape3D_q4h16")
+
+[node name="Water" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.922559, 0)
+mesh = SubResource("PlaneMesh_bm7ci")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.897428, 0.441161, 0, -0.441161, 0.897428, 0, 9.97145, 8.7188)
+
+[node name="FloatableBody3D" type="RigidBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.05537, 0)
+script = ExtResource("3_vwa15")
+metadata/_custom_type_script = "uid://7ecq2svbxdc1"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FloatableBody3D"]
+mesh = SubResource("SphereMesh_utuyf")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FloatableBody3D"]
+shape = SubResource("SphereShape3D_6w8ht")
+
+[node name="FloatablePlayer3D" type="CharacterBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.82362, 3.3302)
+script = ExtResource("4_dor2r")
+metadata/_custom_type_script = "uid://nhi7fnepglsx"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FloatablePlayer3D"]
+shape = SubResource("CapsuleShape3D_vwa15")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FloatablePlayer3D"]
+mesh = SubResource("CapsuleMesh_q4h16")

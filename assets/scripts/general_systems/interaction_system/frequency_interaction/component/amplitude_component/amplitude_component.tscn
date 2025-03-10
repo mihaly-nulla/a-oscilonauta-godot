@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3 uid="uid://dank12w17tdmi"]
 
-[ext_resource type="Script" path="res://assets/scripts/general_systems/interaction_system/frequency_interaction/component/amplitude_component/amplitude_component.gd" id="1_aiv1q"]
+[ext_resource type="Script" uid="uid://cge8n7b1wvkym" path="res://assets/scripts/general_systems/interaction_system/frequency_interaction/component/amplitude_component/amplitude_component.gd" id="1_aiv1q"]
 
 [node name="AmplitudeComponent" type="Node"]
 script = ExtResource("1_aiv1q")

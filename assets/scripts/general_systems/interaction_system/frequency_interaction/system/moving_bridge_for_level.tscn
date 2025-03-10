@@ -193,8 +193,8 @@ tracks/6/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_kuln4"]
 _data = {
-"RESET": SubResource("Animation_gw62t"),
-"bridge_animation": SubResource("Animation_dvxuw")
+&"RESET": SubResource("Animation_gw62t"),
+&"bridge_animation": SubResource("Animation_dvxuw")
 }
 
 [node name="MovingBridge" type="Node3D"]

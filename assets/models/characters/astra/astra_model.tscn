@@ -3627,10 +3627,10 @@ tracks/118/keys = PackedFloat32Array(0, 1, 1, 1, 1)
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_tr6gl"]
 _data = {
-"idle": SubResource("Animation_e1mab"),
-"jump": SubResource("Animation_krvh4"),
-"touch": SubResource("Animation_7m3rc"),
-"walk": SubResource("Animation_ckij3")
+&"idle": SubResource("Animation_e1mab"),
+&"jump": SubResource("Animation_krvh4"),
+&"touch": SubResource("Animation_7m3rc"),
+&"walk": SubResource("Animation_ckij3")
 }
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_yhqdf"]

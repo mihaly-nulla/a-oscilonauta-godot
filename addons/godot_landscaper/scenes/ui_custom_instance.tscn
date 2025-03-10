@@ -1,6 +1,6 @@
 [gd_scene load_steps=8 format=3 uid="uid://dop1ullwx5cmr"]
 
-[ext_resource type="Script" path="res://addons/godot_landscaper/scripts/ui_custom_instance.gd" id="1_2ybi5"]
+[ext_resource type="Script" uid="uid://bl7x8bu0xgr8a" path="res://addons/godot_landscaper/scripts/ui_custom_instance.gd" id="1_2ybi5"]
 [ext_resource type="PackedScene" uid="uid://b6dp6o7trv5ru" path="res://addons/godot_landscaper/scenes/ui_custom_file_input.tscn" id="2_3nula"]
 [ext_resource type="PackedScene" uid="uid://7l6ujrx1sram" path="res://addons/godot_landscaper/scenes/ui_custom_slider.tscn" id="4_xwpl7"]
 

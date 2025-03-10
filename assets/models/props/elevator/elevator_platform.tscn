@@ -1,7 +1,7 @@
 [gd_scene load_steps=19 format=4 uid="uid://djga40bm88anh"]
 
 [ext_resource type="Texture2D" uid="uid://ddmjqj8ibxuh5" path="res://assets/models/props/elevator/old_elevator_Base-Devices.png" id="1_fjuf6"]
-[ext_resource type="Script" path="res://assets/models/props/elevator/elevator_controller.gd" id="1_wslac"]
+[ext_resource type="Script" uid="uid://bvo0pjvg218wu" path="res://assets/models/props/elevator/elevator_controller.gd" id="1_wslac"]
 [ext_resource type="Material" uid="uid://c0e2p1yk0qelp" path="res://assets/vfx/shaders/frequency/wavy_materials/empty_wave_material.tres" id="2_oeggb"]
 [ext_resource type="PackedScene" uid="uid://dr50j6omwjdw3" path="res://assets/scripts/general_systems/interaction_system/interaction_components/interactable/interactable_component.tscn" id="3_3orw4"]
 
@@ -141,9 +141,9 @@ tracks/0/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_2ib3y"]
 _data = {
-"RESET": SubResource("Animation_o6b5x"),
-"down_to_up": SubResource("Animation_r513y"),
-"up_to_down": SubResource("Animation_5526k")
+&"RESET": SubResource("Animation_o6b5x"),
+&"down_to_up": SubResource("Animation_r513y"),
+&"up_to_down": SubResource("Animation_5526k")
 }
 
 [node name="elevator_platform" type="Node3D"]

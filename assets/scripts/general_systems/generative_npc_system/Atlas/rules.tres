@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="GenerativeData" load_steps=2 format=3 uid="uid://bf0cdq5b06veu"]
 
-[ext_resource type="Script" path="res://assets/scripts/general_systems/generative_npc_system/components/generative_data.gd" id="1_cqean"]
+[ext_resource type="Script" uid="uid://bsticmlhvq0px" path="res://assets/scripts/general_systems/generative_npc_system/components/generative_data.gd" id="1_cqean"]
 
 [resource]
 script = ExtResource("1_cqean")

@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3 uid="uid://dr50j6omwjdw3"]
 
-[ext_resource type="Script" path="res://assets/scripts/general_systems/interaction_system/interaction_components/interactable/interactable_component.gd" id="1_tfwe6"]
+[ext_resource type="Script" uid="uid://chdxm1i87hxwh" path="res://assets/scripts/general_systems/interaction_system/interaction_components/interactable/interactable_component.gd" id="1_tfwe6"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_rrx27"]
 

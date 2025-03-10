@@ -1,8 +1,8 @@
 [gd_scene load_steps=6 format=3 uid="uid://bv4gdnqa7cxef"]
 
 [ext_resource type="Texture2D" uid="uid://c8632hnsn2vkr" path="res://example/path2dslider/images/snake.png" id="1_g2ooo"]
-[ext_resource type="Script" path="res://example/path2dslider/scenes/snake.gd" id="1_nbids"]
-[ext_resource type="Script" path="res://addons/path2dslider/path2dslider.gd" id="2_k6to4"]
+[ext_resource type="Script" uid="uid://caew2erv7j6pn" path="res://example/path2dslider/scenes/snake.gd" id="1_nbids"]
+[ext_resource type="Script" uid="uid://bgkh0g2fo5xvb" path="res://addons/path2dslider/path2dslider.gd" id="2_k6to4"]
 [ext_resource type="Texture2D" uid="uid://cfeywvpui28ys" path="res://example/path2dslider/images/thumb.png" id="3_nuu3s"]
 
 [sub_resource type="Curve2D" id="Curve2D_q4qxt"]

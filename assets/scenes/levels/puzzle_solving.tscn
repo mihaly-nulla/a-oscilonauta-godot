@@ -1,4 +1,4 @@
-[gd_scene load_steps=33 format=3 uid="uid://167j0jdnvjlw"]
+[gd_scene load_steps=36 format=3 uid="uid://167j0jdnvjlw"]
 
 [ext_resource type="Material" uid="uid://dp46s1ve43yhf" path="res://assets/vfx/shaders/sky/sky_materials/sky_shader.tres" id="1_k4flx"]
 [ext_resource type="PackedScene" uid="uid://bri6aj24eiqm3" path="res://assets/scripts/player_systems/prefabs/player.tscn" id="2_y8rim"]
@@ -9,10 +9,11 @@
 [ext_resource type="PackedScene" uid="uid://dx5rqk4l6dyn3" path="res://assets/scripts/general_systems/interaction_system/frequency_interaction/system/wavy_lamp/wavy_lamp_10hz.tscn" id="6_ayb75"]
 [ext_resource type="Material" uid="uid://cq28gl4qbmk7h" path="res://assets/vfx/ground_test.tres" id="8_n3jb6"]
 [ext_resource type="PackedScene" uid="uid://bh78f55egqfe3" path="res://assets/models/props/grand_generator/grand_generator.tscn" id="8_whbu5"]
-[ext_resource type="Shader" path="res://assets/vfx/shaders/water/water.gdshader" id="9_vcwas"]
+[ext_resource type="Shader" uid="uid://ldq6l5yjnbt3" path="res://assets/vfx/shaders/water/water.gdshader" id="9_vcwas"]
 [ext_resource type="PackedScene" uid="uid://dmosvs7m2xmw" path="res://assets/models/props/bridge/elevator_platform_bridge.tscn" id="10_eelo6"]
 [ext_resource type="PackedScene" uid="uid://djga40bm88anh" path="res://assets/models/props/elevator/elevator_platform.tscn" id="10_tew6f"]
 [ext_resource type="PackedScene" uid="uid://vg7y84sweebr" path="res://assets/scripts/general_systems/interaction_system/frequency_interaction/system/water_controller/water_controller.tscn" id="11_j08o5"]
+[ext_resource type="Script" uid="uid://7ecq2svbxdc1" path="res://addons/floatable_body/floatable_body_3d.gd" id="16_14thq"]
 [ext_resource type="Texture2D" uid="uid://beag60ujpvmu0" path="res://assets/vfx/textures/ground/wispy-grass-meadow_albedo.png" id="19_bfrf8"]
 
 [sub_resource type="Sky" id="Sky_ii8cu"]
@@ -70,12 +71,12 @@ noise = SubResource("FastNoiseLite_rki8t")
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_yg0id"]
 render_priority = 0
 shader = ExtResource("9_vcwas")
-shader_parameter/noise_texture_1_size = 0.75
-shader_parameter/noise_texture_2_size = 2.35
-shader_parameter/normal_scale_factor = 0.1
 shader_parameter/noise_texture_1 = SubResource("NoiseTexture2D_20guj")
 shader_parameter/noise_texture_2 = SubResource("NoiseTexture2D_lhwo8")
+shader_parameter/noise_texture_1_size = 0.75
+shader_parameter/noise_texture_2_size = 2.35
 shader_parameter/normalmap = SubResource("NoiseTexture2D_cfq2g")
+shader_parameter/normal_scale_factor = 0.1
 shader_parameter/surface_color = Color(5.0056e-06, 0.782113, 0.877234, 1)
 shader_parameter/deep_color = Color(0, 0.311634, 0.354661, 1)
 shader_parameter/beers_law = 1.0
@@ -84,7 +85,7 @@ shader_parameter/absorbance = 1.5
 shader_parameter/roughness = 0.0
 shader_parameter/reflectivity = 0.0
 shader_parameter/brightness = 2.049
-shader_parameter/emission = null
+shader_parameter/emission = Vector3(0, 0, 0)
 shader_parameter/is_not_water_plane = true
 shader_parameter/edge_color = Color(0.793392, 0.99829, 1, 1)
 shader_parameter/edge_scale = 0.25
@@ -128,6 +129,10 @@ albedo_color = Color(0.617631, 0.24694, 0.123623, 1)
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n7vr8"]
 albedo_texture = ExtResource("19_bfrf8")
 uv1_triplanar = true
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_v3ssa"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_14thq"]
 
 [node name="PuzzleSolving" type="Node3D"]
 
@@ -267,6 +272,16 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5, -91.122)
 use_collision = true
 size = Vector3(200, 0.001, 202)
 material = SubResource("StandardMaterial3D_n7vr8")
+
+[node name="TestObj" type="RigidBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.332, 0, 16.7208)
+script = ExtResource("16_14thq")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TestObj"]
+shape = SubResource("SphereShape3D_v3ssa")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="TestObj"]
+mesh = SubResource("SphereMesh_14thq")
 
 [editable path="elevator_platform"]
 [editable path="WaterController"]

@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="MovementState" load_steps=2 format=3 uid="uid://dm8vauijwe4if"]
 
-[ext_resource type="Script" path="res://assets/scripts/player_systems/movement_system/grounded/movement_state.gd" id="1_qvmbj"]
+[ext_resource type="Script" uid="uid://dxsj1appeaqmc" path="res://assets/scripts/player_systems/movement_system/grounded/movement_state.gd" id="1_qvmbj"]
 
 [resource]
 script = ExtResource("1_qvmbj")
@@ -8,4 +8,4 @@ id = "idle"
 movement_speed = 0.0
 acceleration = 5.0
 animation_speed = 1.0
-is_grounded = true
+movement_speed_y = 0.0

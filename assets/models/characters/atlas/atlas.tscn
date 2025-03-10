@@ -1225,15 +1225,15 @@ tracks/1/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_2qqba"]
 _data = {
-"ArmatureAction": SubResource("Animation_xgeur"),
-"Float": SubResource("Animation_lrvop"),
-"Float No Arm": SubResource("Animation_tka62"),
-"Idle": SubResource("Animation_2byj7"),
-"Power Off": SubResource("Animation_r3883"),
-"Pulse": SubResource("Animation_f7r0d"),
-"Pulse No Arm": SubResource("Animation_7pebi"),
-"Pulse Standing": SubResource("Animation_e4jku"),
-"RESET": SubResource("Animation_nsjpr")
+&"ArmatureAction": SubResource("Animation_xgeur"),
+&"Float": SubResource("Animation_lrvop"),
+&"Float No Arm": SubResource("Animation_tka62"),
+&"Idle": SubResource("Animation_2byj7"),
+&"Power Off": SubResource("Animation_r3883"),
+&"Pulse": SubResource("Animation_f7r0d"),
+&"Pulse No Arm": SubResource("Animation_7pebi"),
+&"Pulse Standing": SubResource("Animation_e4jku"),
+&"RESET": SubResource("Animation_nsjpr")
 }
 
 [node name="Atlas" type="Node3D"]

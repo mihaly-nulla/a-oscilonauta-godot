@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3 uid="uid://c8ic51dur8ksm"]
 
-[ext_resource type="Script" path="res://assets/scripts/general_systems/interaction_system/frequency_interaction/component/wave_interactable_component/wave_interactable.gd" id="1_oy5q4"]
+[ext_resource type="Script" uid="uid://cwyhx4smtc0jo" path="res://assets/scripts/general_systems/interaction_system/frequency_interaction/component/wave_interactable_component/wave_interactable.gd" id="1_oy5q4"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_xcft6"]
 

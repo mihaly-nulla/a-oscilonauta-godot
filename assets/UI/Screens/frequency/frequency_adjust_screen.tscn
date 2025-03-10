@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3 uid="uid://d3ivm7ksrmcfi"]
 
-[ext_resource type="Script" path="res://assets/UI/Screens/frequency/frequency_buttons_controler.gd" id="1_y0wbl"]
+[ext_resource type="Script" uid="uid://d2p5d64nu17s4" path="res://assets/UI/Screens/frequency/frequency_buttons_controler.gd" id="1_y0wbl"]
 
 [node name="FrequencyAdjustScreen" type="Control"]
 layout_mode = 3
