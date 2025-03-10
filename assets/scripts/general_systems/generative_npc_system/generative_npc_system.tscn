@@ -1,15 +1,3 @@
-[gd_scene load_steps=3 format=3 uid="uid://c5rl0h5hefbj3"]
-
-[ext_resource type="Script" uid="uid://bgf4hjh4a52or" path="res://assets/scripts/general_systems/generative_npc_system/generative_comunication_system.gd" id="1_02biy"]
-[ext_resource type="PackedScene" uid="uid://dv5kbbp54l8i3" path="res://assets/scripts/general_systems/generative_npc_system/components/data_component/data_component.tscn" id="2_vk15f"]
-
-[node name="GenerativeNPCSystem" type="Node"]
-script = ExtResource("1_02biy")
-prompt = "Hello"
-EXTERNAL_MODEL_ID = "gemini-1.5-flash-8b-latest"
-EXTERNAL_MODEL_URL = "https://generativelanguage.googleapis.com/v1beta/models/"
-
-[node name="HTTPRequest" type="HTTPRequest" parent="."]
-timeout = 30.0
-
-[node name="NPCData" parent="." instance=ExtResource("2_vk15f")]
+version https://git-lfs.github.com/spec/v1
+oid sha256:3ab13ae3e7b6fa58d4e7f135ceb86eed368ad1449a7a57026751b03819361ad3
+size 776

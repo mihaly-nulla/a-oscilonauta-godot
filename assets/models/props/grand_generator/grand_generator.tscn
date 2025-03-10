@@ -1,19 +1,3 @@
-[gd_scene load_steps=3 format=3 uid="uid://bh78f55egqfe3"]
-
-[ext_resource type="PackedScene" uid="uid://bc16m4ra1xewr" path="res://assets/models/props/grand_generator/Generator.glb" id="1_e0bx1"]
-[ext_resource type="Material" uid="uid://cs32kb3byuxb7" path="res://assets/models/props/grand_generator/grand_generator_cel_shading.tres" id="6_yl12b"]
-
-[node name="GrandGenerator" type="Node3D"]
-
-[node name="GeneratorMesh" parent="." instance=ExtResource("1_e0bx1")]
-
-[node name="Cube" parent="GeneratorMesh" index="0"]
-surface_material_override/0 = ExtResource("6_yl12b")
-
-[node name="Cube_002" parent="GeneratorMesh" index="1"]
-surface_material_override/0 = ExtResource("6_yl12b")
-
-[node name="Cube_003" parent="GeneratorMesh" index="2"]
-surface_material_override/0 = ExtResource("6_yl12b")
-
-[editable path="GeneratorMesh"]
+version https://git-lfs.github.com/spec/v1
+oid sha256:85ca3c13b5286bc99aa2676561e40eba31ab8e4fd40296a57eb47e89054bc646
+size 823

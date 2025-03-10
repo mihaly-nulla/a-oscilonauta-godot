@@ -1,9 +1,3 @@
-[gd_scene load_steps=2 format=3 uid="uid://b32paf0ll6um8"]
-
-[ext_resource type="Script" uid="uid://c4aywyy4dix0b" path="res://addons/dialogic/Modules/Character/default_portrait.gd" id="1_wn77n"]
-
-[node name="DefaultPortrait" type="Node2D"]
-script = ExtResource("1_wn77n")
-
-[node name="Portrait" type="Sprite2D" parent="."]
-centered = false
+version https://git-lfs.github.com/spec/v1
+oid sha256:b3748ec99c21c8376db9f401163ff442effb63c8436bdb1c3c8d3801cc2dba63
+size 340

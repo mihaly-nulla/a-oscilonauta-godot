@@ -1,16 +1,3 @@
-[gd_scene load_steps=2 format=3 uid="uid://cfcs7lb6gqnmd"]
-
-[ext_resource type="Script" uid="uid://b20ka7r508jl" path="res://addons/dialogic/Editor/CharacterEditor/char_edit_p_section_exports.gd" id="1_isys8"]
-
-[node name="Settings" type="VBoxContainer"]
-custom_minimum_size = Vector2(0, 35)
-offset_right = 367.0
-offset_bottom = 82.0
-script = ExtResource("1_isys8")
-
-[node name="Grid" type="GridContainer" parent="."]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-theme_override_constants/h_separation = 10
-columns = 2
+version https://git-lfs.github.com/spec/v1
+oid sha256:87eacdd413fc5c67b588e8f8fc74d120c83397a54282cd32b0c6d972a87fd635
+size 539

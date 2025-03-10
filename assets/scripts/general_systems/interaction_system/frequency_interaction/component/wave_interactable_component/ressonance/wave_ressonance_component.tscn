@@ -1,13 +1,3 @@
-[gd_scene load_steps=3 format=3 uid="uid://c8ic51dur8ksm"]
-
-[ext_resource type="Script" uid="uid://cwyhx4smtc0jo" path="res://assets/scripts/general_systems/interaction_system/frequency_interaction/component/wave_interactable_component/wave_interactable.gd" id="1_oy5q4"]
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_xcft6"]
-
-[node name="WaveRessonanceComponent" type="Area3D"]
-collision_layer = 8
-collision_mask = 0
-script = ExtResource("1_oy5q4")
-
-[node name="CollisionComponent" type="CollisionShape3D" parent="."]
-shape = SubResource("BoxShape3D_xcft6")
+version https://git-lfs.github.com/spec/v1
+oid sha256:77296eb68fa2a079faa55d4f67333957b2c75e63709e34668cf3601ae143028b
+size 561

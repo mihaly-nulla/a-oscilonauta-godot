@@ -1,13 +1,3 @@
-[gd_scene load_steps=3 format=3 uid="uid://dab8lx5ewho12"]
-
-[ext_resource type="Script" uid="uid://umfsdt503h6f" path="res://assets/scripts/general_systems/interaction_system/interaction_components/interactor/player_interactor/player_interactor.gd" id="1_w0p81"]
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_7hcth"]
-
-[node name="PlayerInteractorComponent" type="Area3D"]
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("1_w0p81")
-
-[node name="CollisionComponent" type="CollisionShape3D" parent="."]
-shape = SubResource("BoxShape3D_7hcth")
+version https://git-lfs.github.com/spec/v1
+oid sha256:6885572df6a5c02e554c8041cdae1c74a78d6d462250386c46f03d0ca0394efa
+size 554

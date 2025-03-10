@@ -1,25 +1,3 @@
-[gd_scene load_steps=6 format=3 uid="uid://b4gpbtay41s4n"]
-
-[ext_resource type="PackedScene" uid="uid://cdswcepotd2a6" path="res://assets/scripts/general_systems/interaction_system/frequency_interaction/component/frequency_component/frequency_component.tscn" id="1_b61s3"]
-[ext_resource type="PackedScene" uid="uid://c8ic51dur8ksm" path="res://assets/scripts/general_systems/interaction_system/frequency_interaction/component/wave_interactable_component/ressonance/wave_ressonance_component.tscn" id="2_20e58"]
-[ext_resource type="PackedScene" uid="uid://dank12w17tdmi" path="res://assets/scripts/general_systems/interaction_system/frequency_interaction/component/amplitude_component/amplitude_component.tscn" id="2_w707k"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iwanv"]
-
-[sub_resource type="SphereMesh" id="SphereMesh_0i012"]
-material = SubResource("StandardMaterial3D_iwanv")
-
-[node name="EnityWaveObject" type="Node3D"]
-
-[node name="FrequencyComponent" parent="." instance=ExtResource("1_b61s3")]
-frequency = 60.0
-
-[node name="AmplitudeComponent" parent="." instance=ExtResource("2_w707k")]
-amplitude = 1.0
-
-[node name="ObjectMesh" type="MeshInstance3D" parent="."]
-mesh = SubResource("SphereMesh_0i012")
-
-[node name="WaveInteractableComponent" parent="." instance=ExtResource("2_20e58")]
-
-[editable path="WaveInteractableComponent"]
+version https://git-lfs.github.com/spec/v1
+oid sha256:d000d5583119a90233cef64ba0ec12cde70ee0dc61480721bdf7f0a6e4a76959
+size 1362

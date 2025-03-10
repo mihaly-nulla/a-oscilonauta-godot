@@ -1,6 +1,3 @@
-[gd_scene load_steps=2 format=3 uid="uid://dv5kbbp54l8i3"]
-
-[ext_resource type="Script" uid="uid://cqtr10icdjlti" path="res://assets/scripts/general_systems/generative_npc_system/components/data_component/data_component.gd" id="1_85ehf"]
-
-[node name="DataComponent" type="Node"]
-script = ExtResource("1_85ehf")
+version https://git-lfs.github.com/spec/v1
+oid sha256:8219964aad2fa136da3c1969407f5d035a4189a7b3582cc0f567f57d649693d5
+size 311

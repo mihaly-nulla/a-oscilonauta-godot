@@ -1,6 +1,3 @@
-[gd_scene load_steps=2 format=3 uid="uid://b5kls1d5dia0v"]
-
-[ext_resource type="Script" uid="uid://cpd0uyunifd76" path="res://assets/scripts/general_systems/doorway_system/frequency_passage/component/route_component/passage_route.gd" id="1_kw2j8"]
-
-[node name="PassageRouteComponent" type="Node"]
-script = ExtResource("1_kw2j8")
+version https://git-lfs.github.com/spec/v1
+oid sha256:ae42d83d733ace8795b5ee649197dcae0aa8ddffac4d3beed1bd732d66587896
+size 329

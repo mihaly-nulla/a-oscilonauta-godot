@@ -1,24 +1,3 @@
-[gd_scene load_steps=5 format=3 uid="uid://xa44h8iom8hp"]
-
-[ext_resource type="PackedScene" uid="uid://bri6aj24eiqm3" path="res://assets/scripts/player_systems/prefabs/player.tscn" id="1_m4cts"]
-[ext_resource type="PackedScene" uid="uid://oieb1o1vvaaf" path="res://assets/scenes/levels/district_0.tscn" id="2_yk4wf"]
-[ext_resource type="Material" uid="uid://cr8yf6r3utjih" path="res://assets/vfx/shaders/water/water_materials/water_mat.tres" id="10_us6bq"]
-
-[sub_resource type="PlaneMesh" id="PlaneMesh_kd6iw"]
-size = Vector2(1500, 1500)
-subdivide_width = 500
-subdivide_depth = 500
-
-[node name="QuantumIsland" type="Node3D"]
-
-[node name="PlayerController" parent="." instance=ExtResource("1_m4cts")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
-
-[node name="Terrain" type="Node3D" parent="."]
-
-[node name="District0" parent="Terrain" instance=ExtResource("2_yk4wf")]
-
-[node name="Ocean" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -28.834, 0)
-mesh = SubResource("PlaneMesh_kd6iw")
-surface_material_override/0 = ExtResource("10_us6bq")
+version https://git-lfs.github.com/spec/v1
+oid sha256:79b8b121f3e3c7c609dfb6b536f3aad3e504e2f9a3721b60fb943475041b1ea3
+size 1096

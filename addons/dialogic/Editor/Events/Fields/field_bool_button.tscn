@@ -1,13 +1,3 @@
-[gd_scene load_steps=2 format=3 uid="uid://iypxcctv080u"]
-
-[ext_resource type="Script" uid="uid://w85h566h6tpf" path="res://addons/dialogic/Editor/Events/Fields/field_bool_button.gd" id="1_t1n1f"]
-
-[node name="Field_BoolButton" type="Button"]
-theme_override_colors/icon_normal_color = Color(0, 0, 0, 1)
-theme_override_colors/icon_pressed_color = Color(0, 0, 0, 1)
-theme_override_colors/icon_hover_color = Color(0, 0, 0, 1)
-theme_override_colors/icon_hover_pressed_color = Color(0, 0, 0, 1)
-theme_override_colors/icon_focus_color = Color(0, 0, 0, 1)
-toggle_mode = true
-flat = true
-script = ExtResource("1_t1n1f")
+version https://git-lfs.github.com/spec/v1
+oid sha256:153a61d56c812ab503e3d89a75c1e1631e843f20db6dd1240a43a44f64ae12a0
+size 612

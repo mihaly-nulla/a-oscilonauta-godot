@@ -1,15 +1,3 @@
-[gd_scene load_steps=4 format=3 uid="uid://vg7y84sweebr"]
-
-[ext_resource type="PackedScene" uid="uid://bvp17t75qhbme" path="res://assets/scripts/general_systems/interaction_system/frequency_interaction/entity/interactables/water_wave_sphere/entity_water_wave_object.tscn" id="1_fggf8"]
-[ext_resource type="Material" uid="uid://cr8yf6r3utjih" path="res://assets/vfx/shaders/water/water_materials/water_mat.tres" id="2_vcyn7"]
-
-[sub_resource type="PlaneMesh" id="PlaneMesh_pgj2o"]
-
-[node name="WaterController" type="Node3D"]
-
-[node name="EntityWaterWaveObject" parent="." node_paths=PackedStringArray("water_plane") instance=ExtResource("1_fggf8")]
-water_plane = NodePath("../WaterPlane")
-
-[node name="WaterPlane" type="MeshInstance3D" parent="."]
-mesh = SubResource("PlaneMesh_pgj2o")
-surface_material_override/0 = ExtResource("2_vcyn7")
+version https://git-lfs.github.com/spec/v1
+oid sha256:cc32031458cdc102c98bf7796f5837e3acd3b2d4220d64b4751beae09aae24b3
+size 838

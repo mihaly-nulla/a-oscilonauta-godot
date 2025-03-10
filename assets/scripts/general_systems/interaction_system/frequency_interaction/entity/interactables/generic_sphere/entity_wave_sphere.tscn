@@ -1,26 +1,3 @@
-[gd_scene load_steps=6 format=3 uid="uid://cenkdih4o3meq"]
-
-[ext_resource type="PackedScene" uid="uid://b4gpbtay41s4n" path="res://assets/scripts/general_systems/interaction_system/frequency_interaction/entity/interactables/enity_wave_object.tscn" id="1_5oqyk"]
-[ext_resource type="Script" uid="uid://bqe77eh3dknxk" path="res://assets/scripts/general_systems/interaction_system/frequency_interaction/entity/interactables/generic_sphere/entity_wave_sphere.gd" id="2_tdtd5"]
-[ext_resource type="Material" uid="uid://c0e2p1yk0qelp" path="res://assets/vfx/shaders/frequency/wavy_materials/empty_wave_material.tres" id="3_y175a"]
-
-[sub_resource type="SphereMesh" id="SphereMesh_koats"]
-material = ExtResource("3_y175a")
-
-[sub_resource type="SphereShape3D" id="SphereShape3D_e855v"]
-
-[node name="EnityWaveSphere" instance=ExtResource("1_5oqyk")]
-script = ExtResource("2_tdtd5")
-
-[node name="ObjectMesh" parent="." index="2"]
-mesh = SubResource("SphereMesh_koats")
-surface_material_override/0 = ExtResource("3_y175a")
-
-[node name="CollisionComponent" parent="WaveInteractableComponent" index="0"]
-shape = SubResource("SphereShape3D_e855v")
-
-[connection signal="_frequency_interacted_" from="WaveInteractableComponent" to="." method="_on_wave_pulse_frequency_interacted"]
-
-[editable path="FrequencyComponent"]
-[editable path="AmplitudeComponent"]
-[editable path="WaveInteractableComponent"]
+version https://git-lfs.github.com/spec/v1
+oid sha256:d0dbe7c0c776421ad31b8719f3ca69b9f0a5a8bb2de5024196d0984df4d0386a
+size 1383
