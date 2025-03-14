@@ -18,20 +18,27 @@ config/icon="res://icon.svg"
 [autoload]
 
 Dialogic="*res://addons/dialogic/Core/DialogicGameHandler.gd"
-Pause="*res://assets/scripts/global_logic/pause.gd"
+Pause="*res://assets/systems/global_logic/pause.gd"
 
 [dialogic]
 
 directories/dch_directory={
-"Atlas": "res://assets/UI/Dialogue/Atlas/Atlas.dch",
+"atlas": "res://assets/systems/dialogic_system/atlas/atlas.dch",
 "unit_test_character": "res://Tests/Resources/unit_test_character.dch"
 }
 directories/dtl_directory={
-"Dialogue/atlas_menu": "res://assets/UI/Dialogue/atlas_menu.dtl",
-"atlas_menu": "res://assets/UI/Dialogue/Atlas/atlas_menu.dtl"
+"about_the_archipelago": "res://assets/systems/dialogic_system/atlas/timelines/questions/quantum/about_the_archipelago.dtl",
+"about_the_grandma": "res://assets/systems/dialogic_system/atlas/timelines/questions/grandma/about_the_grandma.dtl",
+"about_the_islands": "res://assets/systems/dialogic_system/atlas/timelines/questions/quantum/about_the_islands.dtl",
+"questions": "res://assets/systems/dialogic_system/atlas/timelines/questions/questions.dtl",
+"talk_menu": "res://assets/systems/dialogic_system/atlas/timelines/talk_menu.dtl"
 }
 glossary/default_case_sensitive=true
 variables={
+"CONDITIONAL_KNOWLEDGE": {
+"met_with_atlas_creator": false,
+"met_with_sonia": false
+},
 "GENERATIVE_ATLAS": {
 "prompt": "",
 "response": "Eu acho que num vou conseguir te responder por agora. Tô muito cansado"
@@ -57,8 +64,8 @@ choices/reveal_by_input=false
 save/autosave_delay=60.0
 save/encryption_on_exports_only=true
 text/autopauses={}
-layout/style_list=[]
-layout/default_style="Default"
+layout/style_list=["res://assets/UI/dialogue/test_style.tres"]
+layout/default_style="res://assets/UI/dialogue/test_style.tres"
 
 [dotnet]
 
@@ -67,6 +74,10 @@ project/assembly_name="A Oscilonauta"
 [editor_plugins]
 
 enabled=PackedStringArray("res://addons/dialogic/plugin.cfg", "res://addons/floatable_body/plugin.cfg", "res://addons/godot_landscaper/plugin.cfg", "res://addons/path2dslider/plugin.cfg", "res://addons/terrain_3d/plugin.cfg")
+
+[filesystem]
+
+import/blender/enabled=false
 
 [input]
 
@@ -136,6 +147,10 @@ dialogic_default_action={
 , Object(InputEventJoypadButton,"resource_local_to_scene":false,"resource_name":"","device":0,"button_index":0,"pressure":0.0,"pressed":false,"script":null)
 ]
 }
+
+[inventory_editor]
+
+inventories_split_offset=343
 
 [layer_names]
 

@@ -1,0 +1,7 @@
+atlas: Oi Astra, cê tá boa? Como posso te ajudar hoje?
+- Eu quero te perguntar uma coisa!
+	jump questions/
+- Obrigado Atlas! (Sair)
+	atlas: Qualquer coisa eu tô aqui, tá bão?
+	[signal arg="quit"]
+	[end_timeline]

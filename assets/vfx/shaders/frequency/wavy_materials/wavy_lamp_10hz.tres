@@ -1,16 +1,16 @@
 [gd_resource type="ShaderMaterial" load_steps=3 format=3 uid="uid://c3pm1eu06w0d"]
 
-[ext_resource type="Shader" path="res://assets/vfx/shaders/frequency/frequency_resonance.gdshader" id="1_npg2n"]
+[ext_resource type="Shader" uid="uid://8s8uqowcm3e8" path="res://assets/vfx/shaders/frequency/frequency_resonance.gdshader" id="1_npg2n"]
 [ext_resource type="Texture2D" uid="uid://b26wstssiu6w6" path="res://assets/vfx/textures/obj_wave_shader_texture.tres" id="2_xinqv"]
 
 [resource]
 render_priority = 0
 shader = ExtResource("1_npg2n")
 shader_parameter/wave_color = Color(2.35841e-06, 0.692841, 0.143527, 1)
-shader_parameter/effect_roughness = null
+shader_parameter/shader_texture = ExtResource("2_xinqv")
+shader_parameter/effect_roughness = 0.0
 shader_parameter/uv_scale = Vector3(1, 1, 1)
 shader_parameter/uv_offset = Vector3(1, 1, 1)
 shader_parameter/frequency = 1.0
 shader_parameter/amplitude = 0.1
 shader_parameter/vibrate = true
-shader_parameter/shader_texture = ExtResource("2_xinqv")

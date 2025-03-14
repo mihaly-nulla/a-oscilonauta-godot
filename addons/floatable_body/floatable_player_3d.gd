@@ -6,6 +6,7 @@ class_name FloatablePlayer3D
 @export var move_speed := 10.0
 @export var rotate_speed := 10.0
 @onready var fluid_interactor := FluidInteractor3D.new()
+var on_fluid : bool = false
 
 
 func _ready():
@@ -29,16 +30,16 @@ func _physics_process(delta: float) -> void:
 	
 	var camera = get_viewport().get_camera_3d()
 	var move_direction := Vector3.ZERO
-	if Input.is_action_pressed("ui_left"):
-		move_direction -= camera.basis.x
-	if Input.is_action_pressed("ui_right"):
-		move_direction += camera.basis.x
-	if Input.is_action_pressed("ui_up"):
-		move_direction -= camera.basis.z
-	if Input.is_action_pressed("ui_down"):
-		move_direction += camera.basis.z
-	if Input.is_action_just_pressed("ui_accept"):
-		velocity += Vector3.UP * 5
+	#if Input.is_action_pressed("ui_left"):
+	#	move_direction -= camera.basis.x
+	#if Input.is_action_pressed("ui_right"):
+	#	move_direction += camera.basis.x
+	#if Input.is_action_pressed("ui_up"):
+	#	move_direction -= camera.basis.z
+	#if Input.is_action_pressed("ui_down"):
+	#	move_direction += camera.basis.z
+	#if Input.is_action_just_pressed("ui_accept"):
+	#	velocity += Vector3.UP * 5
 	
 	if not move_direction.is_zero_approx():
 		move_direction.y = 0.0
@@ -51,7 +52,9 @@ func _physics_process(delta: float) -> void:
 
 func fluid_area_enter(area: FluidArea3D) -> void:
 	fluid_interactor.fluid_area_enter(area)
+	on_fluid = true
 
 
 func fluid_area_exit(area: FluidArea3D) -> void:
 	fluid_interactor.fluid_area_exit(area)
+	on_fluid = false

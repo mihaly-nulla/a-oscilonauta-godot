@@ -1,7 +1,0 @@
-[gd_resource type="Resource" script_class="GenerativeData" load_steps=2 format=3 uid="uid://boj7p0w6pjdfj"]
-
-[ext_resource type="Script" uid="uid://bsticmlhvq0px" path="res://assets/scripts/general_systems/generative_npc_system/components/generative_data.gd" id="1_r5ds8"]
-
-[resource]
-script = ExtResource("1_r5ds8")
-data_list = PackedStringArray()

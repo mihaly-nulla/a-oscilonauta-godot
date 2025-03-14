@@ -27,13 +27,14 @@ func _physics_process(delta: float) -> void:
 	time += delta
 
 
-func body_enter(body: PhysicsBody3D) -> void:
-	if body.has_method("fluid_area_enter"):
+func body_enter(body) -> void:
+	if body is PhysicsBody3D and body.has_method("fluid_area_enter"):
+		print("Entrou")
 		body.fluid_area_enter(self)
 
 
-func body_exit(body: PhysicsBody3D) -> void:
-	if body.has_method("fluid_area_exit"):
+func body_exit(body) -> void:
+	if body is PhysicsBody3D and body.has_method("fluid_area_exit"):
 		body.fluid_area_exit(self)
 
 

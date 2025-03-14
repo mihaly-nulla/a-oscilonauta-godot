@@ -65,6 +65,7 @@ uniform vec2 wave_amplitude= vec2(12.0, 12.0);
 uniform vec2 time_factor = vec2(1.0, 2.0);
 uniform vec2 waves_wind_direction = vec2(1.0, 2.0);
 uniform float waves_wind_influency = 0.1;
+uniform float wave_time = 0.0;
 /********************************************************/
 varying float height;
 varying vec3 world_position;
@@ -91,14 +92,15 @@ float edge_detection(float depth) {
 }
 
 void vertex() {
-	float time = TIME * time_scale;
+	//float time = TIME * time_scale;
 	world_position = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 
 	vec2 sample_uv = (world_position.xz * normal_scale_factor) / noise_frequency; //Variável que armazena informações dos vértices
-	sample_uv += normalize(waves_wind_direction) * time;
+	sample_uv += normalize(waves_wind_direction) * (wave_time * time_scale);
 
 	height = texture(normalmap, sample_uv).r;
 	if(is_not_water_plane) {
+		float time = TIME * time_scale;
 		VERTEX += NORMAL * noise_amplitude *
 			texture(noise_texture_1,
 					vec2(UV.x * horizontal_frequency + spin * (time /2.0),

@@ -1,0 +1,13 @@
+atlas: Bão minha amiga, vou tentar te ajudar, mas minha memória num tá lá essas coisas esses dias. Qual é a sua dúvida?
+- Posso conversar com você?
+	atlas: Claro, sou todo ouvidos!
+	atlas: Se bem que eu acho que meu mestre num me fez com orelhas...
+	[text_input text="" var="GENERATIVE_ATLAS.prompt"]
+	atlas: Deixa eu só pensar um cadinho...
+	[signal arg="{GENERATIVE_ATLAS.prompt}"]
+	[wait time="5.0" hide_text="false"]
+	atlas: {GENERATIVE_ATLAS.response}
+- Você pode me falar um pouco mais sobre Quantum?
+	jump about_the_archipelago/
+- O quê você pode me dizer sobre  a minha avó?
+jump talk_menu/
