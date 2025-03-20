@@ -8,7 +8,7 @@ extends RigidBody3D
 @export var water : MeshInstance3D = null
 
 @export var submerged := false
-@export var damping_factor : float = 0.05
+@export var damping_factor : float = 0.5
 
 var float_linear_velocity
 var float_angular_velocity
