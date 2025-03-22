@@ -7,7 +7,6 @@ class_name SceneLandscaper
 
 ## Project save/load data. Do not use. Do not delete. Do not replace. Use the "Landscaper" UI Dock
 @export var project:ProjectLandscaper
-
 # When the scene or the editor is closed, this variable will be automatically reseted to false
 # Altough you could say the same for any other non-export variable, it's good to be explicit
 var updated:bool = false
@@ -48,7 +47,10 @@ func update_terrain():
 		terrain_mesh = ArrayMesh.new()
 	if not terrain.material_override:
 		terrain.material_override = StandardMaterial3D.new()
-		terrain.material_override.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		#terrain.material_override.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		terrain.material_override.shading_mode = BaseMaterial3D.SHADING_MODE_PER_PIXEL
+		terrain.material_override.diffuse_mode = BaseMaterial3D.DIFFUSE_TOON
+		terrain.material_override.specular_mode = BaseMaterial3D.SPECULAR_TOON
 	if not collider.shape:
 		collider.shape = HeightMapShape3D.new()
 		collider.hide()
@@ -107,6 +109,3 @@ func update_grass_texture():
 	
 	var world_position = -resolution * offset / texure_size
 	grass_mesh.material.set_shader_parameter( "world_position", world_position )
-
-
-

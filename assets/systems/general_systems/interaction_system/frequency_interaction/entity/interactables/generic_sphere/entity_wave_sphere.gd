@@ -17,6 +17,13 @@ func _ready():
 func _process(delta):
 	pass
 
+func get_frequency_component():
+	if has_node("FrequencyComponent"):
+		return get_node("FrequencyComponent")
+		
+func get_amplitude_component():
+	if has_node("AmplitudeComponent"):
+		return get_node("AmplitudeComponent")
 
 func _on_wave_pulse_frequency_interacted(frequency, amplitude):
 	print("Interagido")

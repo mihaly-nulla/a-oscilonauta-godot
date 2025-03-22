@@ -24,6 +24,7 @@ uniform sampler2D color_gradient;
 uniform sampler2D fresnel_gradient;
 
 uniform bool has_albedo_texture = false;
+uniform bool use_hdr = true;
 
 float fresnel(float amount, vec3 normal, vec3 view) {
 	return pow((1.0 - clamp(dot(normalize(normal), normalize(view)), 0.0, 1.0)), amount);
@@ -57,5 +58,10 @@ void light() {
 	float dotpoint = clamp(dot(NORMAL, LIGHT), -0.9, 0.9);
 	float sample = clamp((dotpoint + 1.0) * ATTENUATION / 2.1, 0.05, 0.95);
 	vec4 shaded = texture(color_gradient, vec2(sample, 0.0));
-	DIFFUSE_LIGHT += (shaded.rgb * LIGHT_COLOR);
+	if(use_hdr){
+		DIFFUSE_LIGHT += shaded.rgb * LIGHT_COLOR;
+	} else{
+		DIFFUSE_LIGHT += clamp((shaded.rgb * LIGHT_COLOR), 0.0, 1.0);
+	}
+	//DIFFUSE_LIGHT += clamp((shaded.rgb * LIGHT_COLOR), 0.0, 1.0);
 }

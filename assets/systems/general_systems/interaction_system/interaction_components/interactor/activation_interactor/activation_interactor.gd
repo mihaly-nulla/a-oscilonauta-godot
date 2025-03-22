@@ -19,9 +19,16 @@ func _physics_process(delta):
 
 		
 func _process(delta):
-	if not already_tried_to_activate:
-		if oscilating_object.oscilating and light.visible:
+	if oscilating_object:
+		if light.visible and not already_tried_to_activate:
 			if cached_closest:
 				already_tried_to_activate = true
 				interact(cached_closest)
+		elif not light.visible:
+			already_tried_to_activate = false
+	#if not already_tried_to_activate:
+		#if oscilating_object.oscilating and light.visible:
+			#if cached_closest:
+				#already_tried_to_activate = true
+				#interact(cached_closest)
 		

@@ -73,7 +73,7 @@ project/assembly_name="A Oscilonauta"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/dialogic/plugin.cfg", "res://addons/floatable_body/plugin.cfg", "res://addons/godot_landscaper/plugin.cfg", "res://addons/path2dslider/plugin.cfg", "res://addons/terrain_3d/plugin.cfg")
+enabled=PackedStringArray("res://addons/csgtomesh/plugin.cfg", "res://addons/dialogic/plugin.cfg", "res://addons/dreadpon.spatial_gardener/plugin.cfg", "res://addons/floatable_body/plugin.cfg", "res://addons/godot_landscaper/plugin.cfg", "res://addons/path2dslider/plugin.cfg", "res://addons/terrain_3d/plugin.cfg")
 
 [filesystem]
 
@@ -155,6 +155,10 @@ inventories_split_offset=343
 [layer_names]
 
 3d_physics/layer_2="interactable"
+
+[rendering]
+
+occlusion_culling/use_occlusion_culling=true
 
 [shader_globals]
 
