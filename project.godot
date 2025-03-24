@@ -156,8 +156,13 @@ inventories_split_offset=343
 
 3d_physics/layer_2="interactable"
 
+[physics]
+
+3d/run_on_separate_thread=true
+
 [rendering]
 
+global_illumination/gi/use_half_resolution=true
 occlusion_culling/use_occlusion_culling=true
 
 [shader_globals]
