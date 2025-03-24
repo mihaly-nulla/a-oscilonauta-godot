@@ -1,16 +1,16 @@
-[gd_resource type="ArrayMesh" load_steps=7 format=4 uid="uid://chs8pcldqa4xx"]
+[gd_resource type="ArrayMesh" load_steps=7 format=4 uid="uid://bupb6ybcpo2u8"]
 
-[ext_resource type="Material" uid="uid://csgyyydn3irbu" path="res://assets/vfx/shaders/cel_shading/cel_shading_materials/old_brick/old_brick.tres" id="1_rg0da"]
-[ext_resource type="Shader" uid="uid://kgteg3g6ojb7" path="res://assets/vfx/shaders/cel_shading/cel_shading.gdshader" id="2_b2s8u"]
-[ext_resource type="Texture2D" uid="uid://bxqwvbsq1bboc" path="res://assets/vfx/textures/cel_shading_color_grad.tres" id="3_wqp17"]
-[ext_resource type="Texture2D" uid="uid://dkdimcnfossv3" path="res://assets/vfx/textures/cel_shading_fresnel_grad.tres" id="4_1vivl"]
-[ext_resource type="Texture2D" uid="uid://dceh82quhsptr" path="res://assets/vfx/textures/wall/old_bricks/harshbricks-albedo.png" id="5_naies"]
+[ext_resource type="Material" uid="uid://csgyyydn3irbu" path="res://assets/vfx/shaders/cel_shading/cel_shading_materials/old_brick/old_brick.tres" id="1_u526g"]
+[ext_resource type="Shader" uid="uid://kgteg3g6ojb7" path="res://assets/vfx/shaders/cel_shading/cel_shading.gdshader" id="2_om63u"]
+[ext_resource type="Texture2D" uid="uid://bxqwvbsq1bboc" path="res://assets/vfx/textures/cel_shading_color_grad.tres" id="3_k2ap2"]
+[ext_resource type="Texture2D" uid="uid://dkdimcnfossv3" path="res://assets/vfx/textures/cel_shading_fresnel_grad.tres" id="4_k38pr"]
+[ext_resource type="Texture2D" uid="uid://dceh82quhsptr" path="res://assets/vfx/textures/wall/old_bricks/harshbricks-albedo.png" id="5_x3etw"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_fpp7o"]
 render_priority = 0
-shader = ExtResource("2_b2s8u")
+shader = ExtResource("2_om63u")
 shader_parameter/albedo = Color(1, 1, 1, 1)
-shader_parameter/texture_albedo = ExtResource("5_naies")
+shader_parameter/texture_albedo = ExtResource("5_x3etw")
 shader_parameter/point_size = 0.0
 shader_parameter/roughness = 1.0
 shader_parameter/metallic_texture_channel = Vector4(1, 0, 0, 0)
@@ -20,8 +20,8 @@ shader_parameter/uv1_scale = Vector3(0, 0, 0)
 shader_parameter/uv1_offset = Vector3(0, 0, 0)
 shader_parameter/uv2_scale = Vector3(1, 1, 1)
 shader_parameter/uv2_offset = Vector3(0, 0, 0)
-shader_parameter/color_gradient = ExtResource("3_wqp17")
-shader_parameter/fresnel_gradient = ExtResource("4_1vivl")
+shader_parameter/color_gradient = ExtResource("3_k2ap2")
+shader_parameter/fresnel_gradient = ExtResource("4_k38pr")
 shader_parameter/has_albedo_texture = true
 shader_parameter/use_hdr = false
 
@@ -32,7 +32,7 @@ _surfaces = [{
 "format": 34359742487,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAwAEAAUABgAHAAgACQAKAAsABQAMAAMADQAOAA8AAgAQAAAACAARAAYADwASAA0AEwAUABUACwAWAAkAFQAXABMA"),
-"material": ExtResource("1_rg0da"),
+"material": ExtResource("1_u526g"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 24,
