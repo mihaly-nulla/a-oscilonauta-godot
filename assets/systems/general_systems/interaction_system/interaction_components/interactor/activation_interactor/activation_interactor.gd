@@ -26,6 +26,8 @@ func _process(delta):
 				interact(cached_closest)
 		elif not light.visible:
 			already_tried_to_activate = false
+			if cached_closest:
+				cancel_interaction(cached_closest)
 	#if not already_tried_to_activate:
 		#if oscilating_object.oscilating and light.visible:
 			#if cached_closest:

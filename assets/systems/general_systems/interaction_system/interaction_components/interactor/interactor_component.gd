@@ -13,6 +13,9 @@ func focus(interactable : InteractableComponent) -> void:
 func unfocus(interactable : InteractableComponent) -> void:
 	interactable._off_area_.emit(self)
 	
+func cancel_interaction(interactable : InteractableComponent) -> void:
+	interactable._cancel_interaction_.emit(self)
+	
 func get_closest_interactable_object() -> InteractableComponent:
 	var list : Array[Area3D] = get_overlapping_areas()
 	var distance : float

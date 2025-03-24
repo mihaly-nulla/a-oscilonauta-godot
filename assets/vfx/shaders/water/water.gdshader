@@ -101,7 +101,7 @@ void vertex() {
 	} else {
 		sample_uv += normalize(waves_wind_direction) * time;
 	}
-	
+
 
 	height = texture(normalmap, sample_uv).r;
 	if(is_not_water_plane) {
