@@ -1,0 +1,15 @@
+set {HYPERCONDUCTOR_POIS.visited_guardhouse} = true
+if {HYPERCONDUCTOR_POIS.visited_gate} == true and {HYPERCONDUCTOR_POIS.visited_guardhouse} == true:
+	atlas: Chegamo! Que nem eu falei, aquela lamparina do portão não tava vibrano junto com nada, né? É que essa daqui tá desligada! É por isso que não tava ressoando!
+	atlas: E olhando aqui em volta, achei essa tabelinha! Acho que são os número certin pra fazê as lamparina vibrá junto, sabe? As frequência pra ressoá com elas! A gente pode usá o meu Indutor de Ondas pra isso!
+	atlas: Verde\: Azul - Vermelho\
+Azul\: 3 * Vermelho\
+Vermelho \: 5
+else:
+	atlas: Uai, chegamo numa guarita, e tem um hipercondutor ali paradão, sem vibrá! Acho que é melhor a gente seguí a estradinha um pouco mais, né?
+	atlas: Mas olhando aqui em volta, achei essa tabelinha! Acho que são os número certin pra fazê as lamparina vibrá, sabe? As frequência pra ressoá com elas! A gente pode usá o meu Indutor de Ondas pra isso!
+	atlas: Verde\: Azul - Vermelho\
+Azul\: 3 * Vermelho\
+Vermelho \: 5
+	atlas: Vamo andá mais um poquin pra ver se achamo alguma entrada.
+[end_timeline]

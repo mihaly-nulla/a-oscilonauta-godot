@@ -64,6 +64,9 @@ func _physics_process(delta):
 		#player.velocity = Vector3(velocity_vector.x, 0, velocity_vector.z)
 		
 	mesh_root.rotation.y = lerp_angle(mesh_root.rotation.y, atan2(isometric_vector.x, isometric_vector.z), rotation_speed * delta)
+	if Pause.paused:
+		player.velocity = Vector3.ZERO
+		
 	player.move_and_slide()
 	
 func update_animation_parameters():

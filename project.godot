@@ -30,6 +30,11 @@ directories/dtl_directory={
 "about_the_archipelago": "res://assets/systems/dialogic_system/atlas/timelines/questions/quantum/about_the_archipelago.dtl",
 "about_the_grandma": "res://assets/systems/dialogic_system/atlas/timelines/questions/grandma/about_the_grandma.dtl",
 "about_the_islands": "res://assets/systems/dialogic_system/atlas/timelines/questions/quantum/about_the_islands.dtl",
+"found_gate": "res://assets/systems/dialogic_system/atlas/timelines/checkpoints/hyperconductor_lab/on_found_gate_first_time/found_gate.dtl",
+"found_guardhouse": "res://assets/systems/dialogic_system/atlas/timelines/checkpoints/hyperconductor_lab/on_found_guardhouse/found_guardhouse.dtl",
+"found_hyperconductor_generator": "res://assets/systems/dialogic_system/atlas/timelines/checkpoints/hyperconductor_lab/on_found_generator/found_hyperconductor_generator.dtl",
+"on_entered_region": "res://assets/systems/dialogic_system/atlas/timelines/checkpoints/hyperconductor_lab/entered_region/on_entered_region.dtl",
+"opened_the_gate": "res://assets/systems/dialogic_system/atlas/timelines/checkpoints/hyperconductor_lab/on_found_guardhouse/opened_the_gate.dtl",
 "questions": "res://assets/systems/dialogic_system/atlas/timelines/questions/questions.dtl",
 "talk_menu": "res://assets/systems/dialogic_system/atlas/timelines/talk_menu.dtl"
 }
@@ -42,6 +47,11 @@ variables={
 "GENERATIVE_ATLAS": {
 "prompt": "",
 "response": "Eu acho que num vou conseguir te responder por agora. Tô muito cansado"
+},
+"HYPERCONDUCTOR_POIS": {
+"visited_gate": false,
+"visited_guardhouse": false,
+"visited_hyperconductor": false
 }
 }
 extensions_folder="res://addons/dialogic_additions"
@@ -64,7 +74,7 @@ choices/reveal_by_input=false
 save/autosave_delay=60.0
 save/encryption_on_exports_only=true
 text/autopauses={}
-layout/style_list=["res://assets/UI/dialogue/test_style.tres"]
+layout/style_list=["res://assets/UI/dialogue/test_style.tres", "res://assets/UI/dialogue/styles/text_bubble_default/default_bubble.tres", "res://assets/UI/dialogue/styles/tiny_portrait_default/tiny_portrait.tres"]
 layout/default_style="res://assets/UI/dialogue/test_style.tres"
 
 [dotnet]
@@ -136,6 +146,11 @@ wave_pulse={
 speak_atlas={
 "deadzone": 0.5,
 "events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":67,"key_label":0,"unicode":99,"location":0,"echo":false,"script":null)
+]
+}
+configure_pulse={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":80,"key_label":0,"unicode":112,"location":0,"echo":false,"script":null)
 ]
 }
 dialogic_default_action={

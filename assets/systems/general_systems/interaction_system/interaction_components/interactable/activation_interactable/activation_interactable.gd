@@ -59,12 +59,17 @@ func _process(delta):
 		if activation_type == 1:
 			should_activate = true
 		if activation_type == 3:
-			#create_current_activated_list()
-			#print("Lista atual:", current_value_list)
-			#print("Ordem:", order)
+			current_value_list = current_value_list.filter(
+				func(element):
+					return element != null
+			)
+			print("Lista atual:", current_value_list)
+			print("Ordem:", order)
 			if current_value_list == order:
 				should_activate = true
 			clear_lists()
+			print("Lista atual:", current_value_list)
+			print("Ordem:", order)
 	
 	if should_activate and not activated:
 		animation_player.play("activation")

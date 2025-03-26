@@ -1,6 +1,6 @@
 [gd_resource type="Environment" load_steps=3 format=3 uid="uid://djqlc7deci7c6"]
 
-[ext_resource type="Material" uid="uid://dp46s1ve43yhf" path="res://assets/vfx/shaders/sky/sky_materials/sky_shader.tres" id="1_h7mmb"]
+[ext_resource type="Material" uid="uid://dp46s1ve43yhf" path="res://assets/vfx/shaders/vertex/sky/sky_materials/sky_shader.tres" id="1_h7mmb"]
 
 [sub_resource type="Sky" id="Sky_ii8cu"]
 sky_material = ExtResource("1_h7mmb")

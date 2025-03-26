@@ -1,0 +1,21 @@
+set {HYPERCONDUCTOR_POIS.visited_gate} = true
+atlas: Bão, eu falei que a gente ia achá uma entrada, né? Mas não imaginei que ia tá tudo trancado!
+atlas: E ocê tá vendo aquela bolona preta ali? Aquilo é um hipercondutor ligado, só que parece que ele não tá ressoano com nada!
+atlas: Só que eu achei uma plaquinha aqui no muro! Ela diz que se a bolona preta tiver ligada e o portão trancado, é só a gente procurar o guardinha lá na guarita. Ele abre o portão pra gente!
+if {HYPERCONDUCTOR_POIS.visited_guardhouse} != true:
+	atlas: Mas faz tanto tempo que num sei se vai ter alguém lá, né?
+else:
+	atlas: Mas num tinha ninguém lá, né?
+atlas: Vamo lá?
+- Tudo bem, mas como assim ressoando? Você pode me explicar, Atlas?
+	atlas: Uai, sô, é assim ó\: imagina dois galhos de árvore balançanu no vento. Se um balança num ritmo certin, o outro começa a balançar junto!
+	atlas: É que as ondinhas do balanço de um bate no outro, e aí eles se juntam, sabe? Tipo dois vioin tocando a mesma moda, o som fica mais bão!
+	atlas: Isso acontece com tudo que vibra\: água, ar, inté com as minhas corda! Se a gente acha o ritmo certin, a vibração cresce, e aí... ressonância!
+- Vamos sim!
+	atlas: Então simbora!
+if {HYPERCONDUCTOR_POIS.visited_guardhouse} == false:
+	- Onde fica essa guarita?
+		atlas: Acho que é só seguí aquela estradinha ali na esquerda, sabe? Aquela que a gente passou vindo pra cá.
+else:
+	atlas: Vamo lá ligar essa lamparina e deixá tudo brilhano, que nem acendê as luzes da cidade pra fazê a festa!
+[end_timeline]

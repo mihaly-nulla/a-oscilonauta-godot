@@ -1,6 +1,6 @@
 [gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://brnap1w8lnrfb"]
 
-[ext_resource type="Shader" uid="uid://blvly5teavugn" path="res://assets/vfx/shaders/dissolve/transparency.gdshader" id="1_ofck6"]
+[ext_resource type="Shader" uid="uid://blvly5teavugn" path="res://assets/vfx/shaders/vertex/dissolve/transparency.gdshader" id="1_ofck6"]
 
 [resource]
 render_priority = 0

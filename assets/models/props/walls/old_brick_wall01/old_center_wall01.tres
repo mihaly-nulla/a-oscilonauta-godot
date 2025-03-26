@@ -1,7 +1,7 @@
 [gd_resource type="ArrayMesh" load_steps=8 format=4 uid="uid://p1jb2diu34f0"]
 
-[ext_resource type="Material" uid="uid://csgyyydn3irbu" path="res://assets/vfx/shaders/cel_shading/cel_shading_materials/old_brick/old_brick.tres" id="1_7fpjk"]
-[ext_resource type="Shader" uid="uid://kgteg3g6ojb7" path="res://assets/vfx/shaders/cel_shading/cel_shading.gdshader" id="2_d3m5n"]
+[ext_resource type="Material" uid="uid://csgyyydn3irbu" path="res://assets/vfx/shaders/vertex/cel_shading/cel_shading_materials/old_brick/old_brick.tres" id="1_7fpjk"]
+[ext_resource type="Shader" uid="uid://kgteg3g6ojb7" path="res://assets/vfx/shaders/vertex/cel_shading/cel_shading.gdshader" id="2_d3m5n"]
 [ext_resource type="Texture2D" uid="uid://bxqwvbsq1bboc" path="res://assets/vfx/textures/cel_shading_color_grad.tres" id="3_nr7fh"]
 [ext_resource type="Texture2D" uid="uid://dkdimcnfossv3" path="res://assets/vfx/textures/cel_shading_fresnel_grad.tres" id="4_qtf4e"]
 [ext_resource type="Texture2D" uid="uid://dceh82quhsptr" path="res://assets/vfx/textures/wall/old_bricks/harshbricks-albedo.png" id="5_ytfdj"]

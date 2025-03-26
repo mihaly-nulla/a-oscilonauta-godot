@@ -15,7 +15,7 @@ atlas: Sem pobrema! O quê ocê quer saber sobre Quantum?
 		atlas: E, se num tô enganado, os pesquisador das quatro ilhas acredita que o arquipélago tá passando por uns fenômeno quântico bem estranho, tudo por causa desse negócio.
 		atlas: Os pesquisador daqui, tipo a sua avó e o meu mestre, pensaro na ideia de construir os Zoio do Mundo pra tentar descobri de onde veio esse troço e se tem alguma coisa lá fora que explica esses fenômeno.
 		- O que afinal é o Olho do Mundo?
-			atlas: Então Astra, o Zoio do Mundo é um elevador espacial enorme, construído bem no lugar onde aconteceu a Grande Queda.
+			atlas: Então Mileva, o "Olho do Mundo" é um elevador espacial enorme, construído bem no lugar onde aconteceu a Grande Queda.
 			atlas: E o projeto funciona com a energia residual que sobrou do impacto. Aliás, reutilizar essa energia foi uma ideia da sua avó! Bacana demais, né não?
 			atlas: Mas basicamente, lá na ponta do elevador tem um observatório sô, onde o grupo de cientistas daqui fazia uma série de experimentos com ondas, para entender de onde veio esse trem que caiu aqui em Quantum.
 			if {CONDITIONAL_KNOWLEDGE.met_with_atlas_creator} != true:

@@ -13,3 +13,6 @@ func increment_by_5() -> void:
 func decrement_by_5() -> void:
 	frequency-=5
 	print(frequency)
+	
+func set_frequency(updated_frequency : float) -> void:
+	frequency = updated_frequency

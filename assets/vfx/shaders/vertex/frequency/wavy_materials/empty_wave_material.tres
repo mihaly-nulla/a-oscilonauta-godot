@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://c0e2p1yk0qelp"]
+
+[ext_resource type="Shader" uid="uid://8s8uqowcm3e8" path="res://assets/vfx/shaders/vertex/frequency/frequency_resonance.gdshader" id="1_23mjd"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_23mjd")
+shader_parameter/wave_color = Color(0, 0, 0, 1)
+shader_parameter/effect_roughness = 0.0
+shader_parameter/uv_scale = Vector3(1, 1, 1)
+shader_parameter/uv_offset = Vector3(0, 0, 0)
+shader_parameter/frequency = 0.0
+shader_parameter/amplitude = 0.1
+shader_parameter/vibrate = false
