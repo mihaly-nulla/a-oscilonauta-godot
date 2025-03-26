@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="A Oscilonauta"
+config/name="MilevaQuantum"
 run/main_scene="res://assets/scenes/levels/puzzle_solving.tscn"
 config/features=PackedStringArray("4.4", "C#", "Mobile")
 config/icon="res://icon.svg"
