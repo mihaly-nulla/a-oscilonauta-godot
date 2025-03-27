@@ -18,6 +18,7 @@ func cancel_interaction(interactable : InteractableComponent) -> void:
 	
 func get_closest_interactable_object() -> InteractableComponent:
 	var list : Array[Area3D] = get_overlapping_areas()
+	#print("list of areas", list)
 	var distance : float
 	var closest_distance : float = INF
 	var closest : InteractableComponent = null

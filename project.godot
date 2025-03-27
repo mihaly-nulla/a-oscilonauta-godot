@@ -24,6 +24,7 @@ Pause="*res://assets/systems/global_logic/pause.gd"
 
 directories/dch_directory={
 "atlas": "res://assets/systems/dialogic_system/atlas/atlas.dch",
+"mileva": "res://assets/systems/dialogic_system/mileva/mileva.dch",
 "unit_test_character": "res://Tests/Resources/unit_test_character.dch"
 }
 directories/dtl_directory={
@@ -33,9 +34,13 @@ directories/dtl_directory={
 "found_gate": "res://assets/systems/dialogic_system/atlas/timelines/checkpoints/hyperconductor_lab/on_found_gate_first_time/found_gate.dtl",
 "found_guardhouse": "res://assets/systems/dialogic_system/atlas/timelines/checkpoints/hyperconductor_lab/on_found_guardhouse/found_guardhouse.dtl",
 "found_hyperconductor_generator": "res://assets/systems/dialogic_system/atlas/timelines/checkpoints/hyperconductor_lab/on_found_generator/found_hyperconductor_generator.dtl",
+"gate_lamp_tip": "res://assets/systems/dialogic_system/mileva/tips/gate_lamp_tip.dtl",
+"gate_tip": "res://assets/systems/dialogic_system/mileva/tips/gate_tip.dtl",
+"generator_tip": "res://assets/systems/dialogic_system/mileva/tips/generator_tip.dtl",
 "on_entered_region": "res://assets/systems/dialogic_system/atlas/timelines/checkpoints/hyperconductor_lab/entered_region/on_entered_region.dtl",
 "opened_the_gate": "res://assets/systems/dialogic_system/atlas/timelines/checkpoints/hyperconductor_lab/on_found_guardhouse/opened_the_gate.dtl",
 "questions": "res://assets/systems/dialogic_system/atlas/timelines/questions/questions.dtl",
+"spinquartz_tip": "res://assets/systems/dialogic_system/mileva/tips/spinquartz_tip.dtl",
 "talk_menu": "res://assets/systems/dialogic_system/atlas/timelines/talk_menu.dtl"
 }
 glossary/default_case_sensitive=true
@@ -74,7 +79,7 @@ choices/reveal_by_input=false
 save/autosave_delay=60.0
 save/encryption_on_exports_only=true
 text/autopauses={}
-layout/style_list=["res://assets/UI/dialogue/test_style.tres", "res://assets/UI/dialogue/styles/text_bubble_default/default_bubble.tres", "res://assets/UI/dialogue/styles/tiny_portrait_default/tiny_portrait.tres"]
+layout/style_list=["res://assets/UI/dialogue/test_style.tres", "res://assets/UI/dialogue/styles/text_bubble_default/default_bubble.tres", "res://assets/UI/dialogue/styles/v_novel/visual_novel.tres", "res://assets/UI/dialogue/styles/tiny_portrait_default/tiny_portrait.tres"]
 layout/default_style="res://assets/UI/dialogue/test_style.tres"
 
 [dotnet]

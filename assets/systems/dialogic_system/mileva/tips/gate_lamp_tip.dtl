@@ -1,0 +1,5 @@
+mileva: Hmm, essa lâmpada estranha tá vibrando e acesa...
+if {HYPERCONDUCTOR_POIS.visited_guardhouse} == true:
+	mileva: Talvez eu tenha que deixar aquela da guarita igualzinha a essa!
+else:
+	mileva: Deve ter alguma coisa por aqui para conseguir abrir o portão. Talvez outra lâmpada?

@@ -1,6 +1,6 @@
 atlas: Bão minha amiga, vou tentar te ajudar, mas minha memória num tá lá essas coisas esses dias. Qual é a sua dúvida?
 if {HYPERCONDUCTOR_POIS.visited_gate} == true and {HYPERCONDUCTOR_POIS.visited_guardhouse} == true and {HYPERCONDUCTOR_POIS.visited_hyperconductor} == false:
-	- Posso conversar com você?
+	- Posso conversar com você? (IA Generativa)
 		atlas: Claro, sou todo ouvidos!
 		atlas: Se bem que eu acho que meu mestre num me fez com orelhas...
 		[text_input text="" var="GENERATIVE_ATLAS.prompt"]
@@ -16,7 +16,7 @@ if {HYPERCONDUCTOR_POIS.visited_gate} == true and {HYPERCONDUCTOR_POIS.visited_g
 Azul\: 3 * Vermelho\
 Vermelho \: 5
 elif {HYPERCONDUCTOR_POIS.visited_gate} == true and {HYPERCONDUCTOR_POIS.visited_guardhouse} == true and {HYPERCONDUCTOR_POIS.visited_hyperconductor} == true:
-	- Posso conversar com você?
+	- Posso conversar com você? (IA Generativa)
 		atlas: Claro, sou todo ouvidos!
 		atlas: Se bem que eu acho que meu mestre num me fez com orelhas...
 		[text_input text="" var="GENERATIVE_ATLAS.prompt"]
@@ -33,11 +33,11 @@ elif {HYPERCONDUCTOR_POIS.visited_gate} == true and {HYPERCONDUCTOR_POIS.visited
 		atlas: Se a ordem num saí certa, é só apagá tudo e tentá de novo! Eu sei que cê consegue!
 	- Como era a tabela de frequências do laboratório mesmo?
 		atlas: Vamo lá, vou te refrescar a memória! Aquela tabelinha era assim, ó\:
-		atlas: Verde\: Azul - Vermelho\\
-Azul\: 3 * Vermelho\\
+		atlas: Verde\: Azul - Vermelho\
+Azul\: 3 * Vermelho\
 Vermelho \: 5
 else:
-	- Posso conversar com você?
+	- Posso conversar com você? (IA Generativa)
 		atlas: Claro, sou todo ouvidos!
 		atlas: Se bem que eu acho que meu mestre num me fez com orelhas...
 		[text_input text="" var="GENERATIVE_ATLAS.prompt"]

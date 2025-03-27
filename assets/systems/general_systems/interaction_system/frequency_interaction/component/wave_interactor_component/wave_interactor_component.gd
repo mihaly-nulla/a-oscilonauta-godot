@@ -68,10 +68,10 @@ func _physics_process(delta):
 	PulseSphere.radius = current_radius
 	PulseSphere.height = 2*current_radius
 	
-func _input(event):
-	if event.is_action_pressed("wave_pulse") and !Pause.paused:
-		#animation_player.play("Pulse")
-		expanding = !expanding
+#func _input(event):
+	#if event.is_action_pressed("wave_pulse") and !Pause.paused:
+		##animation_player.play("Pulse")
+		#expanding = !expanding
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
 	interactables_on_area = get_interactable_object_list_on_area()

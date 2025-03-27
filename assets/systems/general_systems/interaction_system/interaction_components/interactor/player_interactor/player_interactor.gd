@@ -22,7 +22,7 @@ func _physics_process(delta : float) -> void:
 func _input(event : InputEvent) -> void:
 	if event.is_action_pressed("interact"):
 		if cached_closest:
-			#set_interaction_state.emit(interaction_states["interact"])
+			print("Interact")
 			interact(cached_closest)
 			
 func _on_area_exited(area : InteractableComponent) -> void:

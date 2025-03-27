@@ -13,7 +13,7 @@ fill_to = Vector2(0, 1)
 [resource]
 render_priority = 0
 shader = ExtResource("1_fi8q6")
-shader_parameter/wave_color = Color(0.856791, 0.457057, 3.85046e-07, 1)
+shader_parameter/wave_color = Color(0.891186, 0, 0.0200676, 1)
 shader_parameter/shader_texture = SubResource("GradientTexture2D_0nwt3")
 shader_parameter/effect_roughness = 0.0
 shader_parameter/uv_scale = Vector3(1, 1, 1)

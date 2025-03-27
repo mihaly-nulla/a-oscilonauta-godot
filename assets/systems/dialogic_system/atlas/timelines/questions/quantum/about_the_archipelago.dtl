@@ -1,23 +1,28 @@
 atlas: Sem pobrema! O quê ocê quer saber sobre Quantum?
-- Quero saber sobre as ilhas!
-	jump about_the_islands/
 - Por que o arquipélago tem esse nome?
-	atlas: Bão, esse nome é assim por causa de um trem que aconteceu aqui um tempão atrás. Eu num tinha sido criado ainda, então só sei o que o meu mestre me passou.
-	atlas: Se eu num me engano, foi por causa da tal da Grande Queda. O povo daquele tempo começou a mexê com os estudos dos fenômeno estranho do arquipélago.
-	atlas: E foi aí que descobriro que um bocado de coisa esquisita começou a dar nas quatro ilhas. Uns trem que a gente num entende nem sabe explicar direito, mas que o pessoal andava estudando com umas ideia lá da mecânica quântica.
+	atlas: Bão, esse nome é assim por causa de um trem que aconteceu aqui um tempão atrás. 
+	atlas: Eu num tinha sido criado ainda, então só sei o que o meu mestre me passou.
+	atlas: Se eu num me engano, foi por causa da tal da Grande Queda. 
+	atlas: O povo daquele tempo começou a mexê com os estudos dos fenômeno estranho do arquipélago.
+	atlas: E foi aí que descobriro que um bocado de coisa esquisita começou a dar nas quatro ilhas. 
 	atlas: E foi assim que surgiu o nome Quantum, pra mostrar que as quatro ilhas tão tudo ligada num só princípio, mesmo que os estudo em cada uma seja diferente.
 	- O quê você sabe me dizer sobre a mecânica quântica?
 		if {CONDITIONAL_KNOWLEDGE.met_with_atlas_creator} != true:
-			atlas: Nó, num sei te explicar direito, não, viu? Mas meu mestre mexia muito com essas coisa e estudava bastante. Quem sabe, se a gente se esbarrar com ele, eu consiga carregar esse conhecimento na minha memória.
+			atlas: Nó, num sei te explicar direito, não, viu? Mas meu mestre mexia muito com essas coisa e estudava bastante. 
 	- E o quê foi a grande queda?
-		atlas: Pelo que eu me alembro, foi quando caiu um troço bem grandão lá no meio do nosso arquipélago. E foi isso que acabou dando origem às quatro ilhas de Quantum.
+		atlas: Pelo que eu me alembro, foi quando caiu um troço bem grandão lá no meio do nosso arquipélago. 
 		atlas: Se minha memória num falha, esse trem veio veio do céu bem alumiado, só que desapareceu depois de cair no mar.
 		atlas: E, se num tô enganado, os pesquisador das quatro ilhas acredita que o arquipélago tá passando por uns fenômeno quântico bem estranho, tudo por causa desse negócio.
-		atlas: Os pesquisador daqui, tipo a sua avó e o meu mestre, pensaro na ideia de construir os Zoio do Mundo pra tentar descobri de onde veio esse troço e se tem alguma coisa lá fora que explica esses fenômeno.
+		atlas: Os pesquisador daqui, tipo a sua avó e o meu mestre, pensaro na ideia de construir o Olho do Mundo pra tentar descobri de onde veio esse troço.
+		atlas: E com esse experimento, tentaro descobrir se tinha alguma coisa lá fora que explica esses fenômeno.
 		- O que afinal é o Olho do Mundo?
 			atlas: Então Mileva, o "Olho do Mundo" é um elevador espacial enorme, construído bem no lugar onde aconteceu a Grande Queda.
 			atlas: E o projeto funciona com a energia residual que sobrou do impacto. Aliás, reutilizar essa energia foi uma ideia da sua avó! Bacana demais, né não?
-			atlas: Mas basicamente, lá na ponta do elevador tem um observatório sô, onde o grupo de cientistas daqui fazia uma série de experimentos com ondas, para entender de onde veio esse trem que caiu aqui em Quantum.
+			atlas: Mas basicamente, lá na ponta do elevador tem um observatório sô. 
+			atlas: Lá, o grupo de cientistas daqui fazia uma série de experimentos com ondas, para entender de onde veio esse trem que caiu aqui em Quantum.
 			if {CONDITIONAL_KNOWLEDGE.met_with_atlas_creator} != true:
 				atlas: Só que aconteceu alguma coisa que deu errado. Eu tava lá no dia, só que num me alembro direito, desculpa...
+		- Sair
+	- Sair
+- Sair
 jump talk_menu/
