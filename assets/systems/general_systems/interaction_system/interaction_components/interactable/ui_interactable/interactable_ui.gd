@@ -34,5 +34,4 @@ func _on_interacted(interactor):
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 		Pause.paused = true
 	else:
-		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 		Pause.paused = false

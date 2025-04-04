@@ -12,8 +12,11 @@ var gravity = ProjectSettings.get_setting("physics/3d/default_gravity")
 @export var jump_states : Dictionary
 @export_group("Camera")
 @export_range(0.0, 1.0) var mouse_sensitivity := 0.25
+@export var camera_rotation_speed := 1.5
 @onready var floatable_component : RigidBody3D = $FloatableComponent
 
+var _rotate_left : bool
+var _rotate_right : bool
 var _camera_input_direction := Vector2.ZERO
 var direction_vector : Vector3
 
@@ -34,11 +37,17 @@ func _unhandled_input(event):
 		_camera_input_direction = event.screen_relative * mouse_sensitivity	
 		
 func _input(event):
-	if event.is_action_pressed("toggle_camera_lock") and !Pause.paused:
-		if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
-			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-		else:
-			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	if event.is_action_pressed("rotate_camera_left") and !Pause.paused and not _rotate_right:
+		_rotate_left = true
+	if event.is_action_released("rotate_camera_left"):
+		_rotate_left = false 
+		
+	if event.is_action_pressed("rotate_camera_right") and !Pause.paused and not _rotate_left:
+		_rotate_right = true
+	if event.is_action_released("rotate_camera_right"):
+		_rotate_right = false 
+		
+	
 	if event.is_action_pressed("ui_cancel"):
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 		
@@ -52,8 +61,10 @@ func _input(event):
 
 			
 func _physics_process(delta):
-	_camera_pivot.rotation.y -= _camera_input_direction.x * delta
-	_camera_input_direction = Vector2.ZERO
+	if _rotate_left:
+		_camera_pivot.rotation.y += camera_rotation_speed * delta
+	elif _rotate_right:
+		_camera_pivot.rotation.y -= camera_rotation_speed * delta
 	if is_movement_ongoing():
 		var rotated_direction = direction_vector.rotated(Vector3.UP, _camera_pivot.rotation.y)
 		set_movement_direction.emit(rotated_direction)

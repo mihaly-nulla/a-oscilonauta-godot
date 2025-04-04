@@ -1,20 +1,13 @@
-set {HYPERCONDUCTOR_POIS.visited_guardhouse} = true
-if {HYPERCONDUCTOR_POIS.visited_gate} == true and {HYPERCONDUCTOR_POIS.visited_guardhouse} == true:
-	atlas: Chegamo! Que nem eu falei, aquela lamparina do portão não tava vibrano junto com nada, né?
-	atlas: É que essa daqui tá desligada! É por isso que não tava ressoando!
-	atlas: E olhando aqui em volta, achei essa tabelinha! Acho que são os número certin pra fazê as lamparina vibrá junto!
-	atlas: As frequência pra ressoá com elas! A gente pode usá o meu Indutor de Ondas pra isso!
-	atlas: Verde\: Azul - Vermelho\
-Azul\: 3 * Vermelho\
-Vermelho \: 5
+if {HYPERCONDUCTOR_POIS.visited_guardhouse} == false:
+	mileva: Ei Atlas, eu achei alguma coisa. Parece uma espécie de manual!
+	atlas: Xô ver aqui...
+	atlas: Óia, interessante. tem uns valor aqui.
+	atlas: Vou deixá registrado na minha memória, vai que é importante, né?
+	atlas: Verde = Azul - Vermelho\
+Azul = 3 * Vermelho\
+Vermelho = 5
+	set {HYPERCONDUCTOR_POIS.visited_guardhouse} = true
 else:
-	atlas: Uai, chegamo numa guarita, e tem um hipercondutor ali paradão, sem vibrá!
-	atlas: Acho que é melhor a gente seguí a estradinha um pouco mais, né?
-	atlas: Mas olhando aqui em volta, achei uma tabelinha com umas frequência de ondinha!
-	atlas: Acho que são os número certin pra fazê as lamparina vibrá, sabe?
-	atlas: As frequência pra ressoá com elas! A gente pode usá o meu Indutor de Ondas pra isso!
-	atlas: Verde\: Azul - Vermelho\
-Azul\: 3 * Vermelho\
-Vermelho \: 5
-	atlas: Vamo andá mais um poquin pra ver se achamo alguma entrada.
+	mileva: Acho que não deve ter mais nada por aqui.
+	mileva: O Atlas já salvou aquelas instruções na memória, qualquer coisa eu pergunto pra ele! [color=brown](C)[/color]
 [end_timeline]

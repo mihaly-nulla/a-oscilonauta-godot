@@ -65,6 +65,7 @@ func _physics_process(delta):
 			#current_radius = 0.0
 			#contracting = false
 	AreaColisionShape.shape.radius = current_radius
+
 	PulseSphere.radius = current_radius
 	PulseSphere.height = 2*current_radius
 	
@@ -73,14 +74,25 @@ func _physics_process(delta):
 		##animation_player.play("Pulse")
 		#expanding = !expanding
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta):
-	interactables_on_area = get_interactable_object_list_on_area()
+
 	
-	if interactables_on_area.size() > 0:
-		if current_radius >= max_radius:
-			for interactable in interactables_on_area:
-				if interactable is WaveRessonanceComponent and not interactable.should_not_interact_with_pulse:
-					interactable._frequency_interacted_.emit(
-																parent_frequency_component.get_frequency(), 
-																parent_amplitude_component.get_amplitude()
-															)
+#func _process(delta):
+	#interactables_on_area = get_interactable_object_list_on_area()
+	#
+	#if interactables_on_area.size() > 0:
+		#if current_radius >= max_radius:
+			#for interactable in interactables_on_area:
+				#if interactable is WaveRessonanceComponent and not interactable.should_not_interact_with_pulse:
+					#interactable._frequency_interacted_.emit(
+																#parent_frequency_component.get_frequency(), 
+																#parent_amplitude_component.get_amplitude()
+															#)
+
+
+func _on_area_entered(frequency_object):
+	if frequency_object is WaveRessonanceComponent and not frequency_object.should_not_interact_with_pulse:
+		if PulseMesh.visible:
+			frequency_object._frequency_interacted_.emit(
+				parent_frequency_component.get_frequency(), 
+				parent_amplitude_component.get_amplitude()
+			)

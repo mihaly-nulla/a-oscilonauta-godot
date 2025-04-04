@@ -2,6 +2,10 @@ extends InteractorComponent
 
 @export var player: CharacterBody3D
 @export var interaction_states : Dictionary
+@export var player_hud : Control
+
+var _objects_in_area = 0
+
 signal set_interaction_state(_interaction_state : MovementState)
 #Armazena o objeto que pode ser interagido mais próximo a todo momento
 var cached_closest : InteractableComponent
@@ -25,6 +29,27 @@ func _input(event : InputEvent) -> void:
 			print("Interact")
 			interact(cached_closest)
 			
-func _on_area_exited(area : InteractableComponent) -> void:
-	if cached_closest == area:
-		unfocus(area)
+func _on_area_exited(area) -> void:
+	#if area is InteractableComponent:
+		#player_hud.hide_interact_button()
+	if area is InteractableComponent:
+		if area is InteractableLightComponent:
+			if area.check_if_oscilating():
+				_objects_in_area = max(0, _objects_in_area - 1)
+		else:
+			_objects_in_area = max(0, _objects_in_area - 1)
+			
+		if _objects_in_area == 0:
+			player_hud.hide_interact_button()
+		
+
+func _on_area_entered(area):
+	if area is InteractableComponent and area is not ActivationInteractableComponent:
+		if area is InteractableLightComponent:
+			if area.check_if_oscilating():
+				_objects_in_area += 1
+		else:
+			_objects_in_area += 1
+			
+		if _objects_in_area > 0:
+			player_hud.show_interact_button()

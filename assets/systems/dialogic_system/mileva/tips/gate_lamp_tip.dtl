@@ -1,5 +1,6 @@
 mileva: Hmm, essa lâmpada estranha tá vibrando e acesa...
 if {HYPERCONDUCTOR_POIS.visited_guardhouse} == true:
-	mileva: Talvez eu tenha que deixar aquela da guarita igualzinha a essa!
+	mileva: Talvez aquele manual me ajude a entender como ressoar com a outra!
 else:
-	mileva: Deve ter alguma coisa por aqui para conseguir abrir o portão. Talvez outra lâmpada?
+	mileva: Deve ter alguma coisa por aqui para conseguir abrir o portão.
+	mileva: Talvez um manual de instrução para usar esses geradores!

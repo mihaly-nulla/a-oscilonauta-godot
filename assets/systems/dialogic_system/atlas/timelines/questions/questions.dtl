@@ -12,9 +12,9 @@ if {HYPERCONDUCTOR_POIS.visited_gate} == true and {HYPERCONDUCTOR_POIS.visited_g
 		jump about_the_archipelago/
 	- Como era a tabela de frequências do laboratório mesmo?
 		atlas: Vamo lá, vou te refrescar a memória! Aquela tabelinha era assim, ó\:
-		atlas: Verde\: Azul - Vermelho\
-Azul\: 3 * Vermelho\
-Vermelho \: 5
+		atlas: Verde\: = Azul - Vermelho\
+Azul = 3 * Vermelho\
+Vermelho = 5
 elif {HYPERCONDUCTOR_POIS.visited_gate} == true and {HYPERCONDUCTOR_POIS.visited_guardhouse} == true and {HYPERCONDUCTOR_POIS.visited_hyperconductor} == true:
 	- Posso conversar com você? (IA Generativa)
 		atlas: Claro, sou todo ouvidos!
@@ -33,9 +33,9 @@ elif {HYPERCONDUCTOR_POIS.visited_gate} == true and {HYPERCONDUCTOR_POIS.visited
 		atlas: Se a ordem num saí certa, é só apagá tudo e tentá de novo! Eu sei que cê consegue!
 	- Como era a tabela de frequências do laboratório mesmo?
 		atlas: Vamo lá, vou te refrescar a memória! Aquela tabelinha era assim, ó\:
-		atlas: Verde\: Azul - Vermelho\
-Azul\: 3 * Vermelho\
-Vermelho \: 5
+		atlas: Verde\: = Azul - Vermelho\
+Azul = 3 * Vermelho\
+Vermelho = 5
 else:
 	- Posso conversar com você? (IA Generativa)
 		atlas: Claro, sou todo ouvidos!
