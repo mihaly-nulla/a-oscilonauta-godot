@@ -25,12 +25,14 @@ Pause="*res://assets/systems/global_logic/pause.gd"
 directories/dch_directory={
 "atlas": "res://assets/systems/dialogic_system/atlas/atlas.dch",
 "mileva": "res://assets/systems/dialogic_system/mileva/mileva.dch",
+"sonia": "res://assets/systems/dialogic_system/sonia/sonia.dch",
 "unit_test_character": "res://Tests/Resources/unit_test_character.dch"
 }
 directories/dtl_directory={
 "about_the_archipelago": "res://assets/systems/dialogic_system/atlas/timelines/questions/quantum/about_the_archipelago.dtl",
 "about_the_grandma": "res://assets/systems/dialogic_system/atlas/timelines/questions/grandma/about_the_grandma.dtl",
 "about_the_islands": "res://assets/systems/dialogic_system/atlas/timelines/questions/quantum/about_the_islands.dtl",
+"found_blocked_path": "res://assets/systems/dialogic_system/atlas/timelines/checkpoints/hyperconductor_lab/on_found_blockage/found_blocked_path.dtl",
 "found_gate": "res://assets/systems/dialogic_system/atlas/timelines/checkpoints/hyperconductor_lab/on_found_gate_first_time/found_gate.dtl",
 "found_guardhouse": "res://assets/systems/dialogic_system/atlas/timelines/checkpoints/hyperconductor_lab/on_found_guardhouse/found_guardhouse.dtl",
 "found_hyperconductor_generator": "res://assets/systems/dialogic_system/atlas/timelines/checkpoints/hyperconductor_lab/on_found_generator/found_hyperconductor_generator.dtl",
@@ -40,6 +42,7 @@ directories/dtl_directory={
 "on_entered_region": "res://assets/systems/dialogic_system/atlas/timelines/checkpoints/hyperconductor_lab/entered_region/on_entered_region.dtl",
 "opened_the_gate": "res://assets/systems/dialogic_system/atlas/timelines/checkpoints/hyperconductor_lab/on_found_guardhouse/opened_the_gate.dtl",
 "questions": "res://assets/systems/dialogic_system/atlas/timelines/questions/questions.dtl",
+"sonia_first_speech": "res://assets/systems/dialogic_system/sonia/timelines/sonia_first_speech.dtl",
 "spinquartz_tip": "res://assets/systems/dialogic_system/mileva/tips/spinquartz_tip.dtl",
 "talk_menu": "res://assets/systems/dialogic_system/atlas/timelines/talk_menu.dtl"
 }
