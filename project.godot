@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="MilevaQuantum"
-run/main_scene="res://assets/scenes/levels/puzzle_solving.tscn"
+run/main_scene="uid://t61m5nv7l8f"
 config/features=PackedStringArray("4.4", "C#", "Mobile")
 config/icon="res://icon.svg"
 
